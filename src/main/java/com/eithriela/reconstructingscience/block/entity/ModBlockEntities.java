@@ -1,0 +1,25 @@
+package com.eithriela.reconstructingscience.block.entity;
+
+import com.eithriela.reconstructingscience.ReconstructingScience;
+import com.eithriela.reconstructingscience.block.ModBlocks;
+import com.eithriela.reconstructingscience.block.monitor.FlatscreenMonitorBlockEntity;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public class ModBlockEntities {
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ReconstructingScience.MODID);
+
+    @SuppressWarnings("DataFlowIssue") // The data fixer type is unused and may be null.
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FlatscreenMonitorBlockEntity>> FLATSCREEN_MONITOR =
+            BLOCK_ENTITIES.register("flatscreen_monitor", () -> BlockEntityType.Builder
+                    .of(FlatscreenMonitorBlockEntity::new, ModBlocks.FLATSCREEN_MONITOR.get())
+                    .build(null));
+
+    public static void register(IEventBus eventBus) {
+        BLOCK_ENTITIES.register(eventBus);
+    }
+}

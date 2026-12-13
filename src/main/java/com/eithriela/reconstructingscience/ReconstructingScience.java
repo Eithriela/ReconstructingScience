@@ -1,6 +1,9 @@
 package com.eithriela.reconstructingscience;
 
 import com.eithriela.reconstructingscience.block.ModBlocks;
+import com.eithriela.reconstructingscience.block.entity.ModBlockEntities;
+import dan200.computercraft.api.peripheral.PeripheralCapability;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import com.eithriela.reconstructingscience.item.ModItems;
 import org.slf4j.Logger;
 
@@ -47,6 +50,8 @@ public class ReconstructingScience {
         NeoForge.EVENT_BUS.register(this);
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
+        ModBlockEntities.register(modEventBus);
+        modEventBus.addListener(this::registerCapabilities);
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
 
@@ -57,6 +62,12 @@ public class ReconstructingScience {
     private void commonSetup(FMLCommonSetupEvent event) {
     }
 
+    // Expose the flatscreen monitor to CC: Tweaked computers as a peripheral, on every side.
+    private void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(PeripheralCapability.get(), ModBlockEntities.FLATSCREEN_MONITOR.get(),
+                (monitor, side) -> monitor.getPeripheral());
+    }
+
     // Add the example block item to the building blocks tab
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if(event.getTabKey() == CreativeModeTabs.REDSTONE_BLOCKS) {
@@ -64,6 +75,7 @@ public class ReconstructingScience {
             event.accept(ModBlocks.SLAG_SMALL_BRICKS);
             event.accept(ModBlocks.MAGNESIUM_BRICKS);
             event.accept(ModBlocks.MAGNESIUM_SMALL_BRICKS);
+            event.accept(ModBlocks.FLATSCREEN_MONITOR);
 //            event.accept(ModItems.ELECTROMAGNETIC_TURBINE);
 //            event.accept(ModItems.ELECTROMAGNETIC_CRYSTAL);
 //            event.accept(ModItems.MAGNESIUM_OXIDE);
