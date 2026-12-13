@@ -1,6 +1,9 @@
 package com.eithriela.reconstructingscience;
 
+import com.eithriela.reconstructingscience.block.entity.ModBlockEntities;
+import com.eithriela.reconstructingscience.client.FlatscreenMonitorRenderer;
 import net.minecraft.client.Minecraft;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -20,6 +23,11 @@ public class ReconstructingScienceClient {
         // The config screen is accessed by going to the Mods screen > clicking on your mod > clicking on config.
         // Do not forget to add translations for your config options to the en_us.json file.
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+    }
+
+    @SubscribeEvent
+    static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(ModBlockEntities.FLATSCREEN_MONITOR.get(), FlatscreenMonitorRenderer::new);
     }
 
     @SubscribeEvent

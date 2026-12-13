@@ -1,7 +1,9 @@
 package com.eithriela.reconstructingscience.block;
 
 import com.eithriela.reconstructingscience.ReconstructingScience;
+import com.eithriela.reconstructingscience.block.monitor.FlatscreenMonitorBlock;
 import com.eithriela.reconstructingscience.item.ModItems;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -30,6 +32,10 @@ public class ModBlocks {
     public static final DeferredBlock<Block> MAGNESIUM_SMALL_BRICKS = registerBlock("magnesium_small_bricks",
             () -> new Block(BlockBehaviour.Properties.of()
                     .strength(4f).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE_BRICKS)));
+
+    public static final DeferredBlock<FlatscreenMonitorBlock> FLATSCREEN_MONITOR = registerBlock("flatscreen_monitor",
+            () -> new FlatscreenMonitorBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GRAY).strength(2f).sound(SoundType.METAL).noOcclusion()));
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {
         DeferredBlock<T> toReturn = BLOCKS.register(name, block);
