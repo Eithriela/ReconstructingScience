@@ -1,0 +1,26 @@
+package com.eithriela.reconstructingscience.item;
+
+import com.eithriela.reconstructingscience.ReconstructingScience;
+import net.minecraft.world.item.Item;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public class ModItems {
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ReconstructingScience.MODID);
+//    public static final DeferredItem<Item> ELECTROMAGNETIC_TURBINE = ITEMS.register("electromagnetic_turbine",
+//            () -> new Item(new Item.Properties()));
+//    public static final DeferredItem<Item> ELECTROMAGNETIC_CRYSTAL = ITEMS.register("electromagnetic_crystal",
+//            () -> new Item(new Item.Properties()));
+//    public static final DeferredItem<Item> MAGNESIUM_OXIDE = ITEMS.register("magnesium_oxide",
+//            () -> new Item(new Item.Properties()));
+//    public static final DeferredItem<Item> TURBINE_ROTOR = ITEMS.register("turbine_rotor",
+//            () -> new Item(new Item.Properties()));
+//    public static final DeferredItem<Item> MATTER_PARTICLE_CONTAINER = ITEMS.register("matter_particle_container",
+//            () -> new Item(new Item.Properties()));
+//    public static final DeferredItem<Item> ANTIMATTER_PARTICLE_CONTAINER = ITEMS.register("antimatter_particle_container",
+//            () -> new Item(new Item.Properties()));
+    public static void register(IEventBus eventBus) {
+        ITEMS.register(eventBus);
+    }
+}

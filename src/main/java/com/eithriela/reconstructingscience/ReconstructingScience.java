@@ -1,5 +1,7 @@
 package com.eithriela.reconstructingscience;
 
+import com.eithriela.reconstructingscience.block.ModBlocks;
+import com.eithriela.reconstructingscience.item.ModItems;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -43,7 +45,8 @@ public class ReconstructingScience {
         // Note that this is necessary if and only if we want *this* class (ExampleMod) to respond directly to events.
         // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
         NeoForge.EVENT_BUS.register(this);
-
+        ModItems.register(modEventBus);
+        ModBlocks.register(modEventBus);
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
 
@@ -56,7 +59,18 @@ public class ReconstructingScience {
 
     // Add the example block item to the building blocks tab
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
-
+        if(event.getTabKey() == CreativeModeTabs.REDSTONE_BLOCKS) {
+            event.accept(ModBlocks.SLAG_BRICKS);
+            event.accept(ModBlocks.SLAG_SMALL_BRICKS);
+            event.accept(ModBlocks.MAGNESIUM_BRICKS);
+            event.accept(ModBlocks.MAGNESIUM_SMALL_BRICKS);
+//            event.accept(ModItems.ELECTROMAGNETIC_TURBINE);
+//            event.accept(ModItems.ELECTROMAGNETIC_CRYSTAL);
+//            event.accept(ModItems.MAGNESIUM_OXIDE);
+//            event.accept(ModItems.TURBINE_ROTOR);
+//            event.accept(ModItems.MATTER_PARTICLE_CONTAINER);
+//            event.accept(ModItems.ANTIMATTER_PARTICLE_CONTAINER);
+        }
     }
 
     @SubscribeEvent

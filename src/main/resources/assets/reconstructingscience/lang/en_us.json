@@ -1,0 +1,13 @@
+{
+  "item.reconstructingscience.electromagnetic_turbine": "Electromagnetic Turbine",
+  "item.reconstructingscience.electromagnetic_crystal": "Electromagnetic Crystal",
+  "item.reconstructingscience.magnesium_oxide": "Magnesium Oxide Powder",
+  "item.reconstructingscience.turbine_rotor": "Turbine Rotor",
+  "item.reconstructingscience.matter_particle_container": "Matter Particle Container",
+  "item.reconstructingscience.antimatter_particle_container": "Antimatter Particle Container",
+
+  "block.reconstructingscience.slag_bricks": "Slag Bricks",
+  "block.reconstructingscience.slag_small_bricks": "Slag Small Bricks",
+  "block.reconstructingscience.magnesium_bricks": "Magnesium Oxide Bricks",
+  "block.reconstructingscience.magnesium_small_bricks": "Magnesium Oxide Small Bricks"
+}
