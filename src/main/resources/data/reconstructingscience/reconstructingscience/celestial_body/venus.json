@@ -3,6 +3,20 @@
   "kind": "planet",
   "mass": 8019000,
   "radius": 900,
-  "position": [20000.0, 0.0, 0.0],
-  "block": "minecraft:yellow_terracotta"
+  "position": [20000.0, 0.0, 10000.0],
+  "appearance": {
+    "color": [0.8, 0.65, 0.4],
+    "atmosphere": {
+      "height": 120,
+      "density": 2.5,
+      "color": [0.5, 0.45, 0.25]
+    },
+    "clouds": {
+      "altitude": 25,
+      "thickness": 40,
+      "coverage": 1.6,
+      "scale": 0.8,
+      "speed": 12
+    }
+  }
 }

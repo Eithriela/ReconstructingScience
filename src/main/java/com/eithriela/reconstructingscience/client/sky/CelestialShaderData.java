@@ -1,0 +1,208 @@
+package com.eithriela.reconstructingscience.client.sky;
+
+import com.eithriela.reconstructingscience.space.BodyAppearance;
+import com.eithriela.reconstructingscience.space.CelestialBody;
+import com.eithriela.reconstructingscience.space.GravityField;
+import com.eithriela.reconstructingscience.space.ModSpace;
+import com.mojang.blaze3d.platform.NativeImage;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Vector3f;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
+/**
+ * Hands the celestial bodies of the current space dimension to the shader pack. The shader pack reads them from a
+ * small texture, {@value #DATA_TEXTURE_ID}, that it binds with {@code customTexture.rsCelestialData}, because Iris
+ * offers no way for a mod to set uniforms.
+ *
+ * <p>Layout (must match {@code shaders/lib/rs/celestialData.glsl}): row 0 is a header, rows 1 to {@link #MAX_BODIES}
+ * hold one body each, farthest first so the shader can draw them back to front. Every texel holds one number as 32-bit
+ * fixed point with 8 fractional bits: {@code round(value * 256) + 2^31}, little-endian in R, G, B, A. That keeps
+ * world positions exact to 1/256 block up to 8 million blocks out. Positions are absolute; the shader subtracts the
+ * camera position itself, so the texture only has to change when the time does.
+ */
+public final class CelestialShaderData {
+    public static final String DATA_TEXTURE_ID = "reconstructingscience:dynamic/celestial_data";
+    public static final ResourceLocation DATA_TEXTURE = ResourceLocation.parse(DATA_TEXTURE_ID);
+
+    /** Most bodies drawn at once. The nearest and largest win. */
+    public static final int MAX_BODIES = 8;
+    private static final int WIDTH = 32;
+    private static final int HEIGHT = MAX_BODIES + 1;
+
+    /** Lets the shader tell real data from Iris's missing-texture fallback. */
+    private static final double MAGIC = 1234.5;
+
+    // Header columns.
+    private static final int H_COUNT = 0;
+    private static final int H_PRIMARY_STAR = 1;
+    private static final int H_TIME = 2;
+    private static final int H_MAGIC = 3;
+
+    // Body columns.
+    private static final int POS_X = 0;
+    private static final int RADIUS = 3;
+    private static final int KIND = 4;
+    private static final int COLOR_R = 5;
+    private static final int BRIGHTNESS = 8;
+    private static final int TEXTURE_SLOT = 9;
+    private static final int LIGHT_STAR = 10;
+    private static final int ATM_HEIGHT = 11;
+    private static final int ATM_DENSITY = 12;
+    private static final int ATM_COLOR_R = 13;
+    private static final int CLOUD_ALTITUDE = 16;
+    private static final int CLOUD_THICKNESS = 17;
+    private static final int CLOUD_COVERAGE = 18;
+    private static final int CLOUD_SCALE = 19;
+    private static final int CLOUD_SPEED = 20;
+
+    private static final int KIND_STAR = 1;
+    private static final int KIND_PLANET = 2;
+
+    /** Cloud time wraps after this many ticks (about 14.5 hours), keeping it precise in a float. */
+    private static final long TIME_WRAP_TICKS = 1L << 20;
+
+    private static final int ENCODED_ZERO = 0x80000000;
+
+    private static DynamicTexture texture;
+
+    /** Position of the star that lights the camera's surroundings, for the shadow map; null outside space. */
+    private static volatile Vec3 primaryStar;
+
+    private CelestialShaderData() {
+    }
+
+    /**
+     * Direction from the camera to the star that should cast shadows, or null when Iris's own sun should be used.
+     * Called by {@code IrisShadowMatricesMixin} while Iris builds its shadow matrices.
+     */
+    @Nullable
+    public static Vector3f shadowLightDirection() {
+        Vec3 star = primaryStar;
+        Minecraft minecraft = Minecraft.getInstance();
+        if (star == null || minecraft.level == null) {
+            return null;
+        }
+        Vec3 direction = star.subtract(minecraft.gameRenderer.getMainCamera().getPosition());
+        double length = direction.length();
+        if (length < 1.0e-3) {
+            return null;
+        }
+        return new Vector3f((float) (direction.x / length), (float) (direction.y / length), (float) (direction.z / length));
+    }
+
+    /** Rewrites and uploads the texture. Called on the render thread at the start of every frame. */
+    public static void update(float partialTick) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (texture == null) {
+            texture = new DynamicTexture(WIDTH, HEIGHT, true);
+            minecraft.getTextureManager().register(DATA_TEXTURE, texture);
+            PlanetTextureAtlas.registerPlaceholder();
+        }
+        NativeImage image = texture.getPixels();
+        if (image == null) {
+            return;
+        }
+        ClientLevel level = minecraft.level;
+        List<CelestialBody> bodies = level != null && ModSpace.isSpace(level) ? GravityField.bodiesIn(level) : List.of();
+        Vec3 camera = minecraft.gameRenderer.getMainCamera().getPosition();
+
+        List<CelestialBody> drawn = selectBodies(bodies, camera);
+        CelestialBody primary = brightestStar(drawn, camera);
+        primaryStar = primary == null ? null : primary.position();
+
+        // Every field a body leaves out (no atmosphere, no clouds) reads as 0.
+        image.fillRect(0, 0, WIDTH, HEIGHT, ENCODED_ZERO);
+        double time = level == null ? 0.0 : ((level.getGameTime() % TIME_WRAP_TICKS) + partialTick) / 20.0;
+        write(image, 0, H_COUNT, drawn.size());
+        write(image, 0, H_PRIMARY_STAR, primary == null ? -1 : drawn.indexOf(primary));
+        write(image, 0, H_TIME, time);
+        write(image, 0, H_MAGIC, MAGIC);
+
+        for (int i = 0; i < drawn.size(); i++) {
+            writeBody(image, i + 1, drawn.get(i), drawn);
+        }
+        texture.upload();
+        PlanetTextureAtlas.uploadIfChanged();
+    }
+
+    /**
+     * Up to {@link #MAX_BODIES} bodies: every star first (they light the others), then the planets that look biggest
+     * from the camera. Sorted farthest first.
+     */
+    private static List<CelestialBody> selectBodies(List<CelestialBody> bodies, Vec3 camera) {
+        List<CelestialBody> sorted = new ArrayList<>(bodies);
+        sorted.sort(Comparator.<CelestialBody>comparingInt(body -> body.kind() == CelestialBody.Kind.STAR ? 0 : 1)
+                .thenComparingDouble(body -> -body.radius() / Math.max(1.0, body.position().distanceTo(camera))));
+        List<CelestialBody> drawn = new ArrayList<>(sorted.subList(0, Math.min(MAX_BODIES, sorted.size())));
+        drawn.sort(Comparator.comparingDouble(body -> -body.position().distanceToSqr(camera)));
+        return drawn;
+    }
+
+    /** The star that shines brightest at {@code point}, by brightness over distance squared. */
+    @Nullable
+    private static CelestialBody brightestStar(List<CelestialBody> bodies, Vec3 point) {
+        CelestialBody best = null;
+        double bestFlux = 0.0;
+        for (CelestialBody body : bodies) {
+            if (body.kind() != CelestialBody.Kind.STAR) {
+                continue;
+            }
+            double flux = body.resolvedAppearance().brightness() / Math.max(1.0, body.position().distanceToSqr(point));
+            if (best == null || flux > bestFlux) {
+                best = body;
+                bestFlux = flux;
+            }
+        }
+        return best;
+    }
+
+    private static void writeBody(NativeImage image, int row, CelestialBody body, List<CelestialBody> drawn) {
+        BodyAppearance appearance = body.resolvedAppearance();
+        boolean star = body.kind() == CelestialBody.Kind.STAR;
+        write(image, row, POS_X, body.position().x);
+        write(image, row, POS_X + 1, body.position().y);
+        write(image, row, POS_X + 2, body.position().z);
+        write(image, row, RADIUS, body.radius());
+        write(image, row, KIND, star ? KIND_STAR : KIND_PLANET);
+        write(image, row, COLOR_R, appearance.color().x);
+        write(image, row, COLOR_R + 1, appearance.color().y);
+        write(image, row, COLOR_R + 2, appearance.color().z);
+        write(image, row, BRIGHTNESS, appearance.brightness());
+
+        int slot = star ? -1 : appearance.texture().map(PlanetTextureAtlas::slotFor).orElse(-1);
+        write(image, row, TEXTURE_SLOT, slot);
+        CelestialBody light = star ? null : brightestStar(drawn, body.position());
+        write(image, row, LIGHT_STAR, light == null ? -1 : drawn.indexOf(light));
+
+        appearance.atmosphere().ifPresent(atmosphere -> {
+            write(image, row, ATM_HEIGHT, atmosphere.height());
+            write(image, row, ATM_DENSITY, atmosphere.density());
+            write(image, row, ATM_COLOR_R, atmosphere.color().x);
+            write(image, row, ATM_COLOR_R + 1, atmosphere.color().y);
+            write(image, row, ATM_COLOR_R + 2, atmosphere.color().z);
+        });
+        appearance.clouds().ifPresent(clouds -> {
+            write(image, row, CLOUD_ALTITUDE, clouds.altitude());
+            write(image, row, CLOUD_THICKNESS, clouds.thickness());
+            write(image, row, CLOUD_COVERAGE, clouds.coverage());
+            write(image, row, CLOUD_SCALE, clouds.scale());
+            write(image, row, CLOUD_SPEED, clouds.speed());
+        });
+    }
+
+    /** Stores {@code value} in one texel; see the class comment for the encoding. */
+    private static void write(NativeImage image, int row, int column, double value) {
+        long fixed = Math.round(value * 256.0) + (1L << 31);
+        int bits = (int) Math.max(0L, Math.min(0xFFFFFFFFL, fixed));
+        // NativeImage packs pixels as ABGR, so the int's low byte lands in the red channel.
+        image.setPixelRGBA(column, row, bits);
+    }
+}

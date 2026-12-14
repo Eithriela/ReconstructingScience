@@ -3,13 +3,10 @@ package com.eithriela.reconstructingscience.space;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.Optional;
@@ -31,10 +28,10 @@ import java.util.Optional;
  * @param dimension the space dimension the body is in
  * @param kind      what the body is; informational only, every kind follows the same physics
  * @param mass      mass in mod units (surface gravity = mass / radius^2)
- * @param radius    radius in blocks; the body is a solid sphere of {@code block} this size
+ * @param radius    radius in blocks
  * @param position  centre of the body in the space dimension
- * @param block     block the sphere is made of
  * @param surface   the dimension that is the body's surface, if ships can land on it
+ * @param appearance how the shader pack draws the body; see {@link BodyAppearance}
  */
 public record CelestialBody(
         ResourceKey<Level> dimension,
@@ -42,8 +39,8 @@ public record CelestialBody(
         double mass,
         double radius,
         Vec3 position,
-        Block block,
-        Optional<Surface> surface
+        Optional<Surface> surface,
+        Optional<BodyAppearance> appearance
 ) {
     public static final Codec<CelestialBody> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ResourceKey.codec(Registries.DIMENSION).fieldOf("dimension").forGetter(CelestialBody::dimension),
@@ -51,9 +48,14 @@ public record CelestialBody(
             Codec.doubleRange(0.0, Double.MAX_VALUE).fieldOf("mass").forGetter(CelestialBody::mass),
             Codec.doubleRange(1.0, 100_000.0).fieldOf("radius").forGetter(CelestialBody::radius),
             Vec3.CODEC.fieldOf("position").forGetter(CelestialBody::position),
-            BuiltInRegistries.BLOCK.byNameCodec().optionalFieldOf("block", Blocks.STONE).forGetter(CelestialBody::block),
-            Surface.CODEC.optionalFieldOf("surface").forGetter(CelestialBody::surface)
+            Surface.CODEC.optionalFieldOf("surface").forGetter(CelestialBody::surface),
+            BodyAppearance.CODEC.optionalFieldOf("appearance").forGetter(CelestialBody::appearance)
     ).apply(instance, CelestialBody::new));
+
+    /** The body's appearance, or the default one for its kind. */
+    public BodyAppearance resolvedAppearance() {
+        return appearance.orElseGet(() -> BodyAppearance.defaultFor(kind));
+    }
 
     /** Gravitational acceleration at the body's surface, in blocks/s^2. */
     public double surfaceGravity() {

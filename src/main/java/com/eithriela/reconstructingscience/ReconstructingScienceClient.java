@@ -4,6 +4,11 @@ import com.eithriela.reconstructingscience.block.entity.ModBlockEntities;
 import com.eithriela.reconstructingscience.client.FlatscreenMonitorRenderer;
 import com.eithriela.reconstructingscience.client.SeamlessTransitionScreen;
 import com.eithriela.reconstructingscience.client.SpaceDimensionEffects;
+import com.eithriela.reconstructingscience.client.sky.CelestialShaderData;
+import com.eithriela.reconstructingscience.client.sky.PlanetTextureAtlas;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
+import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import com.eithriela.reconstructingscience.space.ModSpace;
 import net.minecraft.client.Minecraft;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
@@ -38,6 +43,17 @@ public class ReconstructingScienceClient {
     @SubscribeEvent
     static void registerDimensionEffects(RegisterDimensionSpecialEffectsEvent event) {
         event.register(ReconstructingScience.id("space"), new SpaceDimensionEffects());
+    }
+
+    /** Fills the texture the shader pack reads the celestial bodies from, before anything of the frame renders. */
+    @SubscribeEvent
+    static void onRenderFrame(RenderFrameEvent.Pre event) {
+        CelestialShaderData.update(event.getPartialTick().getGameTimeDeltaPartialTick(false));
+    }
+
+    @SubscribeEvent
+    static void registerReloadListeners(RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener((ResourceManagerReloadListener) resourceManager -> PlanetTextureAtlas.clear());
     }
 
     @SubscribeEvent

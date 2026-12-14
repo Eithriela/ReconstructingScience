@@ -1,0 +1,12 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.eithriela.reconstructingscience.compat.iris",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "IrisShadowMatricesMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

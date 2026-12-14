@@ -53,6 +53,10 @@ Example mod description.
 [[mixins]]
 config="${mod_id}.mixins.json"
 
+# Client only, and skipped when Iris isn't installed: aims the shader pack's shadows at the star in space.
+[[mixins]]
+config="${mod_id}.iris.mixins.json"
+
 # The [[accessTransformers]] block allows you to declare where your AT file is.
 # If this block is omitted, a fallback attempt will be made to load an AT from META-INF/accesstransformer.cfg
 #[[accessTransformers]]
