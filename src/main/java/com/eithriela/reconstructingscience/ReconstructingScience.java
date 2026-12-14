@@ -5,6 +5,8 @@ import com.eithriela.reconstructingscience.block.entity.ModBlockEntities;
 import dan200.computercraft.api.peripheral.PeripheralCapability;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import com.eithriela.reconstructingscience.item.ModItems;
+import com.eithriela.reconstructingscience.space.ModSpace;
+import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -40,6 +42,11 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class ReconstructingScience {
     public static final String MODID = "reconstructingscience";
     public static final Logger LOGGER = LogUtils.getLogger();
+
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MODID, path);
+    }
+
     public ReconstructingScience(IEventBus modEventBus, ModContainer modContainer) {
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
@@ -51,6 +58,7 @@ public class ReconstructingScience {
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
         ModBlockEntities.register(modEventBus);
+        ModSpace.register(modEventBus);
         modEventBus.addListener(this::registerCapabilities);
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);

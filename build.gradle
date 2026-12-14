@@ -137,6 +137,11 @@ neoForge {
 // "optional", meaning it will not be pulled by dependents of this mod.
 configurations {
     runtimeClasspath.extendsFrom localRuntime
+    // The Sable mod jar on its own, used to extract its jar-in-jar libraries (see extractSableCompanion).
+    sableJar {
+        canBeConsumed = false
+        transitive = false
+    }
 }
 
 dependencies {
@@ -152,6 +157,10 @@ dependencies {
     // (Sable bundles Veil). Their APIs live in jar-in-jar files, which are not on the compile classpath.
     implementation "maven.modrinth:sable:${sable_version}+mc${minecraft_version}"
     implementation "maven.modrinth:create-aeronautics:${aeronautics_version}+mc${minecraft_version}"
+    // Sable's math types (Pose3d, BoundingBox3d, ...) and its SableCompanion API are in a jar-in-jar, which loads at
+    // runtime but is not on the compile classpath. extractSableCompanion pulls it out of the Sable jar.
+    sableJar "maven.modrinth:sable:${sable_version}+mc${minecraft_version}"
+    compileOnly files(layout.buildDirectory.file('sable-jarjar/sable-companion.jar')).builtBy('extractSableCompanion')
 
     // CC: Tweaked. The API jars give the IDE sources and javadoc for the public API. The full mod is on the
     // compile classpath too, because the flatscreen monitor reuses internal classes (Terminal, TermMethods,
@@ -182,6 +191,18 @@ dependencies {
     // http://www.gradle.org/docs/current/userguide/artifact_dependencies_tutorial.html
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
 }
+
+// Copies Sable's bundled companion library (META-INF/jarjar/sable-companion-common-*.jar) to a fixed path, so it can
+// be a compileOnly dependency. It follows sable_version automatically.
+def extractSableCompanion = tasks.register('extractSableCompanion', Sync) {
+    from(zipTree(configurations.sableJar.singleFile)) {
+        include 'META-INF/jarjar/sable-companion-common-*.jar'
+        eachFile { it.path = 'sable-companion.jar' }
+        includeEmptyDirs = false
+    }
+    into layout.buildDirectory.dir('sable-jarjar')
+}
+neoForge.ideSyncTask extractSableCompanion
 
 // This block of code expands all declared replace properties in the specified resource targets.
 // A missing property will result in an error. Properties are expanded using ${} Groovy notation.

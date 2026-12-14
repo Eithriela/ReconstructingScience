@@ -28,6 +28,21 @@ public class Config {
             .comment("A list of items to log on common setup.")
             .defineListAllowEmpty("items", List.of("minecraft:iron_ingot"), () -> "", Config::validateItemName);
 
+    public static final ModConfigSpec.BooleanValue PREGENERATE_PLANET_CHUNKS = BUILDER
+            .comment("Space: generate every chunk around each planet that ships can land on, once, in the background.",
+                    "Progress is saved, so it carries on after a restart.")
+            .define("space.pregeneratePlanetChunks", true);
+
+    public static final ModConfigSpec.IntValue PREGENERATE_MARGIN = BUILDER
+            .comment("Space: how far past the arrival height (planet radius + space_margin) to pregenerate, in blocks.")
+            .defineInRange("space.pregenerateMargin", 64, 0, 4096);
+
+    public static final ModConfigSpec.IntValue KEEP_LOADED_RADIUS = BUILDER
+            .comment("Space: chunks within this many blocks (horizontally) of a planet's arrival point stay loaded and",
+                    "ticking, so arriving ships never wait for chunks. A space chunk is 254 sections tall, so each one",
+                    "costs far more memory than an overworld chunk. 0 turns this off.")
+            .defineInRange("space.keepLoadedRadius", 64, 0, 1024);
+
     static final ModConfigSpec SPEC = BUILDER.build();
 
     private static boolean validateItemName(final Object obj) {

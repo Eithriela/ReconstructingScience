@@ -1,0 +1,8 @@
+{
+  "dimension": "reconstructingscience:space",
+  "kind": "star",
+  "mass": 220000000,
+  "radius": 1000,
+  "position": [40000.0, 0.0, 0.0],
+  "block": "minecraft:shroomlight"
+}

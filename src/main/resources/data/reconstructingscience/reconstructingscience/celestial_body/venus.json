@@ -1,0 +1,8 @@
+{
+  "dimension": "reconstructingscience:space",
+  "kind": "planet",
+  "mass": 8019000,
+  "radius": 900,
+  "position": [20000.0, 0.0, 0.0],
+  "block": "minecraft:yellow_terracotta"
+}

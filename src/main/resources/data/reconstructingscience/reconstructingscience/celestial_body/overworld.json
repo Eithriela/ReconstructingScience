@@ -1,0 +1,15 @@
+{
+  "dimension": "reconstructingscience:space",
+  "kind": "planet",
+  "mass": 11000000,
+  "radius": 1000,
+  "position": [0.0, 0.0, 0.0],
+  "block": "minecraft:moss_block",
+  "surface": {
+    "dimension": "minecraft:overworld",
+    "exit_height": 2000,
+    "entry_height": 1800,
+    "space_margin": 200,
+    "landing_margin": 100
+  }
+}

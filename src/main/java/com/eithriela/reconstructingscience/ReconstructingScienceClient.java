@@ -2,8 +2,13 @@ package com.eithriela.reconstructingscience;
 
 import com.eithriela.reconstructingscience.block.entity.ModBlockEntities;
 import com.eithriela.reconstructingscience.client.FlatscreenMonitorRenderer;
+import com.eithriela.reconstructingscience.client.SeamlessTransitionScreen;
+import com.eithriela.reconstructingscience.client.SpaceDimensionEffects;
+import com.eithriela.reconstructingscience.space.ModSpace;
 import net.minecraft.client.Minecraft;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent;
+import net.neoforged.neoforge.client.event.RegisterDimensionTransitionScreenEvent;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -28,6 +33,17 @@ public class ReconstructingScienceClient {
     @SubscribeEvent
     static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.FLATSCREEN_MONITOR.get(), FlatscreenMonitorRenderer::new);
+    }
+
+    @SubscribeEvent
+    static void registerDimensionEffects(RegisterDimensionSpecialEffectsEvent event) {
+        event.register(ReconstructingScience.id("space"), new SpaceDimensionEffects());
+    }
+
+    @SubscribeEvent
+    static void registerTransitionScreens(RegisterDimensionTransitionScreenEvent event) {
+        event.registerIncomingEffect(ModSpace.SPACE, SeamlessTransitionScreen::new);
+        event.registerOutgoingEffect(ModSpace.SPACE, SeamlessTransitionScreen::new);
     }
 
     @SubscribeEvent

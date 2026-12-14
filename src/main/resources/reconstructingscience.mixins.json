@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.eithriela.reconstructingscience.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "EntityMixin",
+    "LivingEntityMixin",
+    "ServerSubLevelMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
