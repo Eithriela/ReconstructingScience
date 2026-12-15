@@ -12,6 +12,21 @@ index 3ec2b17..e96a2b3 100644
  
  
  
+diff --git a/shaders/lang/en_US.lang b/shaders/lang/en_US.lang
+index 5acf5f5..a54ec2f 100644
+--- a/shaders/lang/en_US.lang
++++ b/shaders/lang/en_US.lang
+@@ -675,6 +675,10 @@ option.NIGHT_NEBULAE.comment=Adds galaxy-style nebulae to the night sky. The neb
+ value.NIGHT_NEBULAE.-1=OFF
+ value.NIGHT_NEBULAE.1=§eON
+ 
++option.RS_SKYBOX_STYLE=Space Skybox Style
++option.RS_SKYBOX_STYLE.comment=The starry sky of the Reconstructing Science space dimension. §eComplementary§r: Unbound's stars and Night Nebula all around. §eSolas§r: the stars and Milky Way band of Solas Shader.
++value.RS_SKYBOX_STYLE.1=Complementary
++value.RS_SKYBOX_STYLE.2=Solas
+ option.NIGHT_NEBULA_I=Night Nebula Brightness
+ option.NIGHT_NEBULA_I.comment=Adjusts the brightness of Night Nebulae.
+ 
 diff --git a/shaders/lib/atmospherics/nightNebula.glsl b/shaders/lib/atmospherics/nightNebula.glsl
 index 2e977fd..d356bdd 100644
 --- a/shaders/lib/atmospherics/nightNebula.glsl
@@ -68,10 +83,18 @@ index 2e977fd..d356bdd 100644
      float timescaled = TIME * timescale;
  
 diff --git a/shaders/lib/common.glsl b/shaders/lib/common.glsl
-index 893e5b6..fa3a5d6 100644
+index 893e5b6..5c83705 100644
 --- a/shaders/lib/common.glsl
 +++ b/shaders/lib/common.glsl
-@@ -939,7 +939,9 @@
+@@ -89,6 +89,7 @@
+ 
+     #define AURORA_STYLE_DEFINE -1 //[-1 0 1 2]
+     #define NIGHT_NEBULAE -1 //[-1 1]
++    #define RS_SKYBOX_STYLE 1 //[1 2]
+     #define NIGHT_NEBULA_I 100 //[10 12 15 25 30 35 40 45 50 55 60 65 70 75 80 85 90 95 100 110 120 130 140 150 160 170 180 190 200 220 240 260 280 300]
+     #define WEATHER_TEX_OPACITY 100 //[25 30 35 40 45 50 55 60 65 70 75 80 85 90 95 100 110 120 130 140 150 160 170 180 190 200 220 240 260 280 300 325 350 375 400 425 450 475 500 550 600 650 700 750 800 850 900]
+     #define SPECIAL_BIOME_WEATHER
+@@ -939,7 +940,9 @@
      #endif
      #include "/lib/materials/materialHandling/materialDefines.glsl"
  
@@ -83,25 +106,30 @@ index 893e5b6..fa3a5d6 100644
      #else
        float tAmin     = fract(sunAngle - 0.033333333);
 diff --git a/shaders/lib/moddedDimensions.glsl b/shaders/lib/moddedDimensions.glsl
-index 03058f4..c90973c 100644
+index 03058f4..f338cc6 100644
 --- a/shaders/lib/moddedDimensions.glsl
 +++ b/shaders/lib/moddedDimensions.glsl
-@@ -74,3 +74,9 @@
+@@ -74,3 +74,14 @@
  #ifdef CURRENT_EUPHORIA_PATCHES_DIMENSION_IRONS_SPELLBOOKS_POCKET_DIMENSION
      #define DIMENSION_CUSTOM_SKY
  #endif
 +
-+// Reconstructing Science space: the night sky with its Milky Way (the night nebula) all around
++// Reconstructing Science space: the night sky with its Milky Way (the night nebula) all around (skybox style 1),
++// or Solas's stars and Milky Way (style 2, /lib/rs/solasSky.glsl) in place of both
 +#ifdef RS_SPACE
 +    #undef NIGHT_NEBULAE
-+    #define NIGHT_NEBULAE 1
++    #if RS_SKYBOX_STYLE == 2
++        #define NIGHT_NEBULAE -1
++    #else
++        #define NIGHT_NEBULAE 1
++    #endif
 +#endif
 diff --git b/shaders/lib/rs/celestialBodies.glsl b/shaders/lib/rs/celestialBodies.glsl
 new file mode 100644
-index 0000000..8bfbcc0
+index 0000000..2355f09
 --- /dev/null
 +++ b/shaders/lib/rs/celestialBodies.glsl
-@@ -0,0 +1,360 @@
+@@ -0,0 +1,372 @@
 +// Reconstructing Science: draws the stars and planets of the space dimension (reconstructingscience:space) as
 +// perfect spheres, by tracing each view ray against them. Planets get a surface, Complementary Unbound's volumetric
 +// clouds wrapped around them in a spherical shell, and a scattering atmosphere with cloud shadows (light shafts at
@@ -421,19 +449,31 @@ index 0000000..8bfbcc0
 +    }
 +
 +    if (clouds) {
++        // The cloud shell is the top sphere minus the base sphere. A ray that passes through the base sphere crosses the
++        // shell twice: on the way down (near) and, unless it hits the ground first, on the way back up (far). The far
++        // crossing shows the clouds curving away beyond the horizon, so leaving it out cuts them off along the cloud
++        // base's horizon.
 +        vec2 tTop = RS_RaySphere(rayDir, center, cloudTop);
 +        vec2 tBase = RS_RaySphere(rayDir, center, cloudBase);
-+        float a = max(tTop.x, 0.0);
-+        float b = min(tTop.y, tEnd);
-+        if (tBase.x < tBase.y) {
-+            if (tBase.x > 0.0) b = min(b, tBase.x); // coming from above: stop at the cloud base
-+            else a = max(a, tBase.y);              // from below the base: start where the ray rises through it
-+        }
-+        if (tTop.x < tTop.y && b > a) {
++        if (tTop.x < tTop.y) {
++            vec2 near = vec2(max(tTop.x, 0.0), min(tTop.y, tEnd));
++            vec2 far = vec2(1.0, -1.0);
++            if (tBase.x < tBase.y) {
++                far = vec2(max(tBase.y, 0.0), near.y);
++                near.y = min(near.y, tBase.x);
++            }
 +            vec3 ambient = light * mix(vec3(0.3), scatterColor * 0.5, min1(density * 0.5)) * 0.6;
-+            vec4 cloudSample = RS_MarchClouds(rayDir, center, a, b, cloudBase, cloudThickness, coverage, scale, angle,
-+                                              toStar, light, ambient, dither);
-+            c = c * cloudSample.a + cloudSample.rgb;
++            // Back to front: the far crossing, then the near one over it.
++            if (far.y > far.x) {
++                vec4 cloudSample = RS_MarchClouds(rayDir, center, far.x, far.y, cloudBase, cloudThickness, coverage,
++                                                  scale, angle, toStar, light, ambient, dither);
++                c = c * cloudSample.a + cloudSample.rgb;
++            }
++            if (near.y > near.x) {
++                vec4 cloudSample = RS_MarchClouds(rayDir, center, near.x, near.y, cloudBase, cloudThickness, coverage,
++                                                  scale, angle, toStar, light, ambient, dither);
++                c = c * cloudSample.a + cloudSample.rgb;
++            }
 +        }
 +    }
 +
@@ -566,6 +606,75 @@ index 0000000..f60fe8f
 +}
 +
 +#endif
+diff --git b/shaders/lib/rs/solasSky.glsl b/shaders/lib/rs/solasSky.glsl
+new file mode 100644
+index 0000000..5f07bd7
+--- /dev/null
++++ b/shaders/lib/rs/solasSky.glsl
+@@ -0,0 +1,63 @@
++// Reconstructing Science: the Solas skybox style (RS_SKYBOX_STYLE 2) of the space dimension.
++// Stars and Milky Way band from Solas Shader V3.3 by Septonious (lib/atmosphere/stars.glsl and milkyWay.glsl), as
++// Solas draws them above its Karman line, with its default settings. Differences: the sky no longer drifts with time
++// or camera position, so it stays fixed relative to the stars and planets of the mod.
++// The Milky Way texture is Solas's shaders/tex/milkyWay.png, copied to lib/rs/milkyWay.png.
++
++#ifndef INCLUDE_RS_SOLAS_SKY
++#define INCLUDE_RS_SOLAS_SKY
++
++uniform sampler2D rsMilkyWay;
++
++#define RS_SOLAS_SKY_INTENSITY 1.0       // overall brightness, on top of Solas's own values
++#define RS_SOLAS_MILKY_WAY_BRIGHTNESS 2.0 // Solas's MILKY_WAY_BRIGHTNESS
++#define RS_SOLAS_STAR_BRIGHTNESS 1.0      // Solas's STAR_BRIGHTNESS
++#define RS_SOLAS_STAR_AMOUNT 1.0          // Solas's STAR_AMOUNT
++
++const vec3 rsSolasLightNight = normalize(vec3(128.0, 186.0, 254.0)) * 0.35; // Solas's default night light colour
++
++float RS_SolasNoise(vec2 pos) {
++    return fract(sin(dot(pos, vec2(12.9898, 4.1414))) * 43758.5453);
++}
++
++vec3 RS_GetSolasSky(vec3 viewPos) {
++    vec3 worldDir = normalize(mat3(gbufferModelViewInverse) * viewPos);
++    float VoU = worldDir.y;
++    vec3 sky = vec3(0.0);
++
++    // Milky Way
++    float nebulaFactor = 0.0;
++    float milkyWayVisibility = (VoU * 0.5 + 0.5) * RS_SOLAS_MILKY_WAY_BRIGHTNESS;
++    if (milkyWayVisibility > 0.1) {
++        vec2 planeCoord = worldDir.zx / (abs(worldDir.y) + 1.0);
++        planeCoord *= 0.75;
++        planeCoord.x *= 2.0;
++        planeCoord.x -= 0.2;
++        planeCoord.y -= 0.7;
++
++        vec4 milkyWay = texture2D(rsMilkyWay, planeCoord * 0.5 + 0.6);
++        milkyWay.rgb = (rsSolasLightNight * 1.75 + vec3(0.25)) * milkyWay.rgb * pow(milkyWay.a, 3.0) * length(milkyWay.rgb) * milkyWayVisibility;
++        nebulaFactor = length(milkyWay.rgb) * 2.0;
++        sky += milkyWay.rgb;
++    }
++
++    // Stars
++    float starVisibility = sqrt(VoU * 0.5 + 0.5);
++    if (starVisibility > 0.1) {
++        vec2 planeCoord = worldDir.xz / (abs(worldDir.y) + 1.0) * 0.7;
++
++        const float amount = RS_SOLAS_STAR_AMOUNT;
++        vec2 planeCoord0 = floor(planeCoord * 500.0 * amount) / (500.0 * amount);
++        vec2 planeCoord1 = floor(planeCoord * 1000.0 * amount) / (1000.0 * amount);
++
++        float starNoise = RS_SolasNoise(planeCoord0 + 8.0) * RS_SolasNoise(planeCoord1 + 14.0);
++        float stars = clamp(starNoise - (0.825 - nebulaFactor * 0.125), 0.0, 1.0);
++        stars = min(stars * stars * stars * 512.0, 16.0);
++
++        sky += (stars + pow2(max(starNoise - 0.95, 0.0)) * 2048.0) * mix(rsSolasLightNight, vec3(0.2), 0.4) * starVisibility * RS_SOLAS_STAR_BRIGHTNESS;
++    }
++
++    return sky * RS_SOLAS_SKY_INTENSITY;
++}
++
++#endif
 diff --git a/shaders/lib/util/commonFunctions.glsl b/shaders/lib/util/commonFunctions.glsl
 index 317c2c5..29e16cc 100644
 --- a/shaders/lib/util/commonFunctions.glsl
@@ -680,7 +789,7 @@ index 4c752c2..9d8096c 100644
      float sunFactor = SdotU < 0.0 ? clamp(SdotU + 0.375, 0.0, 0.75) * 1.33333 : clamp(SdotU + 0.03125, 0.0, 0.0625) * 16.0;
  #endif
 diff --git a/shaders/program/deferred1.glsl b/shaders/program/deferred1.glsl
-index 81e990a..4b2a592 100644
+index 81e990a..3e42728 100644
 --- a/shaders/program/deferred1.glsl
 +++ b/shaders/program/deferred1.glsl
 @@ -24,7 +24,7 @@ flat in vec3 upVec, sunVec, eastVec;
@@ -692,7 +801,25 @@ index 81e990a..4b2a592 100644
  float sunFactor = SdotU < 0.0 ? clamp(SdotU + 0.375, 0.0, 0.75) * 1.33333 : clamp(SdotU + 0.03125, 0.0, 0.0625) * 16.0;
  float sunVisibility = clamp(SdotU + 0.0625, 0.0, 0.125) * 8.0;
  float sunVisibility2 = sunVisibility * sunVisibility;
-@@ -269,6 +269,10 @@ float CalculateLinearDepth(float depth_sample, float near_plane, float far_plane
+@@ -235,10 +235,16 @@ float CalculateLinearDepth(float depth_sample, float near_plane, float far_plane
+     #include "/lib/atmospherics/nightNebula.glsl"
+ #endif
+ 
++#if defined RS_SPACE && RS_SKYBOX_STYLE == 2
++    #include "/lib/rs/solasSky.glsl"
++#endif
++
+ #ifdef DIMENSION_SPACE
+     vec3 GetSpaceStars(vec3 viewPos, float VdotU, float VdotS) {
+         vec3 stars = vec3(0.0);
+-        #if STAR_BRIGHTNESS != 3
++        #if defined RS_SPACE && RS_SKYBOX_STYLE == 2
++            stars = RS_GetSolasSky(viewPos); // Reconstructing Science space: Solas's stars and Milky Way instead
++        #elif STAR_BRIGHTNESS != 3
+             vec2 starCoord = GetStarCoord(viewPos, 0.5);
+             stars = GetStars(starCoord, VdotU, VdotS, 1.0, 0.0);
+             #if STAR_LAYER_OW == 1 || STAR_LAYER_OW == 3
+@@ -269,6 +275,10 @@ float CalculateLinearDepth(float depth_sample, float near_plane, float far_plane
      #include "/lib/atmospherics/clouds/mainClouds.glsl"
  #endif
  
@@ -703,7 +830,7 @@ index 81e990a..4b2a592 100644
  #if defined END && defined END_STARS
      #include "/lib/atmospherics/enderStars.glsl"
  #endif
-@@ -654,6 +658,11 @@ void main() {
+@@ -654,6 +664,11 @@ void main() {
          color.rgb += pow4(skyFade) * GetEnderNebula(nebulaViewPos, VdotU) * (1.0 - maxBlindnessDarkness) * blackHoleEventHorizon;
      #endif
  
@@ -950,9 +1077,18 @@ index 4939d6b..9a31afa 100644
  float sunVisibility = clamp(SdotU + 0.0625, 0.0, 0.125) * 8.0;
  float sunVisibility2 = sunVisibility * sunVisibility;
 diff --git a/shaders/shaders.properties b/shaders/shaders.properties
-index b8c0dfc..54c4465 100644
+index b8c0dfc..8968978 100644
 --- a/shaders/shaders.properties
 +++ b/shaders/shaders.properties
+@@ -39,7 +39,7 @@
+             screen.COLORGRADING_SETTINGS=<empty> <empty> COLORGRADING <empty> GR_RR GR_GR GR_RG GR_GG GR_RB GR_GB GR_BR GR_RC GR_BG GR_GC GR_BB GR_BC
+         screen.WORLD_BLUR_SETTINGS=<empty> <empty> WORLD_BLUR WB_FOV_SCALED WB_CHROMATIC WB_ANAMORPHIC <empty> <empty> WB_DOF_I WB_DOF_FOCUS <empty> <empty> WB_DB_DAY_I WB_DB_NIGHT_I WB_DB_RAIN_I WB_DB_WATER_I WB_DB_NETHER_I WB_DB_END_I
+         screen.TAA_SETTINGS=<empty> <empty> TAA_DEFINE <empty> <empty> <empty> TAA_SMOOTHING TAA_JITTER TAA_MOVEMENT_IMPROVEMENT_FILTER <empty> <empty> <empty> FXAA_STRENGTH FXAA_TAA_INTERACTION
+-    screen.ATMOSPHERE_SETTINGS=<empty> <empty> [ATM_COLOR_SETTINGS] [CLOUD_SETTINGS] [FOG_SETTINGS] [SUN_MOON_SETTINGS] [NETHER_SETTINGS] [WEATHER_SETTINGS] [END_SETTINGS] NIGHT_STAR_AMOUNT AURORA_STYLE_DEFINE AURORA_CONDITION NIGHT_NEBULAE NIGHT_NEBULA_I RAINBOWS RAINBOW_STYLE_DEFINE
++    screen.ATMOSPHERE_SETTINGS=<empty> <empty> [ATM_COLOR_SETTINGS] [CLOUD_SETTINGS] [FOG_SETTINGS] [SUN_MOON_SETTINGS] [NETHER_SETTINGS] [WEATHER_SETTINGS] [END_SETTINGS] NIGHT_STAR_AMOUNT AURORA_STYLE_DEFINE AURORA_CONDITION NIGHT_NEBULAE NIGHT_NEBULA_I RAINBOWS RAINBOW_STYLE_DEFINE RS_SKYBOX_STYLE
+         screen.CLOUD_SETTINGS=<empty> <empty> CLOUD_STYLE_DEFINE <empty> <empty> <empty> CLOUD_ALT1 CLOUD_SPEED_MULT CLOUD_CLOSED_AREA_CHECK CLOUD_SHADOWS [CLOUD_COLOR_SETTINGS] <empty> <empty> <empty> [CLOUD_UNBOUND_SETTINGS] [CLOUD_REIMAGINED_SETTINGS]
+             screen.CLOUD_COLOR_SETTINGS=<empty> <empty> CLOUD_R CLOUD_G CLOUD_B
+             screen.CLOUD_UNBOUND_SETTINGS=<empty> <empty> CLOUD_UNBOUND_AMOUNT CLOUD_UNBOUND_SIZE_MULT CLOUD_UNBOUND_RAIN_ADD
 @@ -254,6 +254,7 @@
          program.world-1/shadow.enabled=false
          program.world1/shadow.enabled=false
@@ -1033,7 +1169,7 @@ index b8c0dfc..54c4465 100644
          program.world_planet/shadow_voxels.enabled=false
          program.world_cave_void/shadow_voxels.enabled=false
          program.world_no_clouds/shadow_voxels.enabled=false
-@@ -624,6 +634,11 @@
+@@ -624,6 +634,13 @@
  
      customTexture.epWatermark=lib/textures/euphoria_patches.png
  
@@ -1041,6 +1177,8 @@ index b8c0dfc..54c4465 100644
 +    # (lib/rs/celestialData.glsl), and the planets' surface textures
 +    customTexture.rsCelestialData = reconstructingscience:dynamic/celestial_data
 +    customTexture.rsPlanetAtlas = reconstructingscience:dynamic/planet_atlas
++    # Milky Way of the Solas skybox style (RS_SKYBOX_STYLE 2), copied from Solas Shader V3.3's shaders/tex/milkyWay.png
++    customTexture.rsMilkyWay = lib/rs/milkyWay.png
 +
      #if USE_TEXTURE_PALETTE == 1
          texture.composite.depthtex2=palettes/palette1.png

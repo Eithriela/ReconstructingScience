@@ -19,8 +19,9 @@ import java.util.Set;
  * Surface textures of the planets being drawn, packed into one texture that the shader pack binds with
  * {@code customTexture.rsPlanetAtlas}. The atlas has {@value #SLOTS} slots of {@value #SLOT_WIDTH} x
  * {@value #SLOT_HEIGHT} in a 2 x 4 grid, one per planet, each holding an equirectangular map (longitude across, north
- * pole at the top). Textures of any 2:1 size are scaled to fit. When every slot is taken, the slot used longest ago
- * is reused. The atlas is created the first time a planet has a texture.
+ * pole at the top). Textures of any 2:1 size are scaled to fit. Cubemaps (a 4:3 cross or a 6:1 strip, see
+ * {@link CubemapProjection}) are reprojected to that format when they load, so the shader only ever sees one. When
+ * every slot is taken, the slot used longest ago is reused. The atlas is created the first time a planet has a texture.
  */
 public final class PlanetTextureAtlas {
     public static final ResourceLocation ATLAS_TEXTURE = ReconstructingScience.id("dynamic/planet_atlas");
@@ -67,7 +68,17 @@ public final class PlanetTextureAtlas {
                 return -1;
             }
             try (NativeImage scaled = new NativeImage(SLOT_WIDTH, SLOT_HEIGHT, false)) {
-                source.resizeSubRectTo(0, 0, source.getWidth(), source.getHeight(), scaled);
+                CubemapProjection.Layout cubemap = CubemapProjection.Layout.of(source);
+                if (cubemap != null) {
+                    CubemapProjection.toEquirectangular(source, cubemap, scaled);
+                } else {
+                    if (source.getWidth() != 2 * source.getHeight()) {
+                        ReconstructingScience.LOGGER.warn("Planet texture {} is {} x {}: expected a 2:1 equirectangular "
+                                + "map, a 4:3 cubemap cross or a 6:1 cubemap strip", texture, source.getWidth(),
+                                source.getHeight());
+                    }
+                    source.resizeSubRectTo(0, 0, source.getWidth(), source.getHeight(), scaled);
+                }
                 scaled.copyRect(pixels, 0, 0, (free % COLUMNS) * SLOT_WIDTH, (free / COLUMNS) * SLOT_HEIGHT,
                         SLOT_WIDTH, SLOT_HEIGHT, false, false);
             }

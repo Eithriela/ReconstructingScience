@@ -2,6 +2,8 @@ package com.eithriela.reconstructingscience;
 
 import com.eithriela.reconstructingscience.block.ModBlocks;
 import com.eithriela.reconstructingscience.block.entity.ModBlockEntities;
+import com.eithriela.reconstructingscience.block.holo.HoloprojectorBlockEntity;
+import com.eithriela.reconstructingscience.network.ModNetwork;
 import dan200.computercraft.api.peripheral.PeripheralCapability;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import com.eithriela.reconstructingscience.item.ModItems;
@@ -60,6 +62,8 @@ public class ReconstructingScience {
         ModBlockEntities.register(modEventBus);
         ModSpace.register(modEventBus);
         modEventBus.addListener(this::registerCapabilities);
+        modEventBus.addListener(ModNetwork::register);
+        NeoForge.EVENT_BUS.addListener(HoloprojectorBlockEntity::onChunkSent);
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
 
@@ -70,10 +74,12 @@ public class ReconstructingScience {
     private void commonSetup(FMLCommonSetupEvent event) {
     }
 
-    // Expose the flatscreen monitor to CC: Tweaked computers as a peripheral, on every side.
+    // Expose the flatscreen monitor and the holo-projector to CC: Tweaked computers as peripherals, on every side.
     private void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(PeripheralCapability.get(), ModBlockEntities.FLATSCREEN_MONITOR.get(),
                 (monitor, side) -> monitor.getPeripheral());
+        event.registerBlockEntity(PeripheralCapability.get(), ModBlockEntities.HOLOPROJECTOR.get(),
+                (holo, side) -> holo.getPeripheral());
     }
 
     // Add the example block item to the building blocks tab
@@ -84,6 +90,7 @@ public class ReconstructingScience {
             event.accept(ModBlocks.MAGNESIUM_BRICKS);
             event.accept(ModBlocks.MAGNESIUM_SMALL_BRICKS);
             event.accept(ModBlocks.FLATSCREEN_MONITOR);
+            event.accept(ModBlocks.HOLOPROJECTOR);
 //            event.accept(ModItems.ELECTROMAGNETIC_TURBINE);
 //            event.accept(ModItems.ELECTROMAGNETIC_CRYSTAL);
 //            event.accept(ModItems.MAGNESIUM_OXIDE);

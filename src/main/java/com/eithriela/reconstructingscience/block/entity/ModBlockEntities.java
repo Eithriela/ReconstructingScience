@@ -2,6 +2,7 @@ package com.eithriela.reconstructingscience.block.entity;
 
 import com.eithriela.reconstructingscience.ReconstructingScience;
 import com.eithriela.reconstructingscience.block.ModBlocks;
+import com.eithriela.reconstructingscience.block.holo.HoloprojectorBlockEntity;
 import com.eithriela.reconstructingscience.block.monitor.FlatscreenMonitorBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -17,6 +18,12 @@ public class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FlatscreenMonitorBlockEntity>> FLATSCREEN_MONITOR =
             BLOCK_ENTITIES.register("flatscreen_monitor", () -> BlockEntityType.Builder
                     .of(FlatscreenMonitorBlockEntity::new, ModBlocks.FLATSCREEN_MONITOR.get())
+                    .build(null));
+
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HoloprojectorBlockEntity>> HOLOPROJECTOR =
+            BLOCK_ENTITIES.register("holoprojector", () -> BlockEntityType.Builder
+                    .of(HoloprojectorBlockEntity::new, ModBlocks.HOLOPROJECTOR.get())
                     .build(null));
 
     public static void register(IEventBus eventBus) {

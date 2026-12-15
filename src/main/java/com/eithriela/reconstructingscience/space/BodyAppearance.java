@@ -14,8 +14,9 @@ import java.util.Optional;
  *
  * @param color      planets: surface colour, used when there is no texture. Stars: colour of the light they give
  * @param brightness stars only: strength of their light. 1 lights a planet like the overworld sun
- * @param texture    planets: an equirectangular (2:1) surface texture, for example
- *                   {@code reconstructingscience:textures/planet/venus.png}; without one the surface is a simple test pattern
+ * @param texture    planets: a surface texture, for example {@code reconstructingscience:textures/planet/venus.png}.
+ *                   Either an equirectangular map (2:1) or a cubemap (a 4:3 cross or a 6:1 strip, see
+ *                   {@code client/sky/CubemapProjection}). Without one the surface is a simple test pattern
  * @param atmosphere the glowing layer of air around a planet, if it has one
  * @param clouds     the cloud layer of a planet, if it has one
  */

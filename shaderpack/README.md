@@ -3,7 +3,9 @@
 `rs-space.patch` turns a copy of **Complementary Unbound r5.10.1 + Euphoria Patches 1.11.7** into a pack that draws
 the `reconstructingscience:space` dimension properly:
 
-- One black night sky all around, with Unbound's stars and Milky Way (night nebula), and no horizon.
+- One black night sky all around, with no horizon. Two skybox styles, set by **Atmosphere > Space Skybox Style**
+  (`RS_SKYBOX_STYLE`): **Complementary** (default), Unbound's stars and Milky Way (night nebula), or **Solas**, the stars
+  and Milky Way band of Solas Shader V3.3.
 - Every star and planet from the datapack drawn as a perfect sphere at its position and radius.
 - Planets lit by their own nearest star, so planets on opposite sides of a star each face it correctly. Planets eclipse each other.
 - Unbound's volumetric clouds wrapped around each planet in a spherical shell, drifting about the planet's y axis.
@@ -11,7 +13,8 @@ the `reconstructingscience:space` dimension properly:
 - Shadows and lighting of ships and blocks in space come from the star. The mod's Iris mixin aims the shadow map at it.
 
 All other dimensions compile exactly as before: every change is behind `#ifdef RS_SPACE`. The only exception is the
-`RS_SDOTU(x)` wrapper, which is just `(x)` outside the space dimension.
+`RS_SDOTU(x)` wrapper, which is just `(x)` outside the space dimension, and the `RS_SKYBOX_STYLE` option, which nothing
+outside the space dimension reads.
 
 The patched pack is already in `run/shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.7 + RS Space`.
 It's a separate copy, so Euphoria Patcher never overwrites it. Select it in Iris.
@@ -22,7 +25,9 @@ It's a separate copy, so Euphoria Patcher never overwrites it. Select it in Iris
    `ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.7 + RS Space`. Copy its `.txt` settings file too.
 2. In that copy's root folder (the one containing `shaders/`), run
    `git apply path/to/shaderpack/rs-space.patch`.
-3. To ship a zip, zip the copy's root folder so `shaders/` is at the top level of the zip.
+3. For the Solas skybox style, copy `shaders/tex/milkyWay.png` and `milkyWay.png.mcmeta` out of the
+   `Solas Shader V3.3.zip` shaderpack into the copy's `shaders/lib/rs/`. The patch doesn't contain Solas's texture.
+4. To ship a zip, zip the copy's root folder so `shaders/` is at the top level of the zip.
 
 The patch only applies to exactly this Complementary/Euphoria version. For another version, redo the edits listed
 below by hand. They are small, apart from the new files.
@@ -36,19 +41,21 @@ New files:
 | `shaders/world_rs_space/*` | Copy of Euphoria's `world_space` folder (airless space) with `#define RS_SPACE` added. `gbuffers_skybasic` and `gbuffers_skytextured` only discard, because the deferred pass draws the whole sky. |
 | `shaders/lib/rs/celestialData.glsl` | Reads the bodies from the mod's data texture. Replaces the sun vector with the direction to the nearest star. |
 | `shaders/lib/rs/celestialBodies.glsl` | Traces the stars and planets: surfaces, spherical clouds, atmosphere, eclipses. |
+| `shaders/lib/rs/solasSky.glsl` | The Solas skybox style: Solas Shader V3.3's stars and Milky Way band as Solas draws them above its Karman line, without the drift with time and camera position. Samples `lib/rs/milkyWay.png` (not in the patch, see above) |
 
 Edited files:
 
 | File | Change |
 | --- | --- |
 | `shaders/dimension.properties` | `dimension.world_rs_space = reconstructingscience:space` |
-| `shaders/shaders.properties` | `customTexture.rsCelestialData` and `customTexture.rsPlanetAtlas` (the mod's dynamic textures), and `program.world_rs_space/...enabled=false` next to every `program.world_space/...` toggle |
+| `shaders/shaders.properties` | `customTexture.rsCelestialData` and `customTexture.rsPlanetAtlas` (the mod's dynamic textures), `customTexture.rsMilkyWay` (the Solas Milky Way), `RS_SKYBOX_STYLE` in the Atmosphere screen, and `program.world_rs_space/...enabled=false` next to every `program.world_space/...` toggle |
 | `shaders/lib/util/commonFunctions.glsl` | In `RS_SPACE`: includes `celestialData.glsl`, makes `GetSunVector()` point at the star, and defines `RS_SDOTU` |
 | `shaders/program/*.glsl`, `photonics/shader_interface.glsl`, `lib/voxelization/lightVoxelization.glsl` | `SdotU = RS_SDOTU(dot(sunVec, upVec))`, so in space it's always noon and the star never dims to a sunset near the horizon |
-| `shaders/lib/common.glsl` | In `RS_SPACE`: `timeAngle = 0.25` (noon) |
-| `shaders/lib/moddedDimensions.glsl` | In `RS_SPACE`: night nebula (Milky Way) on |
+| `shaders/lib/common.glsl` | The `RS_SKYBOX_STYLE` option (1 Complementary, 2 Solas). In `RS_SPACE`: `timeAngle = 0.25` (noon) |
+| `shaders/lang/en_US.lang` | Name, description and values of `RS_SKYBOX_STYLE` |
+| `shaders/lib/moddedDimensions.glsl` | In `RS_SPACE`: night nebula (Milky Way) on, or off for the Solas style |
 | `shaders/lib/atmospherics/nightNebula.glsl` | In `RS_SPACE`: the nebula covers the whole sphere. The two hemisphere mappings are blended across the horizon. Split into `GetNightNebula` and `GetNightNebulaAt` |
-| `shaders/program/deferred1.glsl` | Includes `celestialBodies.glsl` and calls `RS_DrawCelestialBodies` after the sky, before clouds |
+| `shaders/program/deferred1.glsl` | Includes `celestialBodies.glsl` and calls `RS_DrawCelestialBodies` after the sky, before clouds. For the Solas style, `GetSpaceStars` returns `RS_GetSolasSky` instead of Unbound's stars |
 
 ## How the mod talks to the shader
 
@@ -81,13 +88,30 @@ Every field is optional. A body without an `appearance` gets a plain default for
 | --- | --- |
 | `color` | Planets: surface colour of the test pattern. Stars: light colour |
 | `brightness` | Stars only: light strength |
-| `texture` | Equirectangular map (2:1, longitude across, north pole at the top) in a resource pack. Scaled to 1024 x 512 |
+| `texture` | Surface texture in a resource pack: an equirectangular map (2:1, longitude across, north pole at the top) or a cubemap (4:3 cross or 6:1 strip, see below). Stored as a 1024 x 512 equirectangular map |
 | `atmosphere.height` | Thickness of the atmosphere in blocks |
 | `atmosphere.density` | 1 is Earth-like |
 | `atmosphere.color` | Scattering strength per colour channel |
 | `clouds.altitude`, `clouds.thickness` | The shell, in blocks above the surface |
 | `clouds.coverage`, `clouds.scale` | Relative to Unbound's own clouds |
 | `clouds.speed` | Drift in blocks/s at the cloud base |
+
+### Cubemap textures
+
+A cubemap holds six square faces in one image. The mod tells the layout from the aspect ratio and converts it to an
+equirectangular map when it loads (`client/sky/CubemapProjection`), so the shader is unchanged.
+
+```
+4:3 cross                     6:1 strip
+      +Y
+  -X  +Z  +X  -Z              +X  -X  +Y  -Y  +Z  -Z
+      -Y
+```
+
+Every face is drawn as seen from outside the planet. On the four side faces north (+y) is up, so the middle row of the
+cross runs west, south, east, north along the equator. The top face (+Y) is a map view, with north (-z) up and east (+x)
+right. The bottom face (-Y) is seen from below, with south (+z) up and east (+x) right. Empty cells of the cross are
+ignored.
 
 ## Tuning
 
@@ -97,3 +121,6 @@ The constants at the top of `lib/rs/celestialBodies.glsl` set the overall look:
 - `RS_ATMOSPHERE_SAMPLES` and `RS_CLOUD_MAX_STEPS` set quality against cost.
 
 Unbound's own cloud settings still apply: amount, size, speed, transparency and shading.
+
+The Solas style has its own constants at the top of `lib/rs/solasSky.glsl`: `RS_SOLAS_SKY_INTENSITY` for overall
+brightness, and Solas's own Milky Way brightness, star brightness and star amount.

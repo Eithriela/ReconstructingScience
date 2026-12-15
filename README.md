@@ -5,3 +5,5 @@ Flatscreen monitor - a modern looking version of the advanced monitor with 4x th
 
 Space travel:
 Fly upwards to go to space and explore many new worlds and new star systems. Space has realistic orbital mechanics, which can be challenging to work with.
+
+Complementary Unbound patch - works on top of the EuphoriaPatches patched version. Works with 5.10.1 + EP 1.11.7. Make sure to include Solas Shader V3.3 in the shaderpacks folder because the RS space patch uses a texture from that too.

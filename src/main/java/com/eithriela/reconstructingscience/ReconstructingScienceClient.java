@@ -2,6 +2,9 @@ package com.eithriela.reconstructingscience;
 
 import com.eithriela.reconstructingscience.block.entity.ModBlockEntities;
 import com.eithriela.reconstructingscience.client.FlatscreenMonitorRenderer;
+import com.eithriela.reconstructingscience.client.HoloTouchHandler;
+import com.eithriela.reconstructingscience.client.HoloprojectorRenderer;
+import net.neoforged.neoforge.client.event.InputEvent;
 import com.eithriela.reconstructingscience.client.SeamlessTransitionScreen;
 import com.eithriela.reconstructingscience.client.SpaceDimensionEffects;
 import com.eithriela.reconstructingscience.client.sky.CelestialShaderData;
@@ -38,6 +41,13 @@ public class ReconstructingScienceClient {
     @SubscribeEvent
     static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.FLATSCREEN_MONITOR.get(), FlatscreenMonitorRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.HOLOPROJECTOR.get(), HoloprojectorRenderer::new);
+    }
+
+    /** Right-clicking a hologram touches it. */
+    @SubscribeEvent
+    static void onInteractionKey(InputEvent.InteractionKeyMappingTriggered event) {
+        HoloTouchHandler.onInteraction(event);
     }
 
     @SubscribeEvent

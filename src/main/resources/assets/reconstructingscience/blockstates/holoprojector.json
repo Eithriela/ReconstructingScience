@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "reconstructingscience:block/holoprojector" },
+    "facing=east": { "model": "reconstructingscience:block/holoprojector", "y": 90 },
+    "facing=south": { "model": "reconstructingscience:block/holoprojector", "y": 180 },
+    "facing=west": { "model": "reconstructingscience:block/holoprojector", "y": 270 }
+  }
+}

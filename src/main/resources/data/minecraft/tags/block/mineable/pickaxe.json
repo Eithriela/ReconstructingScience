@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "reconstructingscience:flatscreen_monitor"
+    "reconstructingscience:flatscreen_monitor",
+    "reconstructingscience:holoprojector"
   ]
 }

@@ -6,13 +6,14 @@
   "position": [0.0, 0.0, 0.0],
   "surface": {
     "dimension": "minecraft:overworld",
-    "exit_height": 2000,
-    "entry_height": 1800,
-    "space_margin": 200,
-    "landing_margin": 100
+    "exit_height": 600,
+    "entry_height": 500,
+    "space_margin": 10,
+    "landing_margin": 10
   },
   "appearance": {
     "color": [0.25, 0.45, 0.3],
+    "texture": "reconstructingscience:textures/planet/overworld.png",
     "atmosphere": {
       "height": 150,
       "density": 1.0,

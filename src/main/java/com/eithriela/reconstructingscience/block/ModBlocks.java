@@ -1,6 +1,7 @@
 package com.eithriela.reconstructingscience.block;
 
 import com.eithriela.reconstructingscience.ReconstructingScience;
+import com.eithriela.reconstructingscience.block.holo.HoloprojectorBlock;
 import com.eithriela.reconstructingscience.block.monitor.FlatscreenMonitorBlock;
 import com.eithriela.reconstructingscience.item.ModItems;
 import net.minecraft.world.level.material.MapColor;
@@ -36,6 +37,10 @@ public class ModBlocks {
     public static final DeferredBlock<FlatscreenMonitorBlock> FLATSCREEN_MONITOR = registerBlock("flatscreen_monitor",
             () -> new FlatscreenMonitorBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_GRAY).strength(2f).sound(SoundType.METAL).noOcclusion()));
+
+    public static final DeferredBlock<HoloprojectorBlock> HOLOPROJECTOR = registerBlock("holoprojector",
+            () -> new HoloprojectorBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL).strength(2f).sound(SoundType.METAL).noOcclusion()));
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {
         DeferredBlock<T> toReturn = BLOCKS.register(name, block);
