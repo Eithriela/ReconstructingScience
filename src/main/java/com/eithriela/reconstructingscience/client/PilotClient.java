@@ -1,0 +1,212 @@
+package com.eithriela.reconstructingscience.client;
+
+import com.eithriela.reconstructingscience.block.control.ControlSeatBlock;
+import com.eithriela.reconstructingscience.network.PilotTargetPayload;
+import com.eithriela.reconstructingscience.network.PilotTogglePayload;
+import com.mojang.blaze3d.platform.InputConstants;
+import com.simibubi.create.content.contraptions.actors.seat.SeatEntity;
+import dev.ryanhcode.sable.Sable;
+import dev.ryanhcode.sable.mixinhelpers.camera.camera_rotation.EntitySubLevelRotationHelper;
+import dev.ryanhcode.sable.sublevel.ClientSubLevel;
+import net.minecraft.client.Camera;
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.client.event.ViewportEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Quaterniond;
+import org.joml.Vector3d;
+import org.joml.Vector3f;
+
+/**
+ * Client side of pilot mode.
+ * <p>
+ * Sable turns a seated player's view with the ship: the camera looks along {@code shipOrientation * view(yaw, pitch)}.
+ * Sending that look direction as the target would make the target turn with the ship, and the ship chase it forever.
+ * So while piloting, the target is kept in world space: mouse movement turns the target, and every frame the
+ * player's yaw and pitch are set so the camera looks exactly at the target, whatever the ship does. The crosshair
+ * therefore marks the target, and the target circle (the ship's nose) drifts onto it as the ship turns.
+ */
+public final class PilotClient {
+    public static final KeyMapping PILOT_KEY = new KeyMapping("key.reconstructingscience.pilot_mode",
+            InputConstants.Type.KEYSYM, InputConstants.KEY_R, "key.categories.reconstructingscience");
+
+    private static final int CIRCLE_RADIUS = 7;
+    private static final int CIRCLE_COLOUR = 0xE055FFFF;
+    /** Ticks between target updates when the target hasn't moved, in case one was lost. */
+    private static final int RESEND_INTERVAL = 20;
+
+    /** Server says the player sits in a Control Seat whose terminal has pilot mode on. */
+    private static boolean active;
+    @Nullable
+    private static BlockPos seatPos;
+
+    /** World direction the pilot wants to face, or null until the first frame of piloting. */
+    @Nullable
+    private static Vector3d target;
+    /** Ship orientation, yaw and pitch from the last frame, to tell mouse movement apart. */
+    private static final Quaterniond lastShip = new Quaterniond();
+    private static float lastYaw;
+    private static float lastPitch;
+
+    @Nullable
+    private static Vector3f lastSent;
+    private static int ticksSinceSend;
+    /** Vertical field of view of the last rendered frame, in degrees. */
+    private static double fov = 70;
+
+    private PilotClient() {
+    }
+
+    public static void onStatus(boolean nowActive, BlockPos seat) {
+        if (!nowActive || !seat.equals(seatPos)) target = null;
+        active = nowActive;
+        seatPos = nowActive ? seat : null;
+    }
+
+    public static void reset() {
+        active = false;
+        seatPos = null;
+        target = null;
+        lastSent = null;
+    }
+
+    private static boolean isPiloting(@Nullable LocalPlayer player) {
+        return active && seatPos != null && player != null && player.getVehicle() instanceof SeatEntity;
+    }
+
+    // Input and syncing
+
+    public static void tick() {
+        Minecraft mc = Minecraft.getInstance();
+        LocalPlayer player = mc.player;
+        while (PILOT_KEY.consumeClick()) {
+            if (player != null && player.getVehicle() instanceof SeatEntity seat
+                    && mc.level.getBlockState(seat.blockPosition()).getBlock() instanceof ControlSeatBlock) {
+                PacketDistributor.sendToServer(PilotTogglePayload.INSTANCE);
+            }
+        }
+        if (!isPiloting(player)) {
+            target = null;
+            lastSent = null;
+            return;
+        }
+        if (target == null) return;
+
+        Vector3f direction = new Vector3f((float) target.x, (float) target.y, (float) target.z);
+        ticksSinceSend++;
+        if (lastSent == null || lastSent.distanceSquared(direction) > 1e-8f || ticksSinceSend >= RESEND_INTERVAL) {
+            PacketDistributor.sendToServer(new PilotTargetPayload(direction));
+            lastSent = direction;
+            ticksSinceSend = 0;
+        }
+    }
+
+    // View
+
+    /** The ship's forward direction in the world: the seat's facing turned by the ship's orientation. */
+    @Nullable
+    private static Vector3d shipForward(Minecraft mc) {
+        if (mc.level == null || seatPos == null) return null;
+        BlockState state = mc.level.getBlockState(seatPos);
+        if (!state.hasProperty(ControlSeatBlock.FACING)) return null;
+        Direction facing = state.getValue(ControlSeatBlock.FACING);
+        Vector3d forward = new Vector3d(facing.getStepX(), facing.getStepY(), facing.getStepZ());
+        ClientSubLevel ship = Sable.HELPER.getContainingClient(seatPos);
+        return ship == null ? forward : ship.renderPose().orientation().transform(forward);
+    }
+
+    /** Vanilla's look direction for a pitch and yaw, in degrees ({@code Entity#calculateViewVector}). */
+    private static Vector3d viewVector(float pitch, float yaw) {
+        double f = Math.toRadians(pitch);
+        double g = Math.toRadians(-yaw);
+        return new Vector3d(Math.sin(g) * Math.cos(f), -Math.sin(f), Math.cos(g) * Math.cos(f));
+    }
+
+    /** Points the camera at the target, in place of the ship turning it. */
+    public static void onCameraAngles(ViewportEvent.ComputeCameraAngles event) {
+        Minecraft mc = Minecraft.getInstance();
+        LocalPlayer player = mc.player;
+        if (!isPiloting(player) || event.getCamera().getEntity() != player) return;
+
+        float partialTick = (float) event.getPartialTick();
+        // The same orientation Sable's camera mixin applies this frame (identity in Sable's unlocked view).
+        Quaterniond ship = EntitySubLevelRotationHelper.getEntityOrientation(player,
+                s -> ((ClientSubLevel) s).renderPose(), partialTick, EntitySubLevelRotationHelper.Type.CAMERA);
+        if (ship == null) ship = new Quaterniond();
+
+        if (target == null) {
+            // Pilot mode just started: look where the ship points, so nothing moves.
+            target = shipForward(mc);
+            if (target == null) return;
+        } else if (Math.abs(player.getYRot() - lastYaw) > 1e-4f || Math.abs(player.getXRot() - lastPitch) > 1e-4f) {
+            // The mouse moved since the last frame. Apply the movement as seen in that frame.
+            target = lastShip.transform(viewVector(player.getXRot(), player.getYRot()));
+        }
+
+        Vector3d local = ship.transformInverse(new Vector3d(target)).normalize();
+        float yaw = (float) Math.toDegrees(Math.atan2(-local.x, local.z));
+        float pitch = (float) Math.toDegrees(-Math.asin(Math.clamp(local.y, -1, 1)));
+        player.setYRot(yaw);
+        player.yRotO = yaw;
+        player.setXRot(pitch);
+        player.xRotO = pitch;
+        player.setYHeadRot(yaw);
+        player.yHeadRotO = yaw;
+        if (!mc.options.getCameraType().isMirrored()) {
+            event.setYaw(yaw);
+            event.setPitch(pitch);
+        }
+        lastYaw = yaw;
+        lastPitch = pitch;
+        lastShip.set(ship);
+    }
+
+    public static void onComputeFov(ViewportEvent.ComputeFov event) {
+        if (event.usedConfiguredFov()) fov = event.getFOV();
+    }
+
+    // HUD
+
+    /** Draws the target circle where the ship's nose points. It sits on the crosshair once the ship faces the target. */
+    public static void renderHud(GuiGraphics graphics, DeltaTracker deltaTracker) {
+        Minecraft mc = Minecraft.getInstance();
+        if (!isPiloting(mc.player) || mc.options.hideGui || mc.options.getCameraType().isMirrored()) return;
+        Vector3d forward = shipForward(mc);
+        if (forward == null) return;
+
+        Camera camera = mc.gameRenderer.getMainCamera();
+        Vector3f look = camera.getLookVector();
+        Vector3f up = camera.getUpVector();
+        Vector3f left = camera.getLeftVector();
+        double depth = forward.x * look.x + forward.y * look.y + forward.z * look.z;
+        if (depth < 0.05) return; // Pointing behind the camera.
+
+        double scale = graphics.guiHeight() / 2.0 / Math.tan(Math.toRadians(fov) / 2);
+        double x = graphics.guiWidth() / 2.0
+                - (forward.x * left.x + forward.y * left.y + forward.z * left.z) / depth * scale;
+        double y = graphics.guiHeight() / 2.0
+                - (forward.x * up.x + forward.y * up.y + forward.z * up.z) / depth * scale;
+        drawCircle(graphics, (int) Math.round(x), (int) Math.round(y));
+    }
+
+    private static void drawCircle(GuiGraphics graphics, int cx, int cy) {
+        int steps = 48;
+        int lastX = Integer.MIN_VALUE, lastY = Integer.MIN_VALUE;
+        for (int i = 0; i < steps; i++) {
+            double angle = 2 * Math.PI * i / steps;
+            int px = cx + (int) Math.round(Math.cos(angle) * CIRCLE_RADIUS);
+            int py = cy + (int) Math.round(Math.sin(angle) * CIRCLE_RADIUS);
+            if (px == lastX && py == lastY) continue;
+            graphics.fill(px, py, px + 1, py + 1, CIRCLE_COLOUR);
+            lastX = px;
+            lastY = py;
+        }
+    }
+}

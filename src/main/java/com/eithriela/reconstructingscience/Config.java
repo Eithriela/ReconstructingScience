@@ -34,6 +34,24 @@ public class Config {
                     "costs far more memory than an overworld chunk. 0 turns this off.")
             .defineInRange("space.keepLoadedRadius", 64, 0, 1024);
 
+    public static final ModConfigSpec.DoubleValue CONTROL_LINEAR_DAMPING = BUILDER
+            .comment("Control Terminal, anti-gravity mode: how fast the ship's velocity is braked to zero, per second.",
+                    "Higher stops sooner but needs more thrust and can overshoot with slow-responding thrusters.")
+            .defineInRange("controlTerminal.linearDamping", 1.5, 0.1, 20.0);
+
+    public static final ModConfigSpec.DoubleValue CONTROL_ANGULAR_DAMPING = BUILDER
+            .comment("Control Terminal: how fast the ship's spin is braked toward the wanted spin, per second.")
+            .defineInRange("controlTerminal.angularDamping", 4.0, 0.1, 40.0);
+
+    public static final ModConfigSpec.DoubleValue CONTROL_PILOT_TURN_RATE = BUILDER
+            .comment("Control Terminal, pilot mode: wanted turn speed per radian of heading error, per second.",
+                    "Keep it at most a quarter of angularDamping, or the ship overshoots the target.")
+            .defineInRange("controlTerminal.pilotTurnRate", 1.0, 0.05, 10.0);
+
+    public static final ModConfigSpec.DoubleValue CONTROL_PILOT_MAX_TURN_SPEED = BUILDER
+            .comment("Control Terminal, pilot mode: fastest the ship is asked to turn, in degrees per second.")
+            .defineInRange("controlTerminal.pilotMaxTurnSpeed", 45.0, 1.0, 360.0);
+
     static final ModConfigSpec SPEC = BUILDER.build();
 
     private static boolean validateItemName(final Object obj) {

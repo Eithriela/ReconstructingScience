@@ -157,6 +157,10 @@ dependencies {
     // (Sable bundles Veil). Their APIs live in jar-in-jar files, which are not on the compile classpath.
     implementation "maven.modrinth:sable:${sable_version}+mc${minecraft_version}"
     implementation "maven.modrinth:create-aeronautics:${aeronautics_version}+mc${minecraft_version}"
+
+    // Create Propulsion: Simulated. The Control Terminal drives its thrusters through their block entities
+    // (AbstractThrusterBlockEntity, VectorThrusterBlockEntity, RcsThrusterBlockEntity), which are internal classes.
+    implementation "maven.modrinth:create-propulsion-simulated:${propulsion_version}"
     // Sable's math types (Pose3d, BoundingBox3d, ...) and its SableCompanion API are in a jar-in-jar, which loads at
     // runtime but is not on the compile classpath. extractSableCompanion pulls it out of the Sable jar.
     sableJar "maven.modrinth:sable:${sable_version}+mc${minecraft_version}"

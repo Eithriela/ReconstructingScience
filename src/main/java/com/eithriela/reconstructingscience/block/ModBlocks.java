@@ -1,6 +1,8 @@
 package com.eithriela.reconstructingscience.block;
 
 import com.eithriela.reconstructingscience.ReconstructingScience;
+import com.eithriela.reconstructingscience.block.control.ControlSeatBlock;
+import com.eithriela.reconstructingscience.block.control.ControlTerminalBlock;
 import com.eithriela.reconstructingscience.block.holo.HoloprojectorBlock;
 import com.eithriela.reconstructingscience.block.monitor.FlatscreenMonitorBlock;
 import com.eithriela.reconstructingscience.item.ModItems;
@@ -41,6 +43,14 @@ public class ModBlocks {
     public static final DeferredBlock<HoloprojectorBlock> HOLOPROJECTOR = registerBlock("holoprojector",
             () -> new HoloprojectorBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL).strength(2f).sound(SoundType.METAL).noOcclusion()));
+
+    public static final DeferredBlock<ControlTerminalBlock> CONTROL_TERMINAL = registerBlock("control_terminal",
+            () -> new ControlTerminalBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL).strength(2f).sound(SoundType.METAL).noOcclusion()));
+
+    public static final DeferredBlock<ControlSeatBlock> CONTROL_SEAT = registerBlock("control_seat",
+            () -> new ControlSeatBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GRAY).strength(1.5f).sound(SoundType.METAL).noOcclusion()));
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {
         DeferredBlock<T> toReturn = BLOCKS.register(name, block);

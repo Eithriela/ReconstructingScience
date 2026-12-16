@@ -5,6 +5,14 @@ import com.eithriela.reconstructingscience.client.FlatscreenMonitorRenderer;
 import com.eithriela.reconstructingscience.client.HoloTouchHandler;
 import com.eithriela.reconstructingscience.client.HoloprojectorRenderer;
 import net.neoforged.neoforge.client.event.InputEvent;
+import com.eithriela.reconstructingscience.client.PilotClient;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.ViewportEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import com.eithriela.reconstructingscience.client.SeamlessTransitionScreen;
 import com.eithriela.reconstructingscience.client.SpaceDimensionEffects;
 import com.eithriela.reconstructingscience.client.sky.CelestialShaderData;
@@ -48,6 +56,38 @@ public class ReconstructingScienceClient {
     @SubscribeEvent
     static void onInteractionKey(InputEvent.InteractionKeyMappingTriggered event) {
         HoloTouchHandler.onInteraction(event);
+    }
+
+    @SubscribeEvent
+    static void registerKeyMappings(RegisterKeyMappingsEvent event) {
+        event.register(PilotClient.PILOT_KEY);
+    }
+
+    /** The pilot mode target circle, drawn over the crosshair. */
+    @SubscribeEvent
+    static void registerGuiLayers(RegisterGuiLayersEvent event) {
+        event.registerAbove(VanillaGuiLayers.CROSSHAIR, ReconstructingScience.id("pilot_target"), PilotClient::renderHud);
+    }
+
+    @SubscribeEvent
+    static void onClientTick(ClientTickEvent.Post event) {
+        PilotClient.tick();
+    }
+
+    @SubscribeEvent
+    static void onCameraAngles(ViewportEvent.ComputeCameraAngles event) {
+        PilotClient.onCameraAngles(event);
+    }
+
+    /** Runs last, to see the field of view after every other mod changed it. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    static void onComputeFov(ViewportEvent.ComputeFov event) {
+        PilotClient.onComputeFov(event);
+    }
+
+    @SubscribeEvent
+    static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
+        PilotClient.reset();
     }
 
     @SubscribeEvent

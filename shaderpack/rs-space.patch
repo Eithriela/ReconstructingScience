@@ -13,7 +13,7 @@ index 3ec2b17..e96a2b3 100644
  
  
 diff --git a/shaders/lang/en_US.lang b/shaders/lang/en_US.lang
-index 5acf5f5..a54ec2f 100644
+index 5acf5f5..46f6e1a 100644
 --- a/shaders/lang/en_US.lang
 +++ b/shaders/lang/en_US.lang
 @@ -675,6 +675,10 @@ option.NIGHT_NEBULAE.comment=Adds galaxy-style nebulae to the night sky. The neb
@@ -21,14 +21,14 @@ index 5acf5f5..a54ec2f 100644
  value.NIGHT_NEBULAE.1=§eON
  
 +option.RS_SKYBOX_STYLE=Space Skybox Style
-+option.RS_SKYBOX_STYLE.comment=The starry sky of the Reconstructing Science space dimension. §eComplementary§r: Unbound's stars and Night Nebula all around. §eSolas§r: the stars and Milky Way band of Solas Shader.
++option.RS_SKYBOX_STYLE.comment=The starry sky of the Reconstructing Science space dimension, and of the Overworld at night and above its Karman line (y 500). §eComplementary§r: Unbound's stars and Night Nebula all around (the Night Nebula is always on in the Overworld). §eSolas§r: the stars and Milky Way band of Solas Shader (no Night Nebula).
 +value.RS_SKYBOX_STYLE.1=Complementary
 +value.RS_SKYBOX_STYLE.2=Solas
  option.NIGHT_NEBULA_I=Night Nebula Brightness
  option.NIGHT_NEBULA_I.comment=Adjusts the brightness of Night Nebulae.
  
 diff --git a/shaders/lib/atmospherics/nightNebula.glsl b/shaders/lib/atmospherics/nightNebula.glsl
-index 2e977fd..d356bdd 100644
+index 2e977fd..8cc0d7d 100644
 --- a/shaders/lib/atmospherics/nightNebula.glsl
 +++ b/shaders/lib/atmospherics/nightNebula.glsl
 @@ -75,6 +75,8 @@ vec2 warpCoords(vec2 coord, float warpAmount) {
@@ -40,7 +40,7 @@ index 2e977fd..d356bdd 100644
  vec3 GetNightNebula(vec3 viewPos, float VdotU, float VdotS) {
      float VdotUFactor = max0(VdotU);
      float starsAroundSun = 1.0;
-@@ -91,13 +93,15 @@ vec3 GetNightNebula(vec3 viewPos, float VdotU, float VdotS) {
+@@ -91,21 +93,24 @@ vec3 GetNightNebula(vec3 viewPos, float VdotU, float VdotS) {
          VdotUFactor = pow(VdotUFactor, horizonPower);
      #endif
  
@@ -50,7 +50,9 @@ index 2e977fd..d356bdd 100644
 +    #elif defined DIMENSION_SPACE_AIRLESS
          float nebulaFactor = pow2(VdotUFactor); // Visible in the daytime too
      #else
-         float nebulaFactor = pow2(VdotUFactor * min1(nightFactor * 2.0));
+-        float nebulaFactor = pow2(VdotUFactor * min1(nightFactor * 2.0));
++        // Reconstructing Science overworld: above the Karman line, visible by day and below the horizon too
++        float nebulaFactor = pow2(RS_KARMAN_REVEAL(VdotUFactor) * RS_KARMAN_REVEAL(min1(nightFactor * 2.0)));
      #endif
  
 -    #if NEBULA_HORIZON_STRENGTH < 10
@@ -58,20 +60,36 @@ index 2e977fd..d356bdd 100644
          float brightnessCompensation = 1.0 - (1.0 - horizonPower) * 0.5 * max0(originalVdotUFactor);
          nebulaFactor *= brightnessCompensation;
      #endif
-@@ -124,7 +128,22 @@ vec3 GetNightNebula(vec3 viewPos, float VdotU, float VdotS) {
+ 
+     #ifdef CLEAR_SKY_WHEN_RAINING
+-        nebulaFactor *= min1(invRainFactorDynamic + 0.4);
++        nebulaFactor *= RS_KARMAN_REVEAL(min1(invRainFactorDynamic + 0.4));
+     #else
+-        nebulaFactor *= invRainFactorDynamic;
++        nebulaFactor *= RS_KARMAN_REVEAL(invRainFactorDynamic);
+     #endif
+ 
+     nebulaFactor -= maxBlindnessDarkness;
+@@ -124,7 +129,28 @@ vec3 GetNightNebula(vec3 viewPos, float VdotU, float VdotS) {
  
      if (nebulaFactor < 0.001) return vec3(0.0);
  
 -    vec2 UV = GetStarCoord(viewPos, 0.75);
-+    #ifdef RS_SPACE
++    #if defined RS_SPACE || defined RS_OVERWORLD
 +        // The two hemisphere mappings each cover half the sky; blending them across the horizon removes the seam.
++        // They are GetStarCoordBothHemispheres's, which turn with STAR_ROTATION_TIME (0 in space).
 +        vec3 rsDir = normalize(mat3(gbufferModelViewInverse) * viewPos);
 +        vec3 rsAdjusted = vec3(rsDir.x, abs(rsDir.y), rsDir.z);
 +        vec2 rsUV = (rsAdjusted / (rsAdjusted.y + length(rsAdjusted.xz) * 0.75)).xz;
-+        float rsUpper = smoothstep(-0.12, 0.12, rsDir.y);
++        vec2 rsSpin = vec2(0.006 * STAR_ROTATION_TIME, 0.0);
++        #ifdef RS_SPACE
++            float rsUpper = smoothstep(-0.12, 0.12, rsDir.y);
++        #else
++            float rsUpper = smoothstep(-0.24, 0.0, rsDir.y); // overworld: the sky above the horizon is unchanged
++        #endif
 +        vec3 rsNebula = vec3(0.0);
-+        if (rsUpper > 0.0) rsNebula += rsUpper * GetNightNebulaAt(rsUV, nebulaFactor, VdotS, starsAroundSun);
-+        if (rsUpper < 1.0) rsNebula += (1.0 - rsUpper) * GetNightNebulaAt(rsUV + vec2(0.37, 0.21), nebulaFactor, VdotS, starsAroundSun);
++        if (rsUpper > 0.0) rsNebula += rsUpper * GetNightNebulaAt(rsUV + rsSpin, nebulaFactor, VdotS, starsAroundSun);
++        if (rsUpper < 1.0) rsNebula += (1.0 - rsUpper) * GetNightNebulaAt(rsUV - rsSpin + vec2(0.37, 0.21), nebulaFactor, VdotS, starsAroundSun);
 +        return rsNebula;
 +    #else
 +        return GetNightNebulaAt(GetStarCoord(viewPos, 0.75), nebulaFactor, VdotS, starsAroundSun);
@@ -82,8 +100,104 @@ index 2e977fd..d356bdd 100644
      float TIME = syncedTimeDynamic * 0.003 + 15.0;
      float timescaled = TIME * timescale;
  
+diff --git a/shaders/lib/atmospherics/sky.glsl b/shaders/lib/atmospherics/sky.glsl
+index 9315053..d230fae 100644
+--- a/shaders/lib/atmospherics/sky.glsl
++++ b/shaders/lib/atmospherics/sky.glsl
+@@ -145,6 +145,10 @@
+         // Dither to fix banding
+         finalSky = max(finalSky + (dither - 0.5) / 128.0, vec3(0.0));
+ 
++        #ifdef RS_OVERWORLD
++            finalSky *= 1.0 - rsKarmanFactor; // Reconstructing Science: above the Karman line the sky fades to black
++        #endif
++
+         #if RETRO_LOOK == 1
+             finalSky = vec3(0.0);
+         #elif RETRO_LOOK ==2
+@@ -201,6 +205,10 @@
+             finalSky = mix(finalSky, caveFogColor, GetCaveFactor() * VdotUmax0M);
+         #endif
+ 
++        #ifdef RS_OVERWORLD
++            finalSky *= 1.0 - rsKarmanFactor; // Reconstructing Science: above the Karman line the sky fades to black
++        #endif
++
+         #if RETRO_LOOK == 1 || RETRO_LOOK == 2
+             finalSky = vec3(0.0);
+         #endif
+diff --git a/shaders/lib/atmospherics/stars.glsl b/shaders/lib/atmospherics/stars.glsl
+index 1df5f32..453812a 100644
+--- a/shaders/lib/atmospherics/stars.glsl
++++ b/shaders/lib/atmospherics/stars.glsl
+@@ -9,7 +9,7 @@
+     #define STAR_ROTATION_TIME syncedTime
+ #endif
+ 
+-#ifdef CELESTIAL_BOTH_HEMISPHERES_INTERNAL
++#if defined CELESTIAL_BOTH_HEMISPHERES_INTERNAL || defined RS_OVERWORLD // Reconstructing Science: stars below the horizon above the Karman line
+ vec2 GetStarCoordBothHemispheres(vec3 viewPos, float sphereness) {
+     vec3 wpos = normalize((gbufferModelViewInverse * vec4(viewPos * 1000.0, 1.0)).xyz);
+     float ySign = sign(wpos.y);
+@@ -38,7 +38,7 @@ vec2 GetStarCoordUpperHemisphere(vec3 viewPos, float sphereness) {
+ }
+ 
+ vec2 GetStarCoord(vec3 viewPos, float sphereness) {
+-    #ifdef CELESTIAL_BOTH_HEMISPHERES_INTERNAL
++    #if defined CELESTIAL_BOTH_HEMISPHERES_INTERNAL || defined RS_OVERWORLD // same as the upper one above the horizon
+         return GetStarCoordBothHemispheres(viewPos, sphereness);
+     #else
+         return GetStarCoordUpperHemisphere(viewPos, sphereness);
+@@ -50,7 +50,7 @@ float GetStarDayFactor() {
+     #ifdef DIMENSION_SPACE_ATMOSPHERE
+         starDayFactor = max(starDayFactor, 0.35); // Stars are a bit visible during the day
+     #endif
+-    return mix(starDayFactor, 1.0, DAYLIGHT_STARS_AMOUNT * 0.01);
++    return RS_KARMAN_REVEAL(mix(starDayFactor, 1.0, DAYLIGHT_STARS_AMOUNT * 0.01));
+ }
+ 
+ vec3 GetStars(vec2 starCoord,float VdotU, float VdotS, float sizeMult, float starAmount) {
+@@ -69,8 +69,8 @@ vec3 GetStars(vec2 starCoord,float VdotU, float VdotS, float sizeMult, float sta
+             horizonFactor = 0.0;
+         #endif
+     #else
+-        if (VdotU < 0.0) return vec3(0.0);
+-        float starBelowHorizonBrightness = min1(VdotU * 3.0);
++        float starBelowHorizonBrightness = RS_KARMAN_REVEAL(clamp01(VdotU * 3.0));
++        if (starBelowHorizonBrightness <= 0.0) return vec3(0.0);
+         float horizonFactor = 0.0;
+     #endif
+ 
+@@ -105,9 +105,9 @@ vec3 GetStars(vec2 starCoord,float VdotU, float VdotS, float sizeMult, float sta
+     star *= GetStarDayFactor();
+ 
+     #ifdef CLEAR_SKY_WHEN_RAINING
+-        star *= min1(invRainFactorDynamic + 0.4);
++        star *= RS_KARMAN_REVEAL(min1(invRainFactorDynamic + 0.4));
+     #else
+-        star *= invRainFactorDynamic;
++        star *= RS_KARMAN_REVEAL(invRainFactorDynamic);
+     #endif
+ 
+     vec3 starColor = GetStarColor(starCoord,
+diff --git a/shaders/lib/atmospherics/volumetricLight/volumetricLight.glsl b/shaders/lib/atmospherics/volumetricLight/volumetricLight.glsl
+index b051174..a5eb5a5 100644
+--- a/shaders/lib/atmospherics/volumetricLight/volumetricLight.glsl
++++ b/shaders/lib/atmospherics/volumetricLight/volumetricLight.glsl
+@@ -16,6 +16,11 @@ vec4 GetVolumetricLight(inout float vlFactor, vec3 translucentMult, float lViewP
+ // ============================== Step 1: Prepare Factors ============================== //
+     float vlMult = 1.0 - maxBlindnessDarkness;
+ 
++    #ifdef RS_OVERWORLD
++        // Reconstructing Science: no air to scatter light above the Karman line (an early out further down skips the work)
++        if (isEyeInWater == 0) vlMult *= 1.0 - rsKarmanFactor;
++    #endif
++
+     #if defined BEDROCK_NOISE && defined OVERWORLD
+         if ((cameraPosition.y < bedrockLevel) && (eyeBrightnessM < 0.4)) return vec4(0.0);
+     #endif
 diff --git a/shaders/lib/common.glsl b/shaders/lib/common.glsl
-index 893e5b6..5c83705 100644
+index 893e5b6..d9229ce 100644
 --- a/shaders/lib/common.glsl
 +++ b/shaders/lib/common.glsl
 @@ -89,6 +89,7 @@
@@ -94,7 +208,25 @@ index 893e5b6..5c83705 100644
      #define NIGHT_NEBULA_I 100 //[10 12 15 25 30 35 40 45 50 55 60 65 70 75 80 85 90 95 100 110 120 130 140 150 160 170 180 190 200 220 240 260 280 300]
      #define WEATHER_TEX_OPACITY 100 //[25 30 35 40 45 50 55 60 65 70 75 80 85 90 95 100 110 120 130 140 150 160 170 180 190 200 220 240 260 280 300 325 350 375 400 425 450 475 500 550 600 650 700 750 800 850 900]
      #define SPECIAL_BIOME_WEATHER
-@@ -939,7 +940,9 @@
+@@ -540,6 +541,17 @@
+     #if defined DIMENSION_SPACE || defined DIMENSION_CAVE_VOID
+         #include "/lib/moddedDimensions.glsl"
+     #endif
++    // Reconstructing Science: the overworld (world0) has a Karman line, and its night sky is the space skybox style
++    // (RS_SKYBOX_STYLE): Unbound's stars with the night nebula, or Solas's stars and Milky Way in place of both
++    #if defined OVERWORLD && !defined DIMENSION_SPACE && !defined DIMENSION_CAVE_VOID
++        #define RS_OVERWORLD
++        #undef NIGHT_NEBULAE
++        #if RS_SKYBOX_STYLE == 2
++            #define NIGHT_NEBULAE -1
++        #else
++            #define NIGHT_NEBULAE 1
++        #endif
++    #endif
+     #ifdef CELESTIAL_BOTH_HEMISPHERES
+         #define CELESTIAL_BOTH_HEMISPHERES_INTERNAL
+     #elif defined DIMENSION_SPACE_AIRLESS
+@@ -939,7 +951,9 @@
      #endif
      #include "/lib/materials/materialHandling/materialDefines.glsl"
  
@@ -105,6 +237,52 @@ index 893e5b6..5c83705 100644
        float timeAngle = worldTimeSmooth / 24000.0;
      #else
        float tAmin     = fract(sunAngle - 0.033333333);
+@@ -974,6 +988,16 @@
+     float noonFactor = sqrt(noonFactorRaw);
+     float nightFactor = max(sin(timeAngle * (-6.28318530718)), 0.0);
+     float invNightFactor = 1.0 - nightFactor;
++    // Reconstructing Science: 0 below the overworld's Karman line, rising smoothly to 1 at RS_KARMAN_TOP. The sky
++    // darkens by it, and RS_KARMAN_REVEAL(x) lifts the night sky's visibility x towards 1 (day, rain, below horizon)
++    #ifdef RS_OVERWORLD
++        #define RS_KARMAN_LINE 500.0 // y where the sky starts to darken
++        #define RS_KARMAN_TOP 1500.0 // y where it is the black space sky (ships leave for space at y 2000)
++        float rsKarmanFactor = smoothstep(RS_KARMAN_LINE, RS_KARMAN_TOP, cameraPosition.y);
++        #define RS_KARMAN_REVEAL(x) mix(x, 1.0, rsKarmanFactor)
++    #else
++        #define RS_KARMAN_REVEAL(x) (x)
++    #endif
+     float altitudeVisibility = 0.0;
+ 
+     float cloudHeightM = isnan(cloudHeight) ? 192.0 : cloudHeight;
+diff --git a/shaders/lib/materials/materialMethods/reflectionBackground.glsl b/shaders/lib/materials/materialMethods/reflectionBackground.glsl
+index dfad0e8..0641e93 100644
+--- a/shaders/lib/materials/materialMethods/reflectionBackground.glsl
++++ b/shaders/lib/materials/materialMethods/reflectionBackground.glsl
+@@ -6,6 +6,11 @@
+ #endif
+ 
+ #if defined OVERWORLD && ( defined COMPOSITE && defined SKY_EFFECT_REFLECTION_OPAQUE || !defined COMPOSITE && defined SKY_EFFECT_REFLECTION_TRANSLUCENT)
++    #if defined RS_OVERWORLD && RS_SKYBOX_STYLE == 2 && !defined VOXY_PATCH
++        #define RS_REFLECT_SOLAS_SKY // Reconstructing Science: the Solas skybox style, as in the sky
++        #include "/lib/rs/solasSky.glsl"
++    #endif
++
+     void DoSkyEffectReflection(inout vec3 skyReflection, vec3 playerPos, vec3 normalMR, vec3 nViewPosR, float RVdotU, float RVdotS, float dither, vec3 viewPos, vec3 sunVec, vec3 nViewPos) {
+         float cloudLinearDepth = 1.0;
+         float skyFade = 1.0;
+@@ -34,7 +39,11 @@
+             vec2 starCoord = GetStarCoord(nViewPosR, 0.5);
+             float starSize = 1.0;
+         #endif
+-        #if STAR_BRIGHTNESS != 3
++        #ifdef RS_REFLECT_SOLAS_SKY
++            #if STAR_BRIGHTNESS != 3
++                skyReflection += RS_GetOverworldSolasSky(nViewPosR, RVdotU);
++            #endif
++        #elif STAR_BRIGHTNESS != 3
+             vec3 starColor = GetStars(starCoord, RVdotU, RVdotS, 1.0 * starSize, 0.0);
+ 
+             #define ADD_STAR_LAYER_OW1 (STAR_LAYER_OW == 1 || STAR_LAYER_OW == 3)
 diff --git a/shaders/lib/moddedDimensions.glsl b/shaders/lib/moddedDimensions.glsl
 index 03058f4..f338cc6 100644
 --- a/shaders/lib/moddedDimensions.glsl
@@ -608,11 +786,11 @@ index 0000000..f60fe8f
 +#endif
 diff --git b/shaders/lib/rs/solasSky.glsl b/shaders/lib/rs/solasSky.glsl
 new file mode 100644
-index 0000000..5f07bd7
+index 0000000..0846ca4
 --- /dev/null
 +++ b/shaders/lib/rs/solasSky.glsl
-@@ -0,0 +1,63 @@
-+// Reconstructing Science: the Solas skybox style (RS_SKYBOX_STYLE 2) of the space dimension.
+@@ -0,0 +1,74 @@
++// Reconstructing Science: the Solas skybox style (RS_SKYBOX_STYLE 2) of the space dimension and of the overworld.
 +// Stars and Milky Way band from Solas Shader V3.3 by Septonious (lib/atmosphere/stars.glsl and milkyWay.glsl), as
 +// Solas draws them above its Karman line, with its default settings. Differences: the sky no longer drifts with time
 +// or camera position, so it stays fixed relative to the stars and planets of the mod.
@@ -673,6 +851,17 @@ index 0000000..5f07bd7
 +
 +    return sky * RS_SOLAS_SKY_INTENSITY;
 +}
++
++#ifdef RS_OVERWORLD
++    #include "/lib/atmospherics/stars.glsl"
++
++    // The overworld: shown like Unbound's stars (GetStars), at night above the horizon, and by day, below the horizon and
++    // through rain too above the Karman line
++    vec3 RS_GetOverworldSolasSky(vec3 viewPos, float VdotU) {
++        float visibility = RS_KARMAN_REVEAL(clamp01(VdotU * 3.0)) * GetStarDayFactor() * RS_KARMAN_REVEAL(invRainFactorDynamic);
++        return visibility > 0.0 ? RS_GetSolasSky(viewPos) * visibility : vec3(0.0);
++    }
++#endif
 +
 +#endif
 diff --git a/shaders/lib/util/commonFunctions.glsl b/shaders/lib/util/commonFunctions.glsl
@@ -789,7 +978,7 @@ index 4c752c2..9d8096c 100644
      float sunFactor = SdotU < 0.0 ? clamp(SdotU + 0.375, 0.0, 0.75) * 1.33333 : clamp(SdotU + 0.03125, 0.0, 0.0625) * 16.0;
  #endif
 diff --git a/shaders/program/deferred1.glsl b/shaders/program/deferred1.glsl
-index 81e990a..3e42728 100644
+index 81e990a..b799f47 100644
 --- a/shaders/program/deferred1.glsl
 +++ b/shaders/program/deferred1.glsl
 @@ -24,7 +24,7 @@ flat in vec3 upVec, sunVec, eastVec;
@@ -801,25 +990,57 @@ index 81e990a..3e42728 100644
  float sunFactor = SdotU < 0.0 ? clamp(SdotU + 0.375, 0.0, 0.75) * 1.33333 : clamp(SdotU + 0.03125, 0.0, 0.0625) * 16.0;
  float sunVisibility = clamp(SdotU + 0.0625, 0.0, 0.125) * 8.0;
  float sunVisibility2 = sunVisibility * sunVisibility;
-@@ -235,10 +235,16 @@ float CalculateLinearDepth(float depth_sample, float near_plane, float far_plane
+@@ -227,7 +227,7 @@ float CalculateLinearDepth(float depth_sample, float near_plane, float far_plane
+     #include "/lib/atmospherics/netherNoise.glsl"
+ #endif
+ 
+-#if defined BEDROCK_NOISE || defined DIMENSION_SPACE
++#if defined BEDROCK_NOISE || defined DIMENSION_SPACE || (defined RS_OVERWORLD && defined BORDER_FOG)
+     #include "/lib/atmospherics/stars.glsl"
+ #endif
+ 
+@@ -235,10 +235,18 @@ float CalculateLinearDepth(float depth_sample, float near_plane, float far_plane
      #include "/lib/atmospherics/nightNebula.glsl"
  #endif
  
-+#if defined RS_SPACE && RS_SKYBOX_STYLE == 2
+-#ifdef DIMENSION_SPACE
++#if (defined RS_SPACE || (defined RS_OVERWORLD && defined BORDER_FOG)) && RS_SKYBOX_STYLE == 2
 +    #include "/lib/rs/solasSky.glsl"
 +#endif
 +
- #ifdef DIMENSION_SPACE
++#if defined DIMENSION_SPACE || (defined RS_OVERWORLD && defined BORDER_FOG) // Reconstructing Science: for the overworld above its Karman line
      vec3 GetSpaceStars(vec3 viewPos, float VdotU, float VdotS) {
          vec3 stars = vec3(0.0);
 -        #if STAR_BRIGHTNESS != 3
 +        #if defined RS_SPACE && RS_SKYBOX_STYLE == 2
 +            stars = RS_GetSolasSky(viewPos); // Reconstructing Science space: Solas's stars and Milky Way instead
++        #elif defined RS_OVERWORLD && RS_SKYBOX_STYLE == 2 && STAR_BRIGHTNESS != 3
++            stars = RS_GetOverworldSolasSky(viewPos, VdotU);
 +        #elif STAR_BRIGHTNESS != 3
              vec2 starCoord = GetStarCoord(viewPos, 0.5);
              stars = GetStars(starCoord, VdotU, VdotS, 1.0, 0.0);
              #if STAR_LAYER_OW == 1 || STAR_LAYER_OW == 3
-@@ -269,6 +275,10 @@ float CalculateLinearDepth(float depth_sample, float near_plane, float far_plane
+@@ -255,7 +263,7 @@ float CalculateLinearDepth(float depth_sample, float near_plane, float far_plane
+     }
+ #endif
+ 
+-#if defined DIMENSION_SPACE && defined BORDER_FOG
++#if (defined DIMENSION_SPACE || defined RS_OVERWORLD) && defined BORDER_FOG
+     vec3 GetSpaceBorderFogSky(vec3 viewPos, float VdotU, float VdotS) {
+         vec3 skyStuff = GetSpaceStars(viewPos, VdotU, VdotS);
+         #if NIGHT_NEBULAE == 1
+@@ -263,12 +271,21 @@ float CalculateLinearDepth(float depth_sample, float near_plane, float far_plane
+         #endif
+         return skyStuff;
+     }
++    #ifdef RS_OVERWORLD
++        #define RS_BORDER_FOG_SKY rsKarmanFactor // the stars show through the fog of far terrain only above the Karman line
++    #else
++        #define RS_BORDER_FOG_SKY 1.0
++    #endif
+ #endif
+ 
+ #ifdef VL_CLOUDS_ACTIVE
      #include "/lib/atmospherics/clouds/mainClouds.glsl"
  #endif
  
@@ -830,7 +1051,29 @@ index 81e990a..3e42728 100644
  #if defined END && defined END_STARS
      #include "/lib/atmospherics/enderStars.glsl"
  #endif
-@@ -654,6 +664,11 @@ void main() {
+@@ -514,8 +531,8 @@ void main() {
+ 
+         waterRefColor = color.rgb;
+         DoFog(color, skyFade, lViewPos, playerPos, VdotU, VdotS, dither, false, 0.0);
+-        #if defined DIMENSION_SPACE && defined BORDER_FOG
+-            if (skyFade > 0.01) color.rgb += pow4(skyFade) * GetSpaceBorderFogSky(viewPos.xyz, VdotU, VdotS);
++        #if (defined DIMENSION_SPACE || defined RS_OVERWORLD) && defined BORDER_FOG
++            if (skyFade * RS_BORDER_FOG_SKY > 0.01) color.rgb += pow4(skyFade) * RS_BORDER_FOG_SKY * GetSpaceBorderFogSky(viewPos.xyz, VdotU, VdotS);
+         #endif
+     } else {
+         #if defined DISTANT_HORIZONS || defined VOXY
+@@ -558,8 +575,8 @@ void main() {
+                 waterRefColor = color.rgb;
+ 
+                 DoFog(color, skyFade, lViewPos, playerPos, VdotU, VdotS, dither, false, 0.0);
+-                #if defined DIMENSION_SPACE && defined BORDER_FOG
+-                    if (skyFade > 0.01) color.rgb += pow4(skyFade) * GetSpaceBorderFogSky(viewPos.xyz, VdotU, VdotS);
++                #if (defined DIMENSION_SPACE || defined RS_OVERWORLD) && defined BORDER_FOG
++                    if (skyFade * RS_BORDER_FOG_SKY > 0.01) color.rgb += pow4(skyFade) * RS_BORDER_FOG_SKY * GetSpaceBorderFogSky(viewPos.xyz, VdotU, VdotS);
+                 #endif
+             } else
+         #endif
+@@ -654,6 +671,11 @@ void main() {
          color.rgb += pow4(skyFade) * GetEnderNebula(nebulaViewPos, VdotU) * (1.0 - maxBlindnessDarkness) * blackHoleEventHorizon;
      #endif
  
@@ -960,7 +1203,7 @@ index 661823e..622ae61 100644
  float sunVisibility = clamp(SdotU + 0.0625, 0.0, 0.125) * 8.0;
  float sunVisibility2 = sunVisibility * sunVisibility;
 diff --git a/shaders/program/gbuffers_skybasic.glsl b/shaders/program/gbuffers_skybasic.glsl
-index 5d4f00e..830dd72 100644
+index 5d4f00e..fc3b967 100644
 --- a/shaders/program/gbuffers_skybasic.glsl
 +++ b/shaders/program/gbuffers_skybasic.glsl
 @@ -32,7 +32,7 @@ flat in vec4 glColor;
@@ -972,6 +1215,28 @@ index 5d4f00e..830dd72 100644
  float sunFactor = SdotU < 0.0 ? clamp(SdotU + 0.375, 0.0, 0.75) * 1.33333 : clamp(SdotU + 0.03125, 0.0, 0.0625) * 16.0;
  float sunVisibility = clamp(SdotU + 0.0625, 0.0, 0.125) * 8.0;
  float sunVisibility2 = sunVisibility * sunVisibility;
+@@ -68,6 +68,10 @@ const int doSimpleTonemap = 15;
+     #include "/lib/atmospherics/shootingStars.glsl"
+ #endif
+ 
++#if defined RS_OVERWORLD && RS_SKYBOX_STYLE == 2
++    #include "/lib/rs/solasSky.glsl"
++#endif
++
+ #ifdef CAVE_FOG
+     #include "/lib/atmospherics/fog/caveFactor.glsl"
+ #endif
+@@ -138,7 +142,9 @@ void main() {
+         vec2 starCoord = GetStarCoord(viewPos.xyz, 0.5);
+         #if STAR_BRIGHTNESS != 3
+             vec3 starColor = vec3(0.0);
+-            #ifndef DIMENSION_SPACE
++            #if defined RS_OVERWORLD && RS_SKYBOX_STYLE == 2
++                starColor = RS_GetOverworldSolasSky(viewPos.xyz, VdotU); // Reconstructing Science: the Solas skybox style
++            #elif !defined DIMENSION_SPACE
+                 starColor = GetStars(starCoord, VdotU, VdotS, 1.0, 0.0);
+ 
+                 #define ADD_STAR_LAYER_OW1 (STAR_LAYER_OW == 1 || STAR_LAYER_OW == 3)
 diff --git a/shaders/program/gbuffers_skytextured.glsl b/shaders/program/gbuffers_skytextured.glsl
 index e4437bc..9a34697 100644
 --- a/shaders/program/gbuffers_skytextured.glsl

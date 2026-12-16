@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "reconstructingscience:block/control_terminal" },
+    "facing=east": { "model": "reconstructingscience:block/control_terminal", "y": 90 },
+    "facing=south": { "model": "reconstructingscience:block/control_terminal", "y": 180 },
+    "facing=west": { "model": "reconstructingscience:block/control_terminal", "y": 270 }
+  }
+}

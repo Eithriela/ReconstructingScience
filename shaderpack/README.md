@@ -1,7 +1,7 @@
 # Space shader for Complementary Unbound + Euphoria Patches
 
 `rs-space.patch` turns a copy of **Complementary Unbound r5.10.1 + Euphoria Patches 1.11.7** into a pack that draws
-the `reconstructingscience:space` dimension properly:
+the `reconstructingscience:space` dimension properly, and gives the Overworld a Karman line:
 
 - One black night sky all around, with no horizon. Two skybox styles, set by **Atmosphere > Space Skybox Style**
   (`RS_SKYBOX_STYLE`): **Complementary** (default), Unbound's stars and Milky Way (night nebula), or **Solas**, the stars
@@ -11,10 +11,16 @@ the `reconstructingscience:space` dimension properly:
 - Unbound's volumetric clouds wrapped around each planet in a spherical shell, drifting about the planet's y axis.
 - An atmosphere glow with haze, and light shafts from the clouds' shadows.
 - Shadows and lighting of ships and blocks in space come from the star. The mod's Iris mixin aims the shadow map at it.
+- In the Overworld (`world0`), above the Karman line at y 500 the sky fades smoothly to black, reaching it at y 1500
+  (before ships leave for space at y 2000). The night skybox shows through as it fades, by day too, below the horizon
+  and through rain, and light shafts fade out with the air. The Overworld's night sky on the ground is the selected
+  space skybox style as well: with **Complementary** the night nebula is always on, with **Solas** the Solas stars and
+  Milky Way replace Unbound's stars and the nebula.
 
-All other dimensions compile exactly as before: every change is behind `#ifdef RS_SPACE`. The only exception is the
-`RS_SDOTU(x)` wrapper, which is just `(x)` outside the space dimension, and the `RS_SKYBOX_STYLE` option, which nothing
-outside the space dimension reads.
+All other dimensions compile exactly as before: every change is behind `#ifdef RS_SPACE` or `#ifdef RS_OVERWORLD`
+(`world0`, defined in `lib/common.glsl`). The only exceptions are the `RS_SDOTU(x)` and `RS_KARMAN_REVEAL(x)`
+wrappers, which are just `(x)` elsewhere, and the `RS_SKYBOX_STYLE` option, which nothing else reads. `world0` is also
+the fallback for modded dimensions without their own folder in `dimension.properties`, so those get the Karman line too.
 
 The patched pack is already in `run/shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.7 + RS Space`.
 It's a separate copy, so Euphoria Patcher never overwrites it. Select it in Iris.
@@ -41,7 +47,7 @@ New files:
 | `shaders/world_rs_space/*` | Copy of Euphoria's `world_space` folder (airless space) with `#define RS_SPACE` added. `gbuffers_skybasic` and `gbuffers_skytextured` only discard, because the deferred pass draws the whole sky. |
 | `shaders/lib/rs/celestialData.glsl` | Reads the bodies from the mod's data texture. Replaces the sun vector with the direction to the nearest star. |
 | `shaders/lib/rs/celestialBodies.glsl` | Traces the stars and planets: surfaces, spherical clouds, atmosphere, eclipses. |
-| `shaders/lib/rs/solasSky.glsl` | The Solas skybox style: Solas Shader V3.3's stars and Milky Way band as Solas draws them above its Karman line, without the drift with time and camera position. Samples `lib/rs/milkyWay.png` (not in the patch, see above) |
+| `shaders/lib/rs/solasSky.glsl` | The Solas skybox style: Solas Shader V3.3's stars and Milky Way band as Solas draws them above its Karman line, without the drift with time and camera position. Samples `lib/rs/milkyWay.png` (not in the patch, see above). `RS_GetOverworldSolasSky` adds the Overworld's visibility (night, horizon, rain, Karman line) |
 
 Edited files:
 
@@ -51,11 +57,16 @@ Edited files:
 | `shaders/shaders.properties` | `customTexture.rsCelestialData` and `customTexture.rsPlanetAtlas` (the mod's dynamic textures), `customTexture.rsMilkyWay` (the Solas Milky Way), `RS_SKYBOX_STYLE` in the Atmosphere screen, and `program.world_rs_space/...enabled=false` next to every `program.world_space/...` toggle |
 | `shaders/lib/util/commonFunctions.glsl` | In `RS_SPACE`: includes `celestialData.glsl`, makes `GetSunVector()` point at the star, and defines `RS_SDOTU` |
 | `shaders/program/*.glsl`, `photonics/shader_interface.glsl`, `lib/voxelization/lightVoxelization.glsl` | `SdotU = RS_SDOTU(dot(sunVec, upVec))`, so in space it's always noon and the star never dims to a sunset near the horizon |
-| `shaders/lib/common.glsl` | The `RS_SKYBOX_STYLE` option (1 Complementary, 2 Solas). In `RS_SPACE`: `timeAngle = 0.25` (noon) |
+| `shaders/lib/common.glsl` | The `RS_SKYBOX_STYLE` option (1 Complementary, 2 Solas). In `RS_SPACE`: `timeAngle = 0.25` (noon). Defines `RS_OVERWORLD` in `world0`, where it sets `NIGHT_NEBULAE` from the skybox style, and the Karman line: `RS_KARMAN_LINE`, `RS_KARMAN_TOP`, `rsKarmanFactor` (0 below the line, 1 at the top) and `RS_KARMAN_REVEAL(x)` (`mix(x, 1.0, rsKarmanFactor)`) |
 | `shaders/lang/en_US.lang` | Name, description and values of `RS_SKYBOX_STYLE` |
+| `shaders/lib/atmospherics/sky.glsl` | In `RS_OVERWORLD`: `GetSky` and `GetLowQualitySky` fade by `1 - rsKarmanFactor`, so the sky, border fog and sky reflections go black together |
+| `shaders/lib/atmospherics/stars.glsl` | In `RS_OVERWORLD`: `GetStarCoord` uses the both-hemispheres mapping (the same above the horizon), and the day, rain and below-horizon visibility of the stars go through `RS_KARMAN_REVEAL` |
+| `shaders/lib/atmospherics/volumetricLight/volumetricLight.glsl` | In `RS_OVERWORLD`, out of water: light shafts fade by `1 - rsKarmanFactor` |
+| `shaders/lib/materials/materialMethods/reflectionBackground.glsl` | In `RS_OVERWORLD` with the Solas style: reflected stars are the Solas sky (not in Voxy's programs) |
+| `shaders/program/gbuffers_skybasic.glsl` | In `RS_OVERWORLD` with the Solas style: `RS_GetOverworldSolasSky` instead of Unbound's stars |
 | `shaders/lib/moddedDimensions.glsl` | In `RS_SPACE`: night nebula (Milky Way) on, or off for the Solas style |
-| `shaders/lib/atmospherics/nightNebula.glsl` | In `RS_SPACE`: the nebula covers the whole sphere. The two hemisphere mappings are blended across the horizon. Split into `GetNightNebula` and `GetNightNebulaAt` |
-| `shaders/program/deferred1.glsl` | Includes `celestialBodies.glsl` and calls `RS_DrawCelestialBodies` after the sky, before clouds. For the Solas style, `GetSpaceStars` returns `RS_GetSolasSky` instead of Unbound's stars |
+| `shaders/lib/atmospherics/nightNebula.glsl` | In `RS_SPACE`: the nebula covers the whole sphere. The two hemisphere mappings are blended across the horizon. Split into `GetNightNebula` and `GetNightNebulaAt`. In `RS_OVERWORLD`: the same mappings (turning with the stars), blended just below the horizon so the sky above it is unchanged, and the night, rain and horizon factors go through `RS_KARMAN_REVEAL` |
+| `shaders/program/deferred1.glsl` | Includes `celestialBodies.glsl` and calls `RS_DrawCelestialBodies` after the sky, before clouds. For the Solas style, `GetSpaceStars` returns `RS_GetSolasSky` instead of Unbound's stars. In `RS_OVERWORLD`: far terrain hidden by border fog gets the stars added like in space, times `rsKarmanFactor`, so it doesn't turn into a starless black patch at altitude |
 
 ## How the mod talks to the shader
 
@@ -114,6 +125,9 @@ right. The bottom face (-Y) is seen from below, with south (+z) up and east (+x)
 ignored.
 
 ## Tuning
+
+The Overworld's Karman line is set by `RS_KARMAN_LINE` (500, where the sky starts to darken) and `RS_KARMAN_TOP`
+(1500, where it is black) in `lib/common.glsl`.
 
 The constants at the top of `lib/rs/celestialBodies.glsl` set the overall look:
 

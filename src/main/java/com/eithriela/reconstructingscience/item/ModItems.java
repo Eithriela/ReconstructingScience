@@ -20,6 +20,9 @@ public class ModItems {
 //            () -> new Item(new Item.Properties()));
 //    public static final DeferredItem<Item> ANTIMATTER_PARTICLE_CONTAINER = ITEMS.register("antimatter_particle_container",
 //            () -> new Item(new Item.Properties()));
+    public static final DeferredItem<LinkerItem> LINKER = ITEMS.register("linker",
+            () -> new LinkerItem(new Item.Properties().stacksTo(1)));
+
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
     }

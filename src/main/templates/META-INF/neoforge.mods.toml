@@ -114,6 +114,13 @@ config="${mod_id}.iris.mixins.json"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
+    modId="createpropulsion"
+    type="required"
+    versionRange="[2.1,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
     modId="computercraft"
     type="required"
     versionRange="[1.122.0,)"

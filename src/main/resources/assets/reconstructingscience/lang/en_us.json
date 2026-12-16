@@ -12,6 +12,36 @@
   "block.reconstructingscience.magnesium_small_bricks": "Magnesium Oxide Small Bricks",
   "block.reconstructingscience.flatscreen_monitor": "Flatscreen Monitor",
   "block.reconstructingscience.holoprojector": "Holo-Projector",
+  "block.reconstructingscience.control_terminal": "Control Terminal",
+  "block.reconstructingscience.control_seat": "Control Seat",
+
+  "item.reconstructingscience.linker": "Linker",
+  "item.reconstructingscience.linker.tooltip": "Right-click thrusters and a Control Seat, then a Control Terminal, to link them. Sneak-right-click the air to clear.",
+  "item.reconstructingscience.linker.selection": "%s device(s) selected",
+  "message.reconstructingscience.linker.thruster": "Thruster",
+  "message.reconstructingscience.linker.selected": "Selected %s (%s selected)",
+  "message.reconstructingscience.linker.deselected": "Deselected %s (%s selected)",
+  "message.reconstructingscience.linker.cleared": "Selection cleared",
+  "message.reconstructingscience.linker.nothing_selected": "Select thrusters or a Control Seat first",
+  "message.reconstructingscience.linker.bound": "Linked %s, unlinked %s",
+  "message.reconstructingscience.linker.skipped": "%s device(s) skipped: gone, or not on the same ship as the terminal",
+  "message.reconstructingscience.pilot.not_linked": "This Control Seat is not linked to a Control Terminal",
+
+  "gui.reconstructingscience.control_terminal.anti_gravity": "Anti-gravity",
+  "gui.reconstructingscience.control_terminal.pilot": "Pilot mode",
+  "gui.reconstructingscience.control_terminal.roll": "Pilot roll",
+  "gui.reconstructingscience.control_terminal.roll.level": "Level",
+  "gui.reconstructingscience.control_terminal.roll.free": "Free",
+  "gui.reconstructingscience.control_terminal.roll.tooltip": "Level: pilot mode keeps the Control Seat upright, its up as close to the sky as it can.\nFree: pilot mode only turns the nose toward the target and never corrects the roll.",
+  "gui.reconstructingscience.control_terminal.turn_speed": "Turn speed",
+  "gui.reconstructingscience.control_terminal.turn_speed.tooltip": "How fast pilot mode turns the ship toward the target. Higher needs more thrust.",
+  "gui.reconstructingscience.control_terminal.thrusters": "Linked thrusters: %s",
+  "gui.reconstructingscience.control_terminal.seat_linked": "Control Seat: linked",
+  "gui.reconstructingscience.control_terminal.seat_missing": "Control Seat: not linked",
+  "gui.reconstructingscience.control_terminal.no_ship": "Not on a ship: nothing to fly",
+
+  "key.categories.reconstructingscience": "Reconstructing Science",
+  "key.reconstructingscience.pilot_mode": "Toggle Pilot Mode",
 
   "biome.reconstructingscience.space": "Space"
 }

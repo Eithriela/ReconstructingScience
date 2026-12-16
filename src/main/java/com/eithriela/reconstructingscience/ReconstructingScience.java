@@ -6,6 +6,7 @@ import com.eithriela.reconstructingscience.block.holo.HoloprojectorBlockEntity;
 import com.eithriela.reconstructingscience.network.ModNetwork;
 import dan200.computercraft.api.peripheral.PeripheralCapability;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import com.eithriela.reconstructingscience.item.LinkerItem;
 import com.eithriela.reconstructingscience.item.ModItems;
 import com.eithriela.reconstructingscience.space.ModSpace;
 import net.minecraft.resources.ResourceLocation;
@@ -64,6 +65,7 @@ public class ReconstructingScience {
         modEventBus.addListener(this::registerCapabilities);
         modEventBus.addListener(ModNetwork::register);
         NeoForge.EVENT_BUS.addListener(HoloprojectorBlockEntity::onChunkSent);
+        NeoForge.EVENT_BUS.addListener(LinkerItem::onRightClickBlock);
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
 
@@ -91,6 +93,9 @@ public class ReconstructingScience {
             event.accept(ModBlocks.MAGNESIUM_SMALL_BRICKS);
             event.accept(ModBlocks.FLATSCREEN_MONITOR);
             event.accept(ModBlocks.HOLOPROJECTOR);
+            event.accept(ModBlocks.CONTROL_TERMINAL);
+            event.accept(ModBlocks.CONTROL_SEAT);
+            event.accept(ModItems.LINKER);
 //            event.accept(ModItems.ELECTROMAGNETIC_TURBINE);
 //            event.accept(ModItems.ELECTROMAGNETIC_CRYSTAL);
 //            event.accept(ModItems.MAGNESIUM_OXIDE);

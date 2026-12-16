@@ -1,0 +1,130 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"render_type": "minecraft:cutout",
+	"textures": {
+		"0": "reconstructingscience:block/control_seat/seatback",
+		"1": "reconstructingscience:block/control_seat/seatheadrest",
+		"2": "reconstructingscience:block/control_seat/seatrightarmrest",
+		"3": "reconstructingscience:block/control_seat/seatleftarmrest",
+		"4": "reconstructingscience:block/control_seat/seatmainseat",
+		"5": "reconstructingscience:block/control_seat/seatrimfront",
+		"6": "reconstructingscience:block/control_seat/seatrimright",
+		"7": "reconstructingscience:block/control_seat/seatrimleft",
+		"particle": "reconstructingscience:block/control_seat/seatback"
+	},
+	"elements": [
+		{
+			"name": "back1",
+			"from": [4, 5, 11],
+			"to": [12, 15, 13],
+			"rotation": {"angle": 22.5, "axis": "x", "origin": [4, 5, 11]},
+			"faces": {
+				"north": {"uv": [0, 0, 4, 5], "texture": "#0"},
+				"east": {"uv": [0, 5, 1, 10], "texture": "#0"},
+				"south": {"uv": [4, 0, 8, 5], "texture": "#0"},
+				"west": {"uv": [1, 5, 2, 10], "texture": "#0"},
+				"up": {"uv": [2, 5, 6, 6], "texture": "#0"},
+				"down": {"uv": [2, 6, 6, 7], "texture": "#0"}
+			}
+		},
+		{
+			"name": "headrest",
+			"from": [5, 12, 14],
+			"to": [11, 16, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [5, 12, 14]},
+			"faces": {
+				"north": {"uv": [0, 0, 6, 4], "texture": "#1"},
+				"east": {"uv": [6, 6, 9, 10], "texture": "#1"},
+				"south": {"uv": [0, 4, 6, 8], "texture": "#1"},
+				"west": {"uv": [0, 8, 3, 12], "texture": "#1"},
+				"up": {"uv": [6, 0, 12, 3], "texture": "#1"},
+				"down": {"uv": [6, 3, 12, 6], "texture": "#1"}
+			}
+		},
+		{
+			"name": "rightarmrest",
+			"from": [3, 7, 5],
+			"to": [4, 8, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [3, 7, 5]},
+			"faces": {
+				"north": {"uv": [2, 2, 3, 3], "texture": "#2"},
+				"east": {"uv": [0, 0, 5, 1], "texture": "#2"},
+				"south": {"uv": [2, 3, 3, 4], "texture": "#2"},
+				"west": {"uv": [0, 1, 5, 2], "texture": "#2"},
+				"up": {"uv": [0, 2, 1, 7], "texture": "#2"},
+				"down": {"uv": [1, 2, 2, 7], "texture": "#2"}
+			}
+		},
+		{
+			"name": "leftarmrest",
+			"from": [12, 7, 5],
+			"to": [13, 8, 10],
+			"rotation": {"angle": 0, "axis": "y", "origin": [12, 7, 5]},
+			"faces": {
+				"north": {"uv": [2, 2, 3, 3], "texture": "#3"},
+				"east": {"uv": [0, 0, 5, 1], "texture": "#3"},
+				"south": {"uv": [2, 3, 3, 4], "texture": "#3"},
+				"west": {"uv": [0, 1, 5, 2], "texture": "#3"},
+				"up": {"uv": [0, 2, 1, 7], "texture": "#3"},
+				"down": {"uv": [1, 2, 2, 7], "texture": "#3"}
+			}
+		},
+		{
+			"name": "seat",
+			"from": [5, 3, 4],
+			"to": [11, 5, 12],
+			"rotation": {"angle": 0, "axis": "y", "origin": [5, 3, 4]},
+			"faces": {
+				"north": {"uv": [0, 10, 6, 12], "texture": "#4"},
+				"east": {"uv": [0, 8, 8, 10], "texture": "#4"},
+				"south": {"uv": [6, 10, 12, 12], "texture": "#4"},
+				"west": {"uv": [8, 8, 16, 10], "texture": "#4"},
+				"up": {"uv": [0, 0, 6, 8], "texture": "#4"},
+				"down": {"uv": [6, 0, 12, 8], "texture": "#4"}
+			}
+		},
+		{
+			"name": "seatrimfront",
+			"from": [5, 4, 3],
+			"to": [11, 5, 4],
+			"rotation": {"angle": 0, "axis": "y", "origin": [5, 4, 3]},
+			"faces": {
+				"north": {"uv": [0, 0, 6, 1], "texture": "#5"},
+				"east": {"uv": [0, 4, 1, 5], "texture": "#5"},
+				"south": {"uv": [0, 1, 6, 2], "texture": "#5"},
+				"west": {"uv": [1, 4, 2, 5], "texture": "#5"},
+				"up": {"uv": [0, 2, 6, 3], "texture": "#5"},
+				"down": {"uv": [0, 3, 6, 4], "texture": "#5"}
+			}
+		},
+		{
+			"name": "seatrimright",
+			"from": [4, 4, 4],
+			"to": [5, 5, 12],
+			"rotation": {"angle": 0, "axis": "y", "origin": [4, 4, 4]},
+			"faces": {
+				"north": {"uv": [2, 2, 3, 3], "texture": "#6"},
+				"east": {"uv": [0, 0, 8, 1], "texture": "#6"},
+				"south": {"uv": [2, 3, 3, 4], "texture": "#6"},
+				"west": {"uv": [0, 1, 8, 2], "texture": "#6"},
+				"up": {"uv": [0, 2, 1, 10], "texture": "#6"},
+				"down": {"uv": [1, 2, 2, 10], "texture": "#6"}
+			}
+		},
+		{
+			"name": "seatrimleft",
+			"from": [11, 4, 4],
+			"to": [12, 5, 12],
+			"rotation": {"angle": 0, "axis": "y", "origin": [11, 4, 4]},
+			"faces": {
+				"north": {"uv": [2, 2, 3, 3], "texture": "#7"},
+				"east": {"uv": [0, 0, 8, 1], "texture": "#7"},
+				"south": {"uv": [2, 3, 3, 4], "texture": "#7"},
+				"west": {"uv": [0, 1, 8, 2], "texture": "#7"},
+				"up": {"uv": [0, 2, 1, 10], "texture": "#7"},
+				"down": {"uv": [1, 2, 2, 10], "texture": "#7"}
+			}
+		}
+	]
+}

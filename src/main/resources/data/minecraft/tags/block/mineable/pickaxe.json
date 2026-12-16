@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "reconstructingscience:flatscreen_monitor",
-    "reconstructingscience:holoprojector"
+    "reconstructingscience:holoprojector",
+    "reconstructingscience:control_terminal",
+    "reconstructingscience:control_seat"
   ]
 }

@@ -2,6 +2,8 @@ package com.eithriela.reconstructingscience.block.entity;
 
 import com.eithriela.reconstructingscience.ReconstructingScience;
 import com.eithriela.reconstructingscience.block.ModBlocks;
+import com.eithriela.reconstructingscience.block.control.ControlSeatBlockEntity;
+import com.eithriela.reconstructingscience.block.control.ControlTerminalBlockEntity;
 import com.eithriela.reconstructingscience.block.holo.HoloprojectorBlockEntity;
 import com.eithriela.reconstructingscience.block.monitor.FlatscreenMonitorBlockEntity;
 import net.minecraft.core.registries.Registries;
@@ -24,6 +26,18 @@ public class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HoloprojectorBlockEntity>> HOLOPROJECTOR =
             BLOCK_ENTITIES.register("holoprojector", () -> BlockEntityType.Builder
                     .of(HoloprojectorBlockEntity::new, ModBlocks.HOLOPROJECTOR.get())
+                    .build(null));
+
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ControlTerminalBlockEntity>> CONTROL_TERMINAL =
+            BLOCK_ENTITIES.register("control_terminal", () -> BlockEntityType.Builder
+                    .of(ControlTerminalBlockEntity::new, ModBlocks.CONTROL_TERMINAL.get())
+                    .build(null));
+
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ControlSeatBlockEntity>> CONTROL_SEAT =
+            BLOCK_ENTITIES.register("control_seat", () -> BlockEntityType.Builder
+                    .of(ControlSeatBlockEntity::new, ModBlocks.CONTROL_SEAT.get())
                     .build(null));
 
     public static void register(IEventBus eventBus) {
