@@ -2,6 +2,10 @@ package com.eithriela.reconstructingscience.client;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 /**
  * Client-only actions called from common code. Common code only calls these on the client, so this class, and the
@@ -13,5 +17,9 @@ public final class ClientHooks {
 
     public static void openControlTerminal(BlockPos pos) {
         Minecraft.getInstance().setScreen(new ControlTerminalScreen(pos));
+    }
+
+    public static void openWarpCore(BlockPos pos, List<ResourceLocation> systems, @Nullable ResourceLocation selected) {
+        Minecraft.getInstance().setScreen(new WarpCoreScreen(pos, systems, selected));
     }
 }

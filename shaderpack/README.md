@@ -53,7 +53,7 @@ Edited files:
 
 | File | Change |
 | --- | --- |
-| `shaders/dimension.properties` | `dimension.world_rs_space = reconstructingscience:space` |
+| `shaders/dimension.properties` | `dimension.world_rs_space = reconstructingscience:space reconstructingscience:proximacentauri`: every star system dimension. A new star system has to be added here too, or Iris draws it with the Overworld (`world0`) shaders |
 | `shaders/shaders.properties` | `customTexture.rsCelestialData` and `customTexture.rsPlanetAtlas` (the mod's dynamic textures), `customTexture.rsMilkyWay` (the Solas Milky Way), `RS_SKYBOX_STYLE` in the Atmosphere screen, and `program.world_rs_space/...enabled=false` next to every `program.world_space/...` toggle |
 | `shaders/lib/util/commonFunctions.glsl` | In `RS_SPACE`: includes `celestialData.glsl`, makes `GetSunVector()` point at the star, and defines `RS_SDOTU` |
 | `shaders/program/*.glsl`, `photonics/shader_interface.glsl`, `lib/voxelization/lightVoxelization.glsl` | `SdotU = RS_SDOTU(dot(sunVec, upVec))`, so in space it's always noon and the star never dims to a sunset near the horizon |

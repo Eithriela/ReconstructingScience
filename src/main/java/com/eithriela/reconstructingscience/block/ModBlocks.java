@@ -5,6 +5,8 @@ import com.eithriela.reconstructingscience.block.control.ControlSeatBlock;
 import com.eithriela.reconstructingscience.block.control.ControlTerminalBlock;
 import com.eithriela.reconstructingscience.block.holo.HoloprojectorBlock;
 import com.eithriela.reconstructingscience.block.monitor.FlatscreenMonitorBlock;
+import com.eithriela.reconstructingscience.block.solar.SolarPanelBlock;
+import com.eithriela.reconstructingscience.block.warp.WarpCoreBlock;
 import com.eithriela.reconstructingscience.item.ModItems;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.Block;
@@ -12,6 +14,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -36,6 +39,12 @@ public class ModBlocks {
             () -> new Block(BlockBehaviour.Properties.of()
                     .strength(4f).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE_BRICKS)));
 
+    // Has no world generation. Titanium comes from space ore veins (with Create: Ore Excavation).
+    public static final DeferredBlock<Block> TITANIUM_ORE = registerBlock("titanium_ore",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM)
+                    .strength(3f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
     public static final DeferredBlock<FlatscreenMonitorBlock> FLATSCREEN_MONITOR = registerBlock("flatscreen_monitor",
             () -> new FlatscreenMonitorBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_GRAY).strength(2f).sound(SoundType.METAL).noOcclusion()));
@@ -51,6 +60,14 @@ public class ModBlocks {
     public static final DeferredBlock<ControlSeatBlock> CONTROL_SEAT = registerBlock("control_seat",
             () -> new ControlSeatBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_GRAY).strength(1.5f).sound(SoundType.METAL).noOcclusion()));
+
+    public static final DeferredBlock<WarpCoreBlock> WARP_CORE = registerBlock("warp_core",
+            () -> new WarpCoreBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL).strength(3f).sound(SoundType.METAL).noOcclusion()));
+
+    public static final DeferredBlock<SolarPanelBlock> SOLAR_PANEL = registerBlock("solar_panel",
+            () -> new SolarPanelBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLUE).strength(2f).sound(SoundType.METAL).noOcclusion()));
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {
         DeferredBlock<T> toReturn = BLOCKS.register(name, block);

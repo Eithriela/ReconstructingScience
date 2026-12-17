@@ -20,6 +20,13 @@ public class ModItems {
 //            () -> new Item(new Item.Properties()));
 //    public static final DeferredItem<Item> ANTIMATTER_PARTICLE_CONTAINER = ITEMS.register("antimatter_particle_container",
 //            () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> RAW_TITANIUM = ITEMS.register("raw_titanium",
+            () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> TITANIUM_INGOT = ITEMS.register("titanium_ingot",
+            () -> new Item(new Item.Properties()));
+    // Drilled straight out of space ore veins (with Create: Ore Excavation). It has no raw or ore form.
+    public static final DeferredItem<Item> METALLIC_HYDROGEN = ITEMS.register("metallic_hydrogen",
+            () -> new Item(new Item.Properties()));
     public static final DeferredItem<LinkerItem> LINKER = ITEMS.register("linker",
             () -> new LinkerItem(new Item.Properties().stacksTo(1)));
 

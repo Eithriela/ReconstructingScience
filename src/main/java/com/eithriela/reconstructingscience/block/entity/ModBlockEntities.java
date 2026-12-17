@@ -6,6 +6,8 @@ import com.eithriela.reconstructingscience.block.control.ControlSeatBlockEntity;
 import com.eithriela.reconstructingscience.block.control.ControlTerminalBlockEntity;
 import com.eithriela.reconstructingscience.block.holo.HoloprojectorBlockEntity;
 import com.eithriela.reconstructingscience.block.monitor.FlatscreenMonitorBlockEntity;
+import com.eithriela.reconstructingscience.block.solar.SolarPanelBlockEntity;
+import com.eithriela.reconstructingscience.block.warp.WarpCoreBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
@@ -38,6 +40,18 @@ public class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ControlSeatBlockEntity>> CONTROL_SEAT =
             BLOCK_ENTITIES.register("control_seat", () -> BlockEntityType.Builder
                     .of(ControlSeatBlockEntity::new, ModBlocks.CONTROL_SEAT.get())
+                    .build(null));
+
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WarpCoreBlockEntity>> WARP_CORE =
+            BLOCK_ENTITIES.register("warp_core", () -> BlockEntityType.Builder
+                    .of(WarpCoreBlockEntity::new, ModBlocks.WARP_CORE.get())
+                    .build(null));
+
+    @SuppressWarnings("DataFlowIssue")
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SolarPanelBlockEntity>> SOLAR_PANEL =
+            BLOCK_ENTITIES.register("solar_panel", () -> BlockEntityType.Builder
+                    .of(SolarPanelBlockEntity::new, ModBlocks.SOLAR_PANEL.get())
                     .build(null));
 
     public static void register(IEventBus eventBus) {

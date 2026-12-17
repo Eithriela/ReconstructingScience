@@ -14,6 +14,13 @@
   "block.reconstructingscience.holoprojector": "Holo-Projector",
   "block.reconstructingscience.control_terminal": "Control Terminal",
   "block.reconstructingscience.control_seat": "Control Seat",
+  "block.reconstructingscience.warp_core": "Warp Core",
+  "block.reconstructingscience.titanium_ore": "Titanium Ore",
+  "block.reconstructingscience.solar_panel": "Solar Panel",
+
+  "item.reconstructingscience.raw_titanium": "Raw Titanium",
+  "item.reconstructingscience.titanium_ingot": "Titanium Ingot",
+  "item.reconstructingscience.metallic_hydrogen": "Metallic Hydrogen",
 
   "item.reconstructingscience.linker": "Linker",
   "item.reconstructingscience.linker.tooltip": "Right-click thrusters and a Control Seat, then a Control Terminal, to link them. Sneak-right-click the air to clear.",
@@ -40,8 +47,23 @@
   "gui.reconstructingscience.control_terminal.seat_missing": "Control Seat: not linked",
   "gui.reconstructingscience.control_terminal.no_ship": "Not on a ship: nothing to fly",
 
+  "gui.reconstructingscience.warp_core.destination": "Destination: %s",
+  "gui.reconstructingscience.warp_core.no_destination": "Destination: none",
+  "gui.reconstructingscience.warp_core.hint": "Select a star system, then apply a redstone signal to warp",
+  "gui.reconstructingscience.warp_core.current": "%s (here)",
+  "gui.reconstructingscience.warp_core.no_systems": "No star systems found",
+  "message.reconstructingscience.warp_core.no_ship": "The Warp Core is not on a ship",
+  "message.reconstructingscience.warp_core.no_destination": "No destination selected in the Warp Core",
+  "message.reconstructingscience.warp_core.already_here": "The ship is already in %s",
+  "message.reconstructingscience.warp_core.unavailable": "%s cannot be reached",
+  "message.reconstructingscience.warp_core.failed": "The warp to %s failed",
+  "message.reconstructingscience.warp_core.arrived": "Warped to %s",
+
   "key.categories.reconstructingscience": "Reconstructing Science",
   "key.reconstructingscience.pilot_mode": "Toggle Pilot Mode",
 
-  "biome.reconstructingscience.space": "Space"
+  "biome.reconstructingscience.space": "Space",
+
+  "dimension.reconstructingscience.space": "Solar System",
+  "dimension.reconstructingscience.proximacentauri": "Proxima Centauri"
 }

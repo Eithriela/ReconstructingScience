@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "powered=false": { "model": "reconstructingscience:block/warp_core" },
+    "powered=true": { "model": "reconstructingscience:block/warp_core" }
+  }
+}

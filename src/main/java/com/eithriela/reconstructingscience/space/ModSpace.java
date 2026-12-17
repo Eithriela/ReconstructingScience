@@ -7,6 +7,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.neoforged.bus.api.IEventBus;
@@ -29,6 +30,13 @@ public final class ModSpace {
     public static final TagKey<DimensionType> SPACE_TAG =
             TagKey.create(Registries.DIMENSION_TYPE, ReconstructingScience.id("space"));
 
+    /**
+     * Create: Ore Excavation veins whose biome whitelist is exactly this biome tag are the only ones that generate in
+     * space dimensions (see {@code compat.oreexcavation.VeinRecipeMixin}). The tag holds the space biome.
+     */
+    public static final TagKey<Biome> SPACE_ORE_VEINS =
+            TagKey.create(Registries.BIOME, ReconstructingScience.id("space_ore_veins"));
+
     /** The space dimension shipped with the mod. */
     public static final ResourceKey<Level> SPACE = ResourceKey.create(Registries.DIMENSION, ReconstructingScience.id("space"));
 
@@ -49,6 +57,7 @@ public final class ModSpace {
         NeoForge.EVENT_BUS.register(SubLevelGravity.class);
         NeoForge.EVENT_BUS.register(EntityGravity.class);
         NeoForge.EVENT_BUS.register(SpaceTransfers.class);
+        NeoForge.EVENT_BUS.register(WarpDrive.class);
         NeoForge.EVENT_BUS.register(SpaceChunkLoader.class);
     }
 

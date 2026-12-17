@@ -1,5 +1,5 @@
 diff --git a/shaders/dimension.properties b/shaders/dimension.properties
-index 3ec2b17..e96a2b3 100644
+index 3ec2b17..3067335 100644
 --- a/shaders/dimension.properties
 +++ b/shaders/dimension.properties
 @@ -89,6 +89,9 @@ dimension.world_planet = ad_astra:mars ad_astra:mercury \
@@ -7,7 +7,7 @@ index 3ec2b17..e96a2b3 100644
  stellaris:mars
  
 +# Reconstructing Science space - Space, plus the mod's stars and planets drawn as spheres with clouds and atmospheres
-+dimension.world_rs_space = reconstructingscience:space
++dimension.world_rs_space = reconstructingscience:space reconstructingscience:proximacentauri
 +
  
  

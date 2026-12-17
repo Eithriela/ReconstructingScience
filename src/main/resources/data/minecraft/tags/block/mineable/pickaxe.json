@@ -4,6 +4,8 @@
     "reconstructingscience:flatscreen_monitor",
     "reconstructingscience:holoprojector",
     "reconstructingscience:control_terminal",
-    "reconstructingscience:control_seat"
+    "reconstructingscience:control_seat",
+    "reconstructingscience:titanium_ore",
+    "reconstructingscience:solar_panel"
   ]
 }

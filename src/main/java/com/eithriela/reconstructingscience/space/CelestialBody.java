@@ -32,6 +32,8 @@ import java.util.Optional;
  * @param position  centre of the body in the space dimension
  * @param surface   the dimension that is the body's surface, if ships can land on it
  * @param appearance how the shader pack draws the body; see {@link BodyAppearance}
+ * @param luminosity a star's light output relative to the Sun (1.0, the overworld's star); sets Solar Panel output.
+ *                   Optional, default 1.0. Ignored for bodies that are not stars.
  */
 public record CelestialBody(
         ResourceKey<Level> dimension,
@@ -40,7 +42,8 @@ public record CelestialBody(
         double radius,
         Vec3 position,
         Optional<Surface> surface,
-        Optional<BodyAppearance> appearance
+        Optional<BodyAppearance> appearance,
+        double luminosity
 ) {
     public static final Codec<CelestialBody> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ResourceKey.codec(Registries.DIMENSION).fieldOf("dimension").forGetter(CelestialBody::dimension),
@@ -49,7 +52,8 @@ public record CelestialBody(
             Codec.doubleRange(1.0, 100_000.0).fieldOf("radius").forGetter(CelestialBody::radius),
             Vec3.CODEC.fieldOf("position").forGetter(CelestialBody::position),
             Surface.CODEC.optionalFieldOf("surface").forGetter(CelestialBody::surface),
-            BodyAppearance.CODEC.optionalFieldOf("appearance").forGetter(CelestialBody::appearance)
+            BodyAppearance.CODEC.optionalFieldOf("appearance").forGetter(CelestialBody::appearance),
+            Codec.doubleRange(0.0, Double.MAX_VALUE).optionalFieldOf("luminosity", 1.0).forGetter(CelestialBody::luminosity)
     ).apply(instance, CelestialBody::new));
 
     /** The body's appearance, or the default one for its kind. */

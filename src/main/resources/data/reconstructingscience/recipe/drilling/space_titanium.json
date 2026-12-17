@@ -1,0 +1,21 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createoreexcavation"
+    }
+  ],
+  "type": "createoreexcavation:drilling",
+  "drill": {
+    "tag": "createoreexcavation:drills"
+  },
+  "output": [
+    {
+      "id": "reconstructingscience:raw_titanium"
+    }
+  ],
+  "priority": 0,
+  "stress": 192,
+  "ticks": 600,
+  "veinId": "reconstructingscience:ore_vein_type/space_titanium"
+}

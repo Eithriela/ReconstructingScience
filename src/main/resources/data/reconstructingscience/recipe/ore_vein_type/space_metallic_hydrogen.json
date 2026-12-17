@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createoreexcavation"
+    }
+  ],
+  "type": "createoreexcavation:vein",
+  "amountMultiplierMax": 4.0,
+  "amountMultiplierMin": 2.0,
+  "biomeWhitelist": "reconstructingscience:space_ore_veins",
+  "finite": "default",
+  "icon": {
+    "count": 1,
+    "id": "reconstructingscience:metallic_hydrogen"
+  },
+  "name": "{\"translate\":\"item.reconstructingscience.metallic_hydrogen\"}",
+  "placement": {
+    "salt": 388150627,
+    "separation": 32,
+    "spacing": 128
+  },
+  "priority": 0
+}

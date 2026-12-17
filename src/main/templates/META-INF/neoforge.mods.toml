@@ -57,6 +57,9 @@ config="${mod_id}.mixins.json"
 [[mixins]]
 config="${mod_id}.iris.mixins.json"
 
+[[mixins]]
+config="${mod_id}.oreexcavation.mixins.json"
+
 # The [[accessTransformers]] block allows you to declare where your AT file is.
 # If this block is omitted, a fallback attempt will be made to load an AT from META-INF/accesstransformer.cfg
 #[[accessTransformers]]
@@ -124,6 +127,15 @@ config="${mod_id}.iris.mixins.json"
     modId="computercraft"
     type="required"
     versionRange="[1.122.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+# Optional. With Create: Ore Excavation, space dimensions get gold, platinum, titanium and metallic hydrogen ore veins,
+# and no others (data/reconstructingscience/recipe/ore_vein_type and drilling, compat/oreexcavation/VeinRecipeMixin).
+[[dependencies.${mod_id}]]
+    modId="createoreexcavation"
+    type="optional"
+    versionRange="[1.6.8,)"
     ordering="AFTER"
     side="BOTH"
 

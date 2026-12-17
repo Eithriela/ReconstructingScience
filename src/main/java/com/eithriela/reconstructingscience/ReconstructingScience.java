@@ -1,6 +1,7 @@
 package com.eithriela.reconstructingscience;
 
 import com.eithriela.reconstructingscience.block.ModBlocks;
+import com.eithriela.reconstructingscience.computer.StarSystemAPI;
 import com.eithriela.reconstructingscience.block.entity.ModBlockEntities;
 import com.eithriela.reconstructingscience.block.holo.HoloprojectorBlockEntity;
 import com.eithriela.reconstructingscience.network.ModNetwork;
@@ -33,6 +34,7 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -62,6 +64,7 @@ public class ReconstructingScience {
         ModBlocks.register(modEventBus);
         ModBlockEntities.register(modEventBus);
         ModSpace.register(modEventBus);
+        StarSystemAPI.register();
         modEventBus.addListener(this::registerCapabilities);
         modEventBus.addListener(ModNetwork::register);
         NeoForge.EVENT_BUS.addListener(HoloprojectorBlockEntity::onChunkSent);
@@ -82,6 +85,9 @@ public class ReconstructingScience {
                 (monitor, side) -> monitor.getPeripheral());
         event.registerBlockEntity(PeripheralCapability.get(), ModBlockEntities.HOLOPROJECTOR.get(),
                 (holo, side) -> holo.getPeripheral());
+        // The Solar Panel gives out FE on every side.
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ModBlockEntities.SOLAR_PANEL.get(),
+                (panel, side) -> panel.getEnergyStorage());
     }
 
     // Add the example block item to the building blocks tab
@@ -95,7 +101,13 @@ public class ReconstructingScience {
             event.accept(ModBlocks.HOLOPROJECTOR);
             event.accept(ModBlocks.CONTROL_TERMINAL);
             event.accept(ModBlocks.CONTROL_SEAT);
+            event.accept(ModBlocks.WARP_CORE);
+            event.accept(ModBlocks.SOLAR_PANEL);
             event.accept(ModItems.LINKER);
+            event.accept(ModBlocks.TITANIUM_ORE);
+            event.accept(ModItems.RAW_TITANIUM);
+            event.accept(ModItems.TITANIUM_INGOT);
+            event.accept(ModItems.METALLIC_HYDROGEN);
 //            event.accept(ModItems.ELECTROMAGNETIC_TURBINE);
 //            event.accept(ModItems.ELECTROMAGNETIC_CRYSTAL);
 //            event.accept(ModItems.MAGNESIUM_OXIDE);

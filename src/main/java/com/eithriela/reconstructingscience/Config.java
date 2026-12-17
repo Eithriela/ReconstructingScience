@@ -52,6 +52,12 @@ public class Config {
             .comment("Control Terminal, pilot mode: fastest the ship is asked to turn, in degrees per second.")
             .defineInRange("controlTerminal.pilotMaxTurnSpeed", 45.0, 1.0, 360.0);
 
+    public static final ModConfigSpec.DoubleValue SOLAR_PANEL_OVERWORLD_POWER = BUILDER
+            .comment("Solar Panel: FE per tick on the overworld, in daytime. Everywhere else it scales with the",
+                    "starlight there: each star's luminosity over the distance squared, summed over the system's stars.",
+                    "A panel works this out when placed, so changing it only affects panels placed afterwards.")
+            .defineInRange("solarPanel.overworldPower", 40.0, 0.0, 1_000_000.0);
+
     static final ModConfigSpec SPEC = BUILDER.build();
 
     private static boolean validateItemName(final Object obj) {

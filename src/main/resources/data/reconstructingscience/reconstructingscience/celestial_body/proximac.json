@@ -1,0 +1,22 @@
+{
+  "dimension": "reconstructingscience:proximacentauri",
+  "kind": "planet",
+  "mass": 6214685,
+  "radius": 815,
+  "position": [64197.0, 687.0, 12625.0],
+  "appearance": {
+    "color": [0.18, 0.378, 0.142],
+    "atmosphere": {
+      "height": 113,
+      "density": 1.373,
+      "color": [0.245, 0.508, 0.888]
+    },
+    "clouds": {
+      "altitude": 25,
+      "thickness": 39,
+      "coverage": 1.189,
+      "scale": 0.53,
+      "speed": 2.243
+    }
+  }
+}

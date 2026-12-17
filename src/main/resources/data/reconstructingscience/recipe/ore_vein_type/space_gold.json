@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createoreexcavation"
+    }
+  ],
+  "type": "createoreexcavation:vein",
+  "amountMultiplierMax": 4.0,
+  "amountMultiplierMin": 2.0,
+  "biomeWhitelist": "reconstructingscience:space_ore_veins",
+  "finite": "default",
+  "icon": {
+    "count": 1,
+    "id": "minecraft:raw_gold"
+  },
+  "name": "{\"translate\":\"item.minecraft.raw_gold\"}",
+  "placement": {
+    "salt": 1840274519,
+    "separation": 32,
+    "spacing": 128
+  },
+  "priority": 0
+}

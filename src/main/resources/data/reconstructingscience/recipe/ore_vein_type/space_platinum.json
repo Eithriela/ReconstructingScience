@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createoreexcavation"
+    }
+  ],
+  "type": "createoreexcavation:vein",
+  "amountMultiplierMax": 4.0,
+  "amountMultiplierMin": 2.0,
+  "biomeWhitelist": "reconstructingscience:space_ore_veins",
+  "finite": "default",
+  "icon": {
+    "count": 1,
+    "id": "createpropulsion:raw_platinum"
+  },
+  "name": "{\"translate\":\"item.createpropulsion.raw_platinum\"}",
+  "placement": {
+    "salt": 702913386,
+    "separation": 32,
+    "spacing": 128
+  },
+  "priority": 0
+}
