@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "electroenergetics"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "WFW",
+    "III"
+  ],
+  "key": {
+    "C": {
+      "item": "reconstructingscience:photovoltaic_cell"
+    },
+    "W": {
+      "item": "electroenergetics:insulated_wire"
+    },
+    "F": {
+      "item": "reconstructingscience:flight_data_processing_unit"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "result": {
+    "id": "reconstructingscience:flatscreen_monitor",
+    "count": 1
+  }
+}

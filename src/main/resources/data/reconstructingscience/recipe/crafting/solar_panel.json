@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    " C ",
+    "TTT"
+  ],
+  "key": {
+    "S": {
+      "item": "reconstructingscience:solar_sail"
+    },
+    "C": {
+      "item": "reconstructingscience:power_cable"
+    },
+    "T": {
+      "tag": "c:plates/titanium"
+    }
+  },
+  "result": {
+    "id": "reconstructingscience:solar_panel",
+    "count": 1
+  }
+}

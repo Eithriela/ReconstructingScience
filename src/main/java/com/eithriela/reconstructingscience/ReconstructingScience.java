@@ -1,6 +1,9 @@
 package com.eithriela.reconstructingscience;
 
 import com.eithriela.reconstructingscience.block.ModBlocks;
+import com.eithriela.reconstructingscience.block.cable.PowerCableBlockEntity;
+import com.eithriela.reconstructingscience.block.stabiliser.MagneticParticleStabiliserBlockEntity;
+import com.eithriela.reconstructingscience.compat.electroenergetics.ElectroEnergeticsCompat;
 import com.eithriela.reconstructingscience.computer.StarSystemAPI;
 import com.eithriela.reconstructingscience.block.entity.ModBlockEntities;
 import com.eithriela.reconstructingscience.block.holo.HoloprojectorBlockEntity;
@@ -63,6 +66,7 @@ public class ReconstructingScience {
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
         ModBlockEntities.register(modEventBus);
+        ElectroEnergeticsCompat.register(modEventBus);
         ModSpace.register(modEventBus);
         StarSystemAPI.register();
         modEventBus.addListener(this::registerCapabilities);
@@ -88,6 +92,15 @@ public class ReconstructingScience {
         // The Solar Panel gives out FE on every side.
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ModBlockEntities.SOLAR_PANEL.get(),
                 (panel, side) -> panel.getEnergyStorage());
+        // The Power Cable passes FE through its network on every side.
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ModBlockEntities.POWER_CABLE.get(),
+                PowerCableBlockEntity::getEnergyStorage);
+        // The Magnetic Particle Stabiliser takes FE on its back (only without Create: Electro Energetics).
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ModBlockEntities.MAGNETIC_PARTICLE_STABILISER.get(),
+                MagneticParticleStabiliserBlockEntity::getEnergyStorage);
+        // The Pressure Stabilisation Chamber: Metallic Hydrogen in, Stabilised Metallic Hydrogen out, on every side.
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.PRESSURE_STABILISATION_CHAMBER.get(),
+                (chamber, side) -> chamber.getItemHandler());
     }
 
     // Add the example block item to the building blocks tab
@@ -103,11 +116,22 @@ public class ReconstructingScience {
             event.accept(ModBlocks.CONTROL_SEAT);
             event.accept(ModBlocks.WARP_CORE);
             event.accept(ModBlocks.SOLAR_PANEL);
+            event.accept(ModBlocks.POWER_CABLE);
+            event.accept(ModBlocks.PRESSURE_STABILISATION_CHAMBER);
+            event.accept(ModBlocks.MAGNETIC_PARTICLE_STABILISER);
             event.accept(ModItems.LINKER);
             event.accept(ModBlocks.TITANIUM_ORE);
+            event.accept(ModBlocks.TITANIUM_BLOCK);
             event.accept(ModItems.RAW_TITANIUM);
             event.accept(ModItems.TITANIUM_INGOT);
             event.accept(ModItems.METALLIC_HYDROGEN);
+            event.accept(ModItems.STABILISED_METALLIC_HYDROGEN);
+            event.accept(ModItems.TITANIUM_SHEET);
+            event.accept(ModItems.SOLAR_SAIL_FRAME);
+            event.accept(ModItems.PHOTOVOLTAIC_CELL);
+            event.accept(ModItems.ELECTROMAGNETIC_CORE);
+            event.accept(ModItems.FLIGHT_DATA_PROCESSING_UNIT);
+            event.accept(ModItems.SOLAR_SAIL);
 //            event.accept(ModItems.ELECTROMAGNETIC_TURBINE);
 //            event.accept(ModItems.ELECTROMAGNETIC_CRYSTAL);
 //            event.accept(ModItems.MAGNESIUM_OXIDE);

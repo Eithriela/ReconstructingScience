@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TST",
+    "PFP",
+    "TBT"
+  ],
+  "key": {
+    "T": {
+      "tag": "c:plates/titanium"
+    },
+    "S": {
+      "item": "reconstructingscience:magnetic_particle_stabiliser"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    },
+    "F": {
+      "item": "reconstructingscience:flight_data_processing_unit"
+    },
+    "B": {
+      "tag": "c:storage_blocks/titanium"
+    }
+  },
+  "result": {
+    "id": "reconstructingscience:holoprojector",
+    "count": 1
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "electroenergetics"
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "reconstructingscience:solar_sail_frame"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "reconstructingscience:solar_sail"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_solar_sail"
+        },
+        {
+          "item": "reconstructingscience:photovoltaic_cell"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_solar_sail"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_solar_sail"
+        },
+        {
+          "item": "reconstructingscience:photovoltaic_cell"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_solar_sail"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_solar_sail"
+        },
+        {
+          "item": "reconstructingscience:photovoltaic_cell"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_solar_sail"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_solar_sail"
+        },
+        {
+          "item": "electroenergetics:insulated_wire"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_solar_sail"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_solar_sail"
+        },
+        {
+          "item": "reconstructingscience:flight_data_processing_unit"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_solar_sail"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "reconstructingscience:unfinished_solar_sail"
+  }
+}

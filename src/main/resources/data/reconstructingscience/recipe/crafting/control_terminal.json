@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TFT",
+    "TPT",
+    "TET"
+  ],
+  "key": {
+    "T": {
+      "tag": "c:plates/titanium"
+    },
+    "F": {
+      "item": "reconstructingscience:flight_data_processing_unit"
+    },
+    "P": {
+      "item": "createpropulsion:platinum_casing"
+    },
+    "E": {
+      "item": "reconstructingscience:electromagnetic_core"
+    }
+  },
+  "result": {
+    "id": "reconstructingscience:control_terminal",
+    "count": 1
+  }
+}

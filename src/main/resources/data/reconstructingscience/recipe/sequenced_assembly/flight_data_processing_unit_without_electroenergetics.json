@@ -1,0 +1,103 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "electroenergetics"
+      }
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "tag": "c:plates/iron"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "reconstructingscience:flight_data_processing_unit"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_flight_data_processing_unit"
+        },
+        {
+          "tag": "c:plates/copper"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_flight_data_processing_unit"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_flight_data_processing_unit"
+        },
+        {
+          "item": "reconstructingscience:electromagnetic_core"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_flight_data_processing_unit"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_flight_data_processing_unit"
+        },
+        {
+          "tag": "c:gems/quartz"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_flight_data_processing_unit"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_flight_data_processing_unit"
+        },
+        {
+          "tag": "c:gems/diamond"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_flight_data_processing_unit"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_flight_data_processing_unit"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_flight_data_processing_unit"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "reconstructingscience:unfinished_flight_data_processing_unit"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TFT",
+    "THT",
+    "TPT"
+  ],
+  "key": {
+    "T": {
+      "tag": "c:plates/titanium"
+    },
+    "F": {
+      "item": "reconstructingscience:flight_data_processing_unit"
+    },
+    "H": {
+      "item": "reconstructingscience:stabilised_metallic_hydrogen"
+    },
+    "P": {
+      "item": "createpropulsion:platinum_casing"
+    }
+  },
+  "result": {
+    "id": "reconstructingscience:warp_core",
+    "count": 1
+  }
+}

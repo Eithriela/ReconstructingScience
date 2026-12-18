@@ -1,11 +1,15 @@
 package com.eithriela.reconstructingscience.block;
 
 import com.eithriela.reconstructingscience.ReconstructingScience;
+import com.eithriela.reconstructingscience.block.cable.PowerCableBlock;
 import com.eithriela.reconstructingscience.block.control.ControlSeatBlock;
 import com.eithriela.reconstructingscience.block.control.ControlTerminalBlock;
 import com.eithriela.reconstructingscience.block.holo.HoloprojectorBlock;
 import com.eithriela.reconstructingscience.block.monitor.FlatscreenMonitorBlock;
 import com.eithriela.reconstructingscience.block.solar.SolarPanelBlock;
+import com.eithriela.reconstructingscience.block.stabiliser.MagneticParticleStabiliserBlock;
+import com.eithriela.reconstructingscience.block.stabiliser.PressureStabilisationChamberBlock;
+import com.eithriela.reconstructingscience.compat.electroenergetics.ElectroEnergeticsCompat;
 import com.eithriela.reconstructingscience.block.warp.WarpCoreBlock;
 import com.eithriela.reconstructingscience.item.ModItems;
 import net.minecraft.world.level.material.MapColor;
@@ -45,6 +49,11 @@ public class ModBlocks {
                     .mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM)
                     .strength(3f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
 
+    public static final DeferredBlock<Block> TITANIUM_BLOCK = registerBlock("titanium_block",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL).instrument(NoteBlockInstrument.IRON_XYLOPHONE)
+                    .strength(5f, 6f).requiresCorrectToolForDrops().sound(SoundType.METAL)));
+
     public static final DeferredBlock<FlatscreenMonitorBlock> FLATSCREEN_MONITOR = registerBlock("flatscreen_monitor",
             () -> new FlatscreenMonitorBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_GRAY).strength(2f).sound(SoundType.METAL).noOcclusion()));
@@ -68,6 +77,21 @@ public class ModBlocks {
     public static final DeferredBlock<SolarPanelBlock> SOLAR_PANEL = registerBlock("solar_panel",
             () -> new SolarPanelBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_BLUE).strength(2f).sound(SoundType.METAL).noOcclusion()));
+
+    public static final DeferredBlock<PowerCableBlock> POWER_CABLE = registerBlock("power_cable",
+            () -> new PowerCableBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GRAY).strength(0.5f).sound(SoundType.METAL).noOcclusion()));
+
+    public static final DeferredBlock<PressureStabilisationChamberBlock> PRESSURE_STABILISATION_CHAMBER =
+            registerBlock("pressure_stabilisation_chamber", () -> new PressureStabilisationChamberBlock(
+                    BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3f)
+                            .requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
+
+    // Wired with Create: Electro Energetics, FE-powered without it (see ElectroEnergeticsCompat).
+    public static final DeferredBlock<MagneticParticleStabiliserBlock> MAGNETIC_PARTICLE_STABILISER =
+            registerBlock("magnetic_particle_stabiliser", () -> ElectroEnergeticsCompat.createStabiliser(
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(3f)
+                            .requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {
         DeferredBlock<T> toReturn = BLOCKS.register(name, block);

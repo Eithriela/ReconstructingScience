@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "reconstructingscience:titanium_ore"
+    "reconstructingscience:titanium_ore",
+    "reconstructingscience:titanium_block"
   ]
 }

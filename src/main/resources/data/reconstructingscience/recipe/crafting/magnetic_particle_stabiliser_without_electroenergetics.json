@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "electroenergetics"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WCW",
+    "WIW",
+    "NBN"
+  ],
+  "key": {
+    "W": {
+      "tag": "c:plates/copper"
+    },
+    "C": {
+      "tag": "c:plates/copper"
+    },
+    "I": {
+      "tag": "c:storage_blocks/iron"
+    },
+    "N": {
+      "tag": "c:nuggets/copper"
+    },
+    "B": {
+      "tag": "c:storage_blocks/titanium"
+    }
+  },
+  "result": {
+    "id": "reconstructingscience:magnetic_particle_stabiliser",
+    "count": 1
+  }
+}

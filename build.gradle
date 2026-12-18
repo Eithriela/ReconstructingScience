@@ -173,6 +173,10 @@ dependencies {
     compileOnly "cc.tweaked:cc-tweaked-${minecraft_version}-forge-api:${cc_tweaked_version}"
     implementation "cc.tweaked:cc-tweaked-${minecraft_version}-forge:${cc_tweaked_version}"
 
+    // Create: Electro Energetics, optional. Only on the compile classpath, for compat/electroenergetics (the Magnetic
+    // Particle Stabiliser as a wired device). At runtime it loads only if installed; in dev its jar is in run/mods.
+    compileOnly "maven.modrinth:create-electro-energetics:${electro_energetics_version}"
+
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"

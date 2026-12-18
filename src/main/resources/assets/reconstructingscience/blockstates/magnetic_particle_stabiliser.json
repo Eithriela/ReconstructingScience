@@ -1,0 +1,10 @@
+{
+  "multipart": [
+    { "when": { "facing": "up" }, "apply": { "model": "reconstructingscience:block/magnetic_particle_stabiliser" } },
+    { "when": { "facing": "down" }, "apply": { "model": "reconstructingscience:block/magnetic_particle_stabiliser", "x": 180 } },
+    { "when": { "facing": "north" }, "apply": { "model": "reconstructingscience:block/magnetic_particle_stabiliser", "x": 90 } },
+    { "when": { "facing": "south" }, "apply": { "model": "reconstructingscience:block/magnetic_particle_stabiliser", "x": 90, "y": 180 } },
+    { "when": { "facing": "west" }, "apply": { "model": "reconstructingscience:block/magnetic_particle_stabiliser", "x": 90, "y": 270 } },
+    { "when": { "facing": "east" }, "apply": { "model": "reconstructingscience:block/magnetic_particle_stabiliser", "x": 90, "y": 90 } }
+  ]
+}

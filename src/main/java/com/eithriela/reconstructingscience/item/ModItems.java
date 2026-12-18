@@ -1,6 +1,7 @@
 package com.eithriela.reconstructingscience.item;
 
 import com.eithriela.reconstructingscience.ReconstructingScience;
+import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -27,6 +28,30 @@ public class ModItems {
     // Drilled straight out of space ore veins (with Create: Ore Excavation). It has no raw or ore form.
     public static final DeferredItem<Item> METALLIC_HYDROGEN = ITEMS.register("metallic_hydrogen",
             () -> new Item(new Item.Properties()));
+    // Metallic Hydrogen after a Pressure Stabilisation Chamber.
+    public static final DeferredItem<Item> STABILISED_METALLIC_HYDROGEN = ITEMS.register("stabilised_metallic_hydrogen",
+            () -> new Item(new Item.Properties()));
+
+    // Crafting intermediates, with no use of their own yet. Recipes are in data/reconstructingscience/recipe.
+    public static final DeferredItem<Item> TITANIUM_SHEET = ITEMS.register("titanium_sheet",
+            () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> SOLAR_SAIL_FRAME = ITEMS.register("solar_sail_frame",
+            () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> PHOTOVOLTAIC_CELL = ITEMS.register("photovoltaic_cell",
+            () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> ELECTROMAGNETIC_CORE = ITEMS.register("electromagnetic_core",
+            () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> FLIGHT_DATA_PROCESSING_UNIT = ITEMS.register("flight_data_processing_unit",
+            () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> SOLAR_SAIL = ITEMS.register("solar_sail",
+            () -> new Item(new Item.Properties()));
+    // The transitional items of the Create sequenced assemblies above (shown with an assembly progress bar).
+    public static final DeferredItem<SequencedAssemblyItem> UNFINISHED_FLIGHT_DATA_PROCESSING_UNIT =
+            ITEMS.register("unfinished_flight_data_processing_unit",
+                    () -> new SequencedAssemblyItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<SequencedAssemblyItem> UNFINISHED_SOLAR_SAIL = ITEMS.register("unfinished_solar_sail",
+            () -> new SequencedAssemblyItem(new Item.Properties().stacksTo(1)));
+
     public static final DeferredItem<LinkerItem> LINKER = ITEMS.register("linker",
             () -> new LinkerItem(new Item.Properties().stacksTo(1)));
 

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ZKZ",
+    "KRK",
+    "ZKZ"
+  ],
+  "key": {
+    "Z": {
+      "tag": "c:ingots/zinc"
+    },
+    "K": {
+      "item": "minecraft:dried_kelp"
+    },
+    "R": {
+      "tag": "c:dusts/redstone"
+    }
+  },
+  "result": {
+    "id": "reconstructingscience:power_cable",
+    "count": 4
+  }
+}

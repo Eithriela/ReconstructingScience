@@ -4,6 +4,10 @@ import com.eithriela.reconstructingscience.block.entity.ModBlockEntities;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -17,6 +21,7 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -27,6 +32,8 @@ import java.util.Map;
  * The Solar Panel: generates FE from starlight (see {@link SolarPanelBlockEntity}) and outputs it on every side.
  * Like a log, it faces the side of the block it was placed against, in any of the six directions. The facing is only
  * visual; it does not change the output.
+ * <p>
+ * Right-clicking it with an empty hand works the output out again for where the panel is now, and tells the player.
  */
 public class SolarPanelBlock extends DirectionalBlock implements EntityBlock {
     public static final MapCodec<SolarPanelBlock> CODEC = simpleCodec(SolarPanelBlock::new);
@@ -76,6 +83,20 @@ public class SolarPanelBlock extends DirectionalBlock implements EntityBlock {
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPES.get(state.getValue(FACING));
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
+                                               BlockHitResult hit) {
+        // Also reached with an item that has no use on blocks, so check the hand.
+        if (!player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
+        if (!(level.getBlockEntity(pos) instanceof SolarPanelBlockEntity panel)) return InteractionResult.PASS;
+        if (level instanceof ServerLevel serverLevel) {
+            panel.recalculate(serverLevel);
+            player.displayClientMessage(Component.translatable("message.reconstructingscience.solar_panel.recalculated",
+                    SolarPanelBlockEntity.formatPower(panel.getPower())), true);
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
     @Override

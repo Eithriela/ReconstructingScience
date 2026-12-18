@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TCT",
+    "TFT",
+    "TCT"
+  ],
+  "key": {
+    "T": {
+      "tag": "c:plates/titanium"
+    },
+    "C": {
+      "item": "reconstructingscience:photovoltaic_cell"
+    },
+    "F": {
+      "item": "reconstructingscience:flight_data_processing_unit"
+    }
+  },
+  "result": {
+    "id": "reconstructingscience:linker",
+    "count": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "  T",
+    " ST",
+    " FT"
+  ],
+  "key": {
+    "T": {
+      "tag": "c:plates/titanium"
+    },
+    "S": {
+      "tag": "create:seats"
+    },
+    "F": {
+      "item": "reconstructingscience:flight_data_processing_unit"
+    }
+  },
+  "result": {
+    "id": "reconstructingscience:control_seat",
+    "count": 1
+  }
+}

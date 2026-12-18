@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "reconstructingscience:item/unfinished_flight_data_processing_unit"
+  }
+}
