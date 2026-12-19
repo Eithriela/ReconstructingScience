@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "electroenergetics"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "reconstructingscience:coloured_bulb",
+  "ingredients": [
+    {
+      "item": "electroenergetics:bulb"
+    },
+    {
+      "tag": "c:dyes/pink"
+    }
+  ],
+  "result": {
+    "id": "reconstructingscience:pink_bulb",
+    "count": 1
+  }
+}

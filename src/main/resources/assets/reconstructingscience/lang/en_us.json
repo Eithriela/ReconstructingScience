@@ -96,5 +96,22 @@
   "biome.reconstructingscience.space": "Space",
 
   "dimension.reconstructingscience.space": "Solar System",
-  "dimension.reconstructingscience.proximacentauri": "Proxima Centauri"
+  "dimension.reconstructingscience.proximacentauri": "Proxima Centauri",
+
+  "block.reconstructingscience.white_bulb": "White Bulb",
+  "block.reconstructingscience.orange_bulb": "Orange Bulb",
+  "block.reconstructingscience.magenta_bulb": "Magenta Bulb",
+  "block.reconstructingscience.light_blue_bulb": "Light Blue Bulb",
+  "block.reconstructingscience.yellow_bulb": "Yellow Bulb",
+  "block.reconstructingscience.lime_bulb": "Lime Bulb",
+  "block.reconstructingscience.pink_bulb": "Pink Bulb",
+  "block.reconstructingscience.gray_bulb": "Gray Bulb",
+  "block.reconstructingscience.light_gray_bulb": "Light Gray Bulb",
+  "block.reconstructingscience.cyan_bulb": "Cyan Bulb",
+  "block.reconstructingscience.purple_bulb": "Purple Bulb",
+  "block.reconstructingscience.blue_bulb": "Blue Bulb",
+  "block.reconstructingscience.brown_bulb": "Brown Bulb",
+  "block.reconstructingscience.green_bulb": "Green Bulb",
+  "block.reconstructingscience.red_bulb": "Red Bulb",
+  "block.reconstructingscience.black_bulb": "Black Bulb"
 }

@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "electroenergetics:broken_bulb",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "reconstructingscience:purple_bulb",
+                  "properties": {
+                    "broken": "true"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "reconstructingscience:purple_bulb"
+            }
+          ]
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "reconstructingscience:blocks/purple_bulb"
+}

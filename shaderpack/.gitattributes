@@ -1,0 +1,2 @@
+# rs-space-r5.9.3.patch targets a pack with CRLF line endings: keep its bytes exactly as they are
+rs-space-r5.9.3.patch -text

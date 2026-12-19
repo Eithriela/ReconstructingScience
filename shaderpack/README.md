@@ -138,3 +138,15 @@ Unbound's own cloud settings still apply: amount, size, speed, transparency and 
 
 The Solas style has its own constants at the top of `lib/rs/solasSky.glsl`: `RS_SOLAS_SKY_INTENSITY` for overall
 brightness, and Solas's own Milky Way brightness, star brightness and star amount.
+
+## Coloured bulbs (`rs-space-r5.9.3.patch` only)
+
+The r5.9.3 patch (Complementary Unbound r5.9.3 + Euphoria Patches 1.10.5) also gives the mod's 16 coloured bulbs
+(`reconstructingscience:<colour>_bulb`) coloured light when **Advanced Colored Lighting** is on. Each bulb is added to
+Euphoria's "Modded Light Source" ID for its colour in `shaders/block.properties` and in the split file
+`shaders/blockProperties/1.13+/block.10944-21044.properties`, which Euphoria Patcher's auto-merge rebuilds it from.
+White, light gray, gray and black share the white ID (`block.21000`), as in Euphoria's own convention; brown is
+`block.21002`, and red to pink are `block.21004` to `block.21024`. Only `broken=false` states with `light` 1 to 15 are
+listed, so the light follows the bulb's own light level and an unlit or broken bulb casts none. Each light level is its
+own entry (`...:light=1 ...:light=2` and so on): Iris compares a property's value as one whole string, so a
+comma-separated list such as `light=1,2,3` never matches.

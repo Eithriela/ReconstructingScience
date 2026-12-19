@@ -4,6 +4,8 @@ import com.eithriela.reconstructingscience.block.entity.ModBlockEntities;
 import com.eithriela.reconstructingscience.client.FlatscreenMonitorRenderer;
 import com.eithriela.reconstructingscience.client.HoloTouchHandler;
 import com.eithriela.reconstructingscience.client.HoloprojectorRenderer;
+import com.eithriela.reconstructingscience.compat.electroenergetics.ElectroEnergeticsClientContent;
+import com.eithriela.reconstructingscience.compat.electroenergetics.ElectroEnergeticsCompat;
 import net.neoforged.neoforge.client.event.InputEvent;
 import com.eithriela.reconstructingscience.client.PilotClient;
 import net.neoforged.bus.api.EventPriority;
@@ -50,6 +52,7 @@ public class ReconstructingScienceClient {
     static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.FLATSCREEN_MONITOR.get(), FlatscreenMonitorRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.HOLOPROJECTOR.get(), HoloprojectorRenderer::new);
+        if (ElectroEnergeticsCompat.isLoaded()) ElectroEnergeticsClientContent.registerRenderers(event);
     }
 
     /** Right-clicking a hologram touches it. */

@@ -119,6 +119,7 @@ public class ReconstructingScience {
             event.accept(ModBlocks.POWER_CABLE);
             event.accept(ModBlocks.PRESSURE_STABILISATION_CHAMBER);
             event.accept(ModBlocks.MAGNETIC_PARTICLE_STABILISER);
+            ElectroEnergeticsCompat.addCreative(event);
             event.accept(ModBlocks.SLANTED_WINDOW);
             event.accept(ModBlocks.WIDE_SLANTED_WINDOW);
             event.accept(ModBlocks.WIDE_SLANTED_FRAMELESS_WINDOW);
