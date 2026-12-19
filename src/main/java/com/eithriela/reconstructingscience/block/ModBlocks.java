@@ -11,6 +11,7 @@ import com.eithriela.reconstructingscience.block.stabiliser.MagneticParticleStab
 import com.eithriela.reconstructingscience.block.stabiliser.PressureStabilisationChamberBlock;
 import com.eithriela.reconstructingscience.compat.electroenergetics.ElectroEnergeticsCompat;
 import com.eithriela.reconstructingscience.block.warp.WarpCoreBlock;
+import com.eithriela.reconstructingscience.block.window.SlantedWindowBlock;
 import com.eithriela.reconstructingscience.item.ModItems;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.Block;
@@ -92,6 +93,34 @@ public class ModBlocks {
             registerBlock("magnetic_particle_stabiliser", () -> ElectroEnergeticsCompat.createStabiliser(
                     BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(3f)
                             .requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
+
+    public static final DeferredBlock<SlantedWindowBlock> SLANTED_WINDOW = registerBlock("slanted_window",
+            () -> new SlantedWindowBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL).strength(2f).sound(SoundType.GLASS).noOcclusion()
+                    .isValidSpawn((state, level, pos, type) -> false)
+                    .isRedstoneConductor((state, level, pos) -> false)
+                    .isSuffocating((state, level, pos) -> false)
+                    .isViewBlocking((state, level, pos) -> false)));
+
+    // Same block as the Slanted Window; only its model is two blocks wide (it reaches into the cell on the
+    // placer's right). The hitbox stays inside the block's own cell.
+    public static final DeferredBlock<SlantedWindowBlock> WIDE_SLANTED_WINDOW = registerBlock("wide_slanted_window",
+            () -> new SlantedWindowBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL).strength(2f).sound(SoundType.GLASS).noOcclusion()
+                    .isValidSpawn((state, level, pos, type) -> false)
+                    .isRedstoneConductor((state, level, pos) -> false)
+                    .isSuffocating((state, level, pos) -> false)
+                    .isViewBlocking((state, level, pos) -> false)));
+
+    // A frameless variant of the Wide Slanted Window (model: wide-slanted-frameless-window.json). Same block class.
+    public static final DeferredBlock<SlantedWindowBlock> WIDE_SLANTED_FRAMELESS_WINDOW =
+            registerBlock("wide_slanted_frameless_window",
+            () -> new SlantedWindowBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL).strength(2f).sound(SoundType.GLASS).noOcclusion()
+                    .isValidSpawn((state, level, pos, type) -> false)
+                    .isRedstoneConductor((state, level, pos) -> false)
+                    .isSuffocating((state, level, pos) -> false)
+                    .isViewBlocking((state, level, pos) -> false)));
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {
         DeferredBlock<T> toReturn = BLOCKS.register(name, block);

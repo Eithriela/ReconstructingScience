@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    { "item": "reconstructingscience:slanted_window" },
+    { "item": "reconstructingscience:slanted_window" }
+  ],
+  "result": {
+    "id": "reconstructingscience:wide_slanted_window",
+    "count": 1
+  }
+}

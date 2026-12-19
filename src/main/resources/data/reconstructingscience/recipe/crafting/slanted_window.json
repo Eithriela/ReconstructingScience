@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "T  ",
+    "GT ",
+    "GGT"
+  ],
+  "key": {
+    "G": {
+      "tag": "c:glass_blocks"
+    },
+    "T": {
+      "tag": "c:plates/iron"
+    }
+  },
+  "result": {
+    "id": "reconstructingscience:slanted_window",
+    "count": 4
+  }
+}

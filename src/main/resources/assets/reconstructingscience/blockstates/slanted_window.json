@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "facing=south,half=bottom": { "model": "reconstructingscience:block/slanted_window" },
+    "facing=west,half=bottom": { "model": "reconstructingscience:block/slanted_window", "y": 90 },
+    "facing=north,half=bottom": { "model": "reconstructingscience:block/slanted_window", "y": 180 },
+    "facing=east,half=bottom": { "model": "reconstructingscience:block/slanted_window", "y": 270 },
+    "facing=south,half=top": { "model": "reconstructingscience:block/slanted_window", "x": 180, "y": 180 },
+    "facing=west,half=top": { "model": "reconstructingscience:block/slanted_window", "x": 180, "y": 270 },
+    "facing=north,half=top": { "model": "reconstructingscience:block/slanted_window", "x": 180 },
+    "facing=east,half=top": { "model": "reconstructingscience:block/slanted_window", "x": 180, "y": 90 }
+  }
+}

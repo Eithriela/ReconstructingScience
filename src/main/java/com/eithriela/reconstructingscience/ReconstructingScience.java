@@ -119,6 +119,9 @@ public class ReconstructingScience {
             event.accept(ModBlocks.POWER_CABLE);
             event.accept(ModBlocks.PRESSURE_STABILISATION_CHAMBER);
             event.accept(ModBlocks.MAGNETIC_PARTICLE_STABILISER);
+            event.accept(ModBlocks.SLANTED_WINDOW);
+            event.accept(ModBlocks.WIDE_SLANTED_WINDOW);
+            event.accept(ModBlocks.WIDE_SLANTED_FRAMELESS_WINDOW);
             event.accept(ModItems.LINKER);
             event.accept(ModBlocks.TITANIUM_ORE);
             event.accept(ModBlocks.TITANIUM_BLOCK);
