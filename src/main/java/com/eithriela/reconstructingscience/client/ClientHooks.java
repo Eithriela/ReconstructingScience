@@ -1,5 +1,6 @@
 package com.eithriela.reconstructingscience.client;
 
+import com.eithriela.reconstructingscience.network.HyperspacePayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -21,5 +22,9 @@ public final class ClientHooks {
 
     public static void openWarpCore(BlockPos pos, List<ResourceLocation> systems, @Nullable ResourceLocation selected) {
         Minecraft.getInstance().setScreen(new WarpCoreScreen(pos, systems, selected));
+    }
+
+    public static void hyperspace(HyperspacePayload payload) {
+        HyperspaceClient.handle(payload);
     }
 }

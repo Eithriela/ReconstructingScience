@@ -86,9 +86,7 @@ public final class SubLevelTransfer {
             return List.of();
         }
 
-        List<ServerSubLevel> chain = SubLevelHelper.getLoadingDependencyChain(main).stream()
-                .filter(subLevel -> !subLevel.isRemoved())
-                .toList();
+        List<ServerSubLevel> chain = chain(main);
         List<UUID> chainIds = chain.stream().map(SubLevel::getUniqueId).toList();
         Vector3d translation = new Vector3d(destination).sub(centreOfMass(main));
 
@@ -189,6 +187,34 @@ public final class SubLevelTransfer {
 
     private static String fmt(double value) {
         return String.format(java.util.Locale.ROOT, "%.1f", value);
+    }
+
+    /** {@code main} and every sub-level that loads with it: what {@link #transfer} moves. */
+    public static List<ServerSubLevel> chain(ServerSubLevel main) {
+        return SubLevelHelper.getLoadingDependencyChain(main).stream()
+                .filter(subLevel -> !subLevel.isRemoved())
+                .toList();
+    }
+
+    /**
+     * The players {@link #transfer} would move with {@code main} now: those seated on it (or on a sub-level that loads
+     * with it) and those standing on it.
+     */
+    public static List<ServerPlayer> playersAboard(ServerSubLevel main) {
+        Moving moving = collectEntities(main.getLevel(), chain(main));
+        Set<ServerPlayer> players = new LinkedHashSet<>();
+        for (Entity entity : moving.inPlot) {
+            for (Entity passenger : entity.getIndirectPassengers()) {
+                if (passenger instanceof ServerPlayer player) players.add(player);
+            }
+        }
+        for (Entity entity : moving.onDeck) {
+            if (entity instanceof ServerPlayer player) players.add(player);
+            for (Entity passenger : entity.getIndirectPassengers()) {
+                if (passenger instanceof ServerPlayer player) players.add(player);
+            }
+        }
+        return List.copyOf(players);
     }
 
     /** The world-space centre of mass of a sub-level. */

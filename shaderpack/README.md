@@ -12,10 +12,10 @@ the `reconstructingscience:space` dimension properly, and gives the Overworld a 
 - An atmosphere glow with haze, and light shafts from the clouds' shadows.
 - Shadows and lighting of ships and blocks in space come from the star. The mod's Iris mixin aims the shadow map at it.
 - In the Overworld (`world0`), above the Karman line at y 500 the sky fades smoothly to black, reaching it at y 1500
-  (before ships leave for space at y 2000). The night skybox shows through as it fades, by day too, below the horizon
-  and through rain, and light shafts fade out with the air. The Overworld's night sky on the ground is the selected
-  space skybox style as well: with **Complementary** the night nebula is always on, with **Solas** the Solas stars and
-  Milky Way replace Unbound's stars and the nebula.
+  (y 200 and 700 in the r5.9.3 patch; ships leave for space at y 2000). The night skybox shows through as it fades,
+  by day too, below the horizon and through rain, and light shafts fade out with the air. The Overworld's night sky on
+  the ground is the selected space skybox style as well: with **Complementary** the night nebula is always on, with
+  **Solas** the Solas stars and Milky Way replace Unbound's stars and the nebula.
 
 All other dimensions compile exactly as before: every change is behind `#ifdef RS_SPACE` or `#ifdef RS_OVERWORLD`
 (`world0`, defined in `lib/common.glsl`). The only exceptions are the `RS_SDOTU(x)` and `RS_KARMAN_REVEAL(x)`
@@ -71,10 +71,11 @@ Edited files:
 ## How the mod talks to the shader
 
 Iris has no way for a mod to set uniforms. Instead, every frame the mod (`client/sky/CelestialShaderData`) writes a
-32 x 9 texture, `reconstructingscience:dynamic/celestial_data`:
+32 x 10 texture, `reconstructingscience:dynamic/celestial_data`:
 
 - Row 0 is a header: body count, primary star, time and a magic number.
 - Rows 1 to 8 hold up to 8 bodies, farthest first, so the shader draws them back to front.
+- Row 9 holds the jump to hyperspace (see below). Only the r5.9.3 patch reads it.
 - Each texel is one number in 32-bit fixed point (8 fractional bits).
 
 Positions are absolute. The shader subtracts the camera position itself.
@@ -127,7 +128,7 @@ ignored.
 ## Tuning
 
 The Overworld's Karman line is set by `RS_KARMAN_LINE` (500, where the sky starts to darken) and `RS_KARMAN_TOP`
-(1500, where it is black) in `lib/common.glsl`.
+(1500, where it is black) in `lib/common.glsl`. The r5.9.3 patch uses 200 and 700.
 
 The constants at the top of `lib/rs/celestialBodies.glsl` set the overall look:
 
@@ -138,6 +139,74 @@ Unbound's own cloud settings still apply: amount, size, speed, transparency and 
 
 The Solas style has its own constants at the top of `lib/rs/solasSky.glsl`: `RS_SOLAS_SKY_INTENSITY` for overall
 brightness, and Solas's own Milky Way brightness, star brightness and star amount.
+
+## Hyperspace (`rs-space-r5.9.3.patch` only)
+
+The r5.9.3 patch also draws the jump to hyperspace of a ship that a Warp Core sends to another star system
+(`space/WarpDrive` on the server, `client/HyperspaceClient` on the client):
+
+1. **Entering**, 3 s: the whole sky stretches outward from the point the ship heads for until the stars are long
+   streaks, then a flash.
+2. **Hyperspace**, 10 s: a swirling blue tunnel along the way the ship heads. Meanwhile the server loads the chunks where the ship will arrive, and
+   at the end moves it there. In the last 0.6 s a light grows at the end of the tunnel. The tunnel lasts until the
+   ship is loaded at the destination.
+3. **Exiting**, 0.5 s: a flash, then stage 1 backwards, revealing the new star system.
+
+The way the ship heads, the axis, is the forward direction of its Control Seat when the warp began (the seat bound
+to a Control Terminal if there are several, then the one nearest the Warp Core; without one, the way the player aboard
+nearest the core looks). It is the same for everyone aboard and stays fixed in space, so players can look around: to
+the side the streaks run across the screen, and behind the player they run away towards the opposite point and the
+tunnel fades into the dark.
+
+Hyperspace covers everything but the player's own ship and hand: stars, planets, other ships and blocks. The ship,
+its glass included, stays in front of it. The mod gives the shader up to 4 world-space boxes around the sub-levels of
+the ship, and the shader keeps whatever geometry is inside them. The jump is only drawn in star systems
+(`world_rs_space`). Started from a planet's surface, it shows only its exit. Without this pack nothing is drawn, and
+the warp still takes 13 s.
+
+With Euphoria Patcher installed, the game stalls for about a second when the ship arrives: on a change of dimension
+Euphoria Patcher rebuilds the pack for the new dimension ("Lean dimension swap unavailable - falling back to full Iris
+reload" in its debug log). The light at the end of the tunnel is there so that the stalled frame is a bright glow,
+which the exit's flash then continues. (`compat/iris/IrisCurrentDimensionMixin` already stops Iris's own pipeline
+reload between star systems.)
+
+New files:
+
+| File | What it is |
+| --- | --- |
+| `shaders/lib/rs/hyperspace.glsl` | Reads the jump from row 9 of the data texture. The ship boxes, the streak filter, the tunnel, and `RS_DrawHyperspace`, which puts them over the scene |
+| `shaders/program/rs_hyperspaceStreaks.glsl` | `prepare2` and `prepare3`: the first two steps of the streak filter |
+| `shaders/world_rs_space/prepare1.*` | `deferred1.glsl` with `RS_HYPERSPACE_SKY`: draws the whole sky (stars, nebula, bodies) into `colortex15`, also where the scene will hide it |
+| `shaders/world_rs_space/prepare2.*`, `prepare3.*` | `rs_hyperspaceStreaks.glsl` with `RS_STREAK_PASS` 0 and 1 |
+
+Edited files:
+
+| File | Change |
+| --- | --- |
+| `shaders/program/deferred1.glsl` | Includes `hyperspace.glsl`. A sky-only `main` for `RS_HYPERSPACE_SKY` (`prepare1`), whose vertex shader draws nothing while the streaks don't show. `RS_DrawHyperspace` before the output, and no `RS_DrawCelestialBodies` while hyperspace covers everything |
+| `shaders/program/gbuffers_water.glsl` | In `RS_SPACE`: translucent geometry outside the player's ship is discarded while hyperspace covers it |
+
+The streaks: every point of the sky is drawn out into a streak away from the axis, towards the opposite point, fading
+along its length. `prepare2`, `prepare3` and `deferred1` each take the brightest of 16 taps on the great circle from
+the pixel's direction to the axis, at steps of 1/16³, 1/16² and 1/16 of the streak length, measured in log tan(angle
+from the axis / 2). Scaling that tangent keeps the axis and the opposite point fixed, and near the axis it is the same
+as zooming the screen; on screen the streaks are straight lines through the point the axis is at. Together that is
+the brightest of 4096 taps, so even a one-pixel star makes an unbroken streak. The filter can only stretch what
+`colortex15` holds, so while the axis is off screen `prepare1` draws the sky wider than the screen, up to
+`RS_STREAK_MARGIN` (2) times, as the streaks grow (`RS_StreakScale`). That sky is coarser, so the streaks are a little
+softer then, and streaks from stars beyond that margin are missing. When no jump is under way, the vertex shaders of
+`prepare1` to `prepare3` put their triangle off screen, so they cost nothing.
+
+Row 9 of the data texture: cover (0 to 1, how much of hyperspace is drawn over everything but the ship), stretch,
+tunnel, flash, clock (seconds since the warp began), the number of ship boxes, then 6 columns per box (min x, y, z,
+max x, y, z in world coordinates), then in columns 30 and 31 the axis as azimuth (from +x towards +z) and elevation in
+degrees.
+
+The tuning constants are at the top of `lib/rs/hyperspace.glsl`: `RS_STREAK_LENGTH` (at full stretch a streak reaches
+e³ = 20 times as far from the axis as its star, near the axis), `RS_STREAK_FADE`, `RS_STREAK_GAIN`,
+`RS_STREAK_MARGIN`, the streak tint and flash colours, and the tunnel's `RS_TUNNEL_SPEED`, `RS_TUNNEL_TWIST` and
+`RS_TUNNEL_SPIN`. The timing is the mod's: `WarpDrive.ENTER_TICKS` and `HYPERSPACE_TICKS`, and the curves in
+`HyperspaceClient`.
 
 ## Coloured bulbs (`rs-space-r5.9.3.patch` only)
 

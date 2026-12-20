@@ -8,6 +8,9 @@
     "LivingEntityMixin",
     "ServerSubLevelMixin"
   ],
+  "client": [
+    "ReceivingLevelScreenAccessor"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

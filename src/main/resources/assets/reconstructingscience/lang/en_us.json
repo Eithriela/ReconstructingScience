@@ -89,6 +89,7 @@
   "message.reconstructingscience.warp_core.unavailable": "%s cannot be reached",
   "message.reconstructingscience.warp_core.failed": "The warp to %s failed",
   "message.reconstructingscience.warp_core.arrived": "Warped to %s",
+  "message.reconstructingscience.warp_core.interrupted": "The warp was interrupted",
 
   "key.categories.reconstructingscience": "Reconstructing Science",
   "key.reconstructingscience.pilot_mode": "Toggle Pilot Mode",

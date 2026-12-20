@@ -4,6 +4,7 @@
   "package": "com.eithriela.reconstructingscience.compat.iris",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "IrisCurrentDimensionMixin",
     "IrisShadowMatricesMixin"
   ],
   "injectors": {

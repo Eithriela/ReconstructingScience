@@ -1,17 +1,21 @@
 package com.eithriela.reconstructingscience.client.sky;
 
+import com.eithriela.reconstructingscience.client.HyperspaceClient;
 import com.eithriela.reconstructingscience.space.BodyAppearance;
 import com.eithriela.reconstructingscience.space.CelestialBody;
 import com.eithriela.reconstructingscience.space.GravityField;
 import com.eithriela.reconstructingscience.space.ModSpace;
 import com.mojang.blaze3d.platform.NativeImage;
+import dev.ryanhcode.sable.companion.math.BoundingBox3d;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3f;
+import org.joml.Vector3fc;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -23,7 +27,9 @@ import java.util.List;
  * offers no way for a mod to set uniforms.
  *
  * <p>Layout (must match {@code shaders/lib/rs/celestialData.glsl}): row 0 is a header, rows 1 to {@link #MAX_BODIES}
- * hold one body each, farthest first so the shader can draw them back to front. Every texel holds one number as 32-bit
+ * hold one body each, farthest first so the shader can draw them back to front. Row {@link #HYPERSPACE_ROW} holds the
+ * hyperspace jump of a warping ship ({@link HyperspaceClient}, read by {@code shaders/lib/rs/hyperspace.glsl}), in
+ * every dimension. Every texel holds one number as 32-bit
  * fixed point with 8 fractional bits: {@code round(value * 256) + 2^31}, little-endian in R, G, B, A. That keeps
  * world positions exact to 1/256 block up to 8 million blocks out. Positions are absolute; the shader subtracts the
  * camera position itself, so the texture only has to change when the time does.
@@ -34,8 +40,9 @@ public final class CelestialShaderData {
 
     /** Most bodies drawn at once. The nearest and largest win. */
     public static final int MAX_BODIES = 8;
+    private static final int HYPERSPACE_ROW = MAX_BODIES + 1;
     private static final int WIDTH = 32;
-    private static final int HEIGHT = MAX_BODIES + 1;
+    private static final int HEIGHT = HYPERSPACE_ROW + 1;
 
     /** Lets the shader tell real data from Iris's missing-texture fallback. */
     private static final double MAGIC = 1234.5;
@@ -62,6 +69,18 @@ public final class CelestialShaderData {
     private static final int CLOUD_COVERAGE = 18;
     private static final int CLOUD_SCALE = 19;
     private static final int CLOUD_SPEED = 20;
+
+    // Hyperspace columns: the values of HyperspaceClient.Frame, then the ship's boxes, 6 columns each (min x, y, z,
+    // max x, y, z, in world coordinates).
+    private static final int HS_COVER = 0;
+    private static final int HS_STRETCH = 1;
+    private static final int HS_TUNNEL = 2;
+    private static final int HS_FLASH = 3;
+    private static final int HS_CLOCK = 4;
+    private static final int HS_BOX_COUNT = 5;
+    private static final int HS_BOXES = 6;
+    /** After the 4 boxes: the direction the jump heads, as azimuth (from +x towards +z) and elevation, in degrees. */
+    private static final int HS_AXIS = HS_BOXES + 6 * HyperspaceClient.MAX_SHIP_BOXES;
 
     private static final int KIND_STAR = 1;
     private static final int KIND_PLANET = 2;
@@ -129,6 +148,7 @@ public final class CelestialShaderData {
         for (int i = 0; i < drawn.size(); i++) {
             writeBody(image, i + 1, drawn.get(i), drawn);
         }
+        writeHyperspace(image, level, partialTick);
         texture.upload();
         PlanetTextureAtlas.uploadIfChanged();
     }
@@ -196,6 +216,32 @@ public final class CelestialShaderData {
             write(image, row, CLOUD_SCALE, clouds.scale());
             write(image, row, CLOUD_SPEED, clouds.speed());
         });
+    }
+
+    /** The hyperspace row: what to draw this frame, and where the player's ship is, which stays in front of it. */
+    private static void writeHyperspace(NativeImage image, @Nullable ClientLevel level, float partialTick) {
+        HyperspaceClient.Frame frame = HyperspaceClient.frame(partialTick);
+        write(image, HYPERSPACE_ROW, HS_COVER, frame.cover());
+        write(image, HYPERSPACE_ROW, HS_STRETCH, frame.stretch());
+        write(image, HYPERSPACE_ROW, HS_TUNNEL, frame.tunnel());
+        write(image, HYPERSPACE_ROW, HS_FLASH, frame.flash());
+        write(image, HYPERSPACE_ROW, HS_CLOCK, frame.clock());
+        Vector3fc axis = HyperspaceClient.axis();
+        write(image, HYPERSPACE_ROW, HS_AXIS, Math.toDegrees(Math.atan2(axis.z(), axis.x())));
+        write(image, HYPERSPACE_ROW, HS_AXIS + 1, Math.toDegrees(Math.asin(Mth.clamp(axis.y(), -1f, 1f))));
+        List<BoundingBox3d> boxes = frame.cover() > 0 && level != null
+                ? HyperspaceClient.shipBoxes(level, partialTick) : List.of();
+        write(image, HYPERSPACE_ROW, HS_BOX_COUNT, boxes.size());
+        for (int i = 0; i < boxes.size(); i++) {
+            BoundingBox3d box = boxes.get(i);
+            int column = HS_BOXES + i * 6;
+            write(image, HYPERSPACE_ROW, column, box.minX);
+            write(image, HYPERSPACE_ROW, column + 1, box.minY);
+            write(image, HYPERSPACE_ROW, column + 2, box.minZ);
+            write(image, HYPERSPACE_ROW, column + 3, box.maxX);
+            write(image, HYPERSPACE_ROW, column + 4, box.maxY);
+            write(image, HYPERSPACE_ROW, column + 5, box.maxZ);
+        }
     }
 
     /** Stores {@code value} in one texel; see the class comment for the encoding. */

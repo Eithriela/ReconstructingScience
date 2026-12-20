@@ -15,7 +15,11 @@ import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import com.eithriela.reconstructingscience.client.HyperspaceClient;
 import com.eithriela.reconstructingscience.client.SeamlessTransitionScreen;
+import com.eithriela.reconstructingscience.mixin.ReceivingLevelScreenAccessor;
+import net.minecraft.client.gui.screens.ReceivingLevelScreen;
+import net.neoforged.neoforge.client.event.ScreenEvent;
 import com.eithriela.reconstructingscience.client.SpaceDimensionEffects;
 import com.eithriela.reconstructingscience.client.sky.CelestialShaderData;
 import com.eithriela.reconstructingscience.client.sky.PlanetTextureAtlas;
@@ -75,6 +79,7 @@ public class ReconstructingScienceClient {
     @SubscribeEvent
     static void onClientTick(ClientTickEvent.Post event) {
         PilotClient.tick();
+        HyperspaceClient.tick();
     }
 
     @SubscribeEvent
@@ -91,6 +96,7 @@ public class ReconstructingScienceClient {
     @SubscribeEvent
     static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
         PilotClient.reset();
+        HyperspaceClient.reset();
     }
 
     @SubscribeEvent
@@ -101,6 +107,7 @@ public class ReconstructingScienceClient {
     /** Fills the texture the shader pack reads the celestial bodies from, before anything of the frame renders. */
     @SubscribeEvent
     static void onRenderFrame(RenderFrameEvent.Pre event) {
+        HyperspaceClient.renderFrame();
         CelestialShaderData.update(event.getPartialTick().getGameTimeDeltaPartialTick(false));
     }
 
@@ -113,6 +120,21 @@ public class ReconstructingScienceClient {
     static void registerTransitionScreens(RegisterDimensionTransitionScreenEvent event) {
         event.registerIncomingEffect(ModSpace.SPACE, SeamlessTransitionScreen::new);
         event.registerOutgoingEffect(ModSpace.SPACE, SeamlessTransitionScreen::new);
+    }
+
+    /**
+     * A warp between star systems has no loading screen either: the player stays in hyperspace until the ship is there.
+     * Star systems are datapack dimensions, unknown when transition screens are registered, so the screen is swapped
+     * as it opens.
+     */
+    @SubscribeEvent
+    static void onScreenOpening(ScreenEvent.Opening event) {
+        if (HyperspaceClient.isTravelling() && event.getNewScreen() instanceof ReceivingLevelScreen screen
+                && !(screen instanceof SeamlessTransitionScreen)) {
+            ReceivingLevelScreenAccessor loading = (ReceivingLevelScreenAccessor) screen;
+            event.setNewScreen(new SeamlessTransitionScreen(loading.reconstructingscience$levelReceived(),
+                    loading.reconstructingscience$reason()));
+        }
     }
 
     @SubscribeEvent

@@ -631,7 +631,7 @@ index c048277..efb7208 100644
              vec4 skyColorTexture = texelFetch(colortex14, texelCoord, 0);
              int hasCustomSky = int(texelFetch(colortex6, texelCoord, 0).g * 255.1);
 diff --git a/shaders/lib/common.glsl b/shaders/lib/common.glsl
-index d7de40f..66fea2b 100644
+index d7de40f..ef83d2b 100644
 --- a/shaders/lib/common.glsl
 +++ b/shaders/lib/common.glsl
 @@ -85,6 +85,7 @@
@@ -695,8 +695,8 @@ index d7de40f..66fea2b 100644
 +    // Reconstructing Science: 0 below the overworld's Karman line, rising smoothly to 1 at RS_KARMAN_TOP. The sky
 +    // darkens by it, and RS_KARMAN_REVEAL(x) lifts the night sky's visibility x towards 1 (day, rain, below horizon)
 +    #ifdef RS_OVERWORLD
-+        #define RS_KARMAN_LINE 500.0 // y where the sky starts to darken
-+        #define RS_KARMAN_TOP 1500.0 // y where it is the black space sky (ships leave for space at y 2000)
++        #define RS_KARMAN_LINE 200.0 // y where the sky starts to darken
++        #define RS_KARMAN_TOP 700.0 // y where it is the black space sky (ships leave for space at y 2000)
 +        float rsKarmanFactor = smoothstep(RS_KARMAN_LINE, RS_KARMAN_TOP, cameraPosition.y);
 +        #define RS_KARMAN_REVEAL(x) mix(x, 1.0, rsKarmanFactor)
 +    #else
@@ -1320,6 +1320,244 @@ index 0000000..9fabb0c
 +}
 +
 +#endif
+diff --git b/shaders/lib/rs/hyperspace.glsl b/shaders/lib/rs/hyperspace.glsl
+new file mode 100644
+index 0000000..75a3bd9
+--- /dev/null
++++ b/shaders/lib/rs/hyperspace.glsl
+@@ -0,0 +1,232 @@
++// Reconstructing Science: the jump to hyperspace of a warping ship, as the players aboard see it. The mod
++// (client/HyperspaceClient.java) writes what to draw into row 9 of the celestial data texture each frame
++// (client/sky/CelestialShaderData.java). Three stages:
++//   1. entering: the sky stretches outwards from the point the ship heads for until its stars are streaks, then a flash;
++//   2. hyperspace: a swirling tunnel of blue light along the way the ship heads;
++//   3. exiting: a flash, then stage 1 backwards, revealing the new star system.
++// The way the ship heads, the axis, is the way its Control Seat faced when the warp began. It stays fixed in space, so
++// players can look around it: behind them, the streaks and the tunnel run away from them.
++// It is drawn over everything (stars, planets, other ships) but the player's own ship and hand, in deferred1, so the
++// ship's windows are drawn over it afterwards. The mod gives the ship as up to 4 boxes.
++//
++// The streaks: prepare1 draws the whole sky into colortex15, as deferred1 draws it, also where the scene hides it, and
++// wider than the screen while the axis is off screen (RS_StreakScale). prepare2, prepare3 and deferred1 then each take
++// the brightest of RS_STREAK_TAPS taps on the great circle from the pixel's direction to the axis, at steps of 1/16^3,
++// 1/16^2 and 1/16 of the streak length in log tan(angle from the axis / 2). Together that is the brightest of 16^3 taps:
++// every point of the sky is drawn out into a streak away from the axis, towards the opposite point, fading along its
++// length, whatever hides the sky in between. On screen the streaks are straight lines through the point the axis is at.
++
++#ifndef INCLUDE_RS_HYPERSPACE
++#define INCLUDE_RS_HYPERSPACE
++
++#include "/lib/rs/celestialData.glsl"
++
++/*
++const int colortex15Format = RGBA16F; // Reconstructing Science: the sky, stretched into hyperspace streaks
++*/
++const bool colortex15Clear = false;
++
++uniform sampler2D colortex15;
++
++#define RS_HYPERSPACE_ROW 9
++#define RS_HS_COVER 0
++#define RS_HS_STRETCH 1
++#define RS_HS_TUNNEL 2
++#define RS_HS_FLASH 3
++#define RS_HS_CLOCK 4
++#define RS_HS_BOX_COUNT 5
++#define RS_HS_BOXES 6
++#define RS_HS_MAX_BOXES 4
++#define RS_HS_AXIS 30 // after the boxes: the axis, as azimuth (from +x towards +z) and elevation in degrees
++
++const float RS_HS_TAU = 6.28318530718;
++
++// Tuning
++#define RS_STREAK_TAPS 16                          // taps per streak pass; three passes take RS_STREAK_TAPS^3
++#define RS_STREAK_LENGTH 3.0                       // at full stretch a streak reaches e^3 = 20 times as far from the centre as its star
++#define RS_STREAK_FADE 1.2                         // how fast a streak fades along its length
++#define RS_STREAK_GAIN 0.8                         // extra brightness of the streaks at full stretch
++#define RS_STREAK_MARGIN 2.0                       // the stretched sky is drawn up to this many times as wide as the screen, so streaks reach in from off screen
++const vec3 rsStreakTint = vec3(0.8, 0.95, 1.3);    // colour of the streaks at full stretch
++const vec3 rsFlashColor = vec3(1.6, 1.9, 2.6);     // the flash between the streaks and the tunnel
++#define RS_TUNNEL_SPEED 12.0                       // tunnel radii per second
++#define RS_TUNNEL_TWIST 0.03                       // turns of the swirl per tunnel radius of depth
++#define RS_TUNNEL_SPIN 0.05                        // turns of the swirl per second
++
++float RS_Hyperspace(int column) {
++    return RS_Field(RS_HYPERSPACE_ROW, column);
++}
++
++// How much of hyperspace covers everything but the player's ship: 0 when there is no jump (or no data from the mod).
++float RS_HyperspaceCover() {
++    if (abs(RS_Field(0, RS_H_MAGIC) - 1234.5) > 0.01) return 0.0;
++    return clamp01(RS_Hyperspace(RS_HS_COVER));
++}
++
++// Whether the stretched sky shows this frame. prepare1 to prepare3 only run then, so colortex15 is only valid then.
++bool RS_StreaksShown() {
++    return RS_HyperspaceCover() > 0.0 && RS_Hyperspace(RS_HS_TUNNEL) < 0.999 && RS_Hyperspace(RS_HS_FLASH) < 0.999;
++}
++
++// Whether a point (player space: relative to the camera, world axes) is on the player's own ship.
++bool RS_OnPlayerShip(vec3 playerPos) {
++    int count = clamp(RS_BodyIndex(RS_Hyperspace(RS_HS_BOX_COUNT)), 0, RS_HS_MAX_BOXES);
++    vec3 camera = vec3(cameraPositionBestInt) + cameraPositionBestFract;
++    for (int i = 0; i < RS_HS_MAX_BOXES; i++) {
++        if (i >= count) break;
++        int column = RS_HS_BOXES + i * 6;
++        vec3 low = vec3(RS_Hyperspace(column), RS_Hyperspace(column + 1), RS_Hyperspace(column + 2));
++        vec3 high = vec3(RS_Hyperspace(column + 3), RS_Hyperspace(column + 4), RS_Hyperspace(column + 5));
++        low = (low - vec3(cameraPositionBestInt)) - cameraPositionBestFract;
++        high = (high - vec3(cameraPositionBestInt)) - cameraPositionBestFract;
++        if (all(greaterThanEqual(playerPos, low)) && all(lessThanEqual(playerPos, high))) return true;
++    }
++    return false;
++}
++
++// For translucent geometry: whether hyperspace hides this point.
++bool RS_HyperspaceHides(vec3 playerPos) {
++    return RS_HyperspaceCover() > 0.5 && !RS_OnPlayerShip(playerPos);
++}
++
++// The axis of the jump, the way the ship heads, in world axes (player space): a unit vector.
++vec3 RS_HyperspaceAxis() {
++    float azimuth = radians(RS_Hyperspace(RS_HS_AXIS));
++    float elevation = radians(RS_Hyperspace(RS_HS_AXIS + 1));
++    return vec3(cos(elevation) * cos(azimuth), sin(elevation), cos(elevation) * sin(azimuth));
++}
++
++// The streaks work on view directions. colortex15 holds the sky as the camera sees it, but RS_StreakScale() times as
++// wide and tall, scaled about the centre of the screen.
++vec2 RS_ViewToNdc(vec3 viewDir) {
++    return vec2(gbufferProjection[0].x, gbufferProjection[1].y) * (viewDir.xy / -viewDir.z)
++         - vec2(gbufferProjection[2].x, gbufferProjection[2].y);
++}
++
++// How much wider than the screen colortex15 holds the sky this frame. While the axis is on screen every streak starts on
++// screen too, so 1. As the axis leaves the screen, wide enough to hold it, up to RS_STREAK_MARGIN, which it is when the
++// axis is behind the camera. It only widens as the streaks grow, because a wider sky is a coarser one.
++float RS_StreakScale() {
++    vec3 axis = mat3(gbufferModelView) * RS_HyperspaceAxis();
++    float needed = RS_STREAK_MARGIN;
++    if (axis.z < -1.0e-3) {
++        vec2 centre = RS_ViewToNdc(axis);
++        needed = clamp(max(abs(centre.x), abs(centre.y)) * 1.05, 1.0, RS_STREAK_MARGIN);
++    }
++    float streakLength = clamp01(RS_Hyperspace(RS_HS_STRETCH)) * RS_STREAK_LENGTH;
++    return mix(1.0, needed, smoothstep(0.0, 1.0, streakLength));
++}
++
++// Where a view direction is in colortex15. Outside 0 to 1 where colortex15 doesn't hold it, as behind the camera.
++vec2 RS_StreakCoord(vec3 viewDir, float scale) {
++    if (viewDir.z > -1.0e-4) return vec2(-1.0);
++    return RS_ViewToNdc(viewDir) / scale * 0.5 + 0.5;
++}
++
++// The view direction at a position in colortex15.
++vec3 RS_StreakDir(vec2 coord, float scale) {
++    vec2 ndc = (coord * 2.0 - 1.0) * scale;
++    vec2 tangent = (ndc + vec2(gbufferProjection[2].x, gbufferProjection[2].y))
++                 / vec2(gbufferProjection[0].x, gbufferProjection[1].y);
++    return normalize(vec3(tangent, -1.0));
++}
++
++// One pass of the streak filter on colortex15, for the view direction viewDir. level 0, 1 and 2 take steps of 1/16^3,
++// 1/16^2 and 1/16 of the streak length. The taps lie on the great circle from viewDir to the axis, spaced evenly in
++// log tan(angle from the axis / 2). Scaling that tangent is how the sky shifts when it streams past at speed (as in
++// relativistic aberration): it keeps the axis and the opposite point where they are, and near the axis it is the same as
++// zooming the screen, so the streaks keep their shape all around. Each fades by how far it is from the tap at the pixel.
++vec3 RS_StreakPass(vec3 viewDir, int level) {
++    float streakLength = clamp01(RS_Hyperspace(RS_HS_STRETCH)) * RS_STREAK_LENGTH;
++    float stepLength = streakLength * pow(float(RS_STREAK_TAPS), float(level - 3));
++    float scale = RS_StreakScale();
++    vec3 axis = normalize(mat3(gbufferModelView) * RS_HyperspaceAxis());
++
++    // viewDir is tan(angle / 2) along the great circle that leaves the axis towards side
++    float along = dot(viewDir, axis);
++    vec3 across = viewDir - axis * along;
++    float acrossLength = length(across);
++    vec3 side = acrossLength > 1.0e-6 ? across / acrossLength
++              : normalize(cross(axis, abs(axis.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0)));
++    acrossLength = max(acrossLength, 1.0e-6);
++    float halfTan = along > 0.0 ? acrossLength / (1.0 + along) : (1.0 - along) / acrossLength;
++
++    vec3 brightest = vec3(0.0);
++    for (int i = 0; i < RS_STREAK_TAPS; i++) {
++        float logDistance = float(i) * stepLength;
++        float t = halfTan * exp(-logDistance);
++        vec3 source = (axis * (1.0 - t * t) + side * (2.0 * t)) / (1.0 + t * t);
++        vec2 coord = RS_StreakCoord(source, scale);
++        if (any(lessThan(coord, vec2(0.0))) || any(greaterThan(coord, vec2(1.0)))) continue;
++        vec3 tap = texture2DLod(colortex15, coord, 0.0).rgb;
++        brightest = max(brightest, tap * exp(-RS_STREAK_FADE * logDistance));
++    }
++    return brightest;
++}
++
++// The inside of hyperspace: a tunnel along the axis, its walls swirling and rushing past. Ahead it ends in a light,
++// behind it fades into the dark. dir: normalized direction in player space (world axes). time: seconds since the warp
++// began.
++vec3 RS_HyperspaceTunnel(vec3 dir, float time) {
++    vec3 axis = RS_HyperspaceAxis();
++    vec3 right = normalize(cross(axis, abs(axis.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0)));
++    vec3 up = cross(right, axis);
++    float forward = dot(dir, axis);
++    float side = max(length(dir - axis * forward), 1.0e-4);
++    float depth = forward / side;                                      // how far along the tunnel the wall is seen, in radii (< 0 behind)
++    float around = atan(dot(dir, up), dot(dir, right)) / RS_HS_TAU;    // turns around the tunnel
++
++    float turn = around + RS_TUNNEL_TWIST * depth + RS_TUNNEL_SPIN * time;
++    float z = depth + RS_TUNNEL_SPEED * time;                          // the walls come at the camera and rush on behind it
++
++    // Clouds of light swirling along the walls, stretched along the tunnel. Sampled on circles in noise space
++    // (1.0 = one repeat of the 128 px noise texture), so there is no seam.
++    vec2 circle = vec2(cos(turn * RS_HS_TAU), sin(turn * RS_HS_TAU));
++    float clouds = Noise3D(vec3(circle * 0.08, z * 0.0035)) * 0.6
++                 + Noise3D(vec3(circle * 0.21 + 0.37, z * 0.008 + 0.5)) * 0.4;
++
++    // Thin streaks of light rushing past. A whole number of noise repeats per turn, so there is no seam either.
++    float streakA = texture2DLod(noisetex, vec2(turn * 2.0, z * 0.0025), 0.0).g;
++    float streakB = texture2DLod(noisetex, vec2(turn * 3.0 + 0.5, z * 0.004 + 0.25), 0.0).b;
++    float streaks = pow2(smoothstep(0.6, 1.0, streakA)) + 0.6 * pow2(smoothstep(0.65, 1.0, streakB));
++
++    vec3 color = vec3(0.005, 0.015, 0.06);
++    color = mix(color, vec3(0.04, 0.16, 0.65), smoothstep(0.35, 0.7, clouds));
++    color = mix(color, vec3(0.3, 0.6, 1.3), smoothstep(0.62, 0.85, clouds));
++    color += vec3(0.75, 0.9, 1.3) * streaks;
++
++    // The far ends, where the walls fade, which also hides the noise getting too fine there: ahead into a glow with a
++    // light at the centre, behind into a deep blue
++    float far = 1.0 - exp(-abs(depth) * 0.035);
++    color = mix(color, forward > 0.0 ? vec3(0.5, 0.72, 1.3) : vec3(0.02, 0.06, 0.25), far * 0.9);
++    if (forward > 0.0) color += vec3(1.0, 1.05, 1.2) * exp(-9.0 * side / forward) * 2.0;
++
++    color *= 0.92 + 0.08 * sin(time * 2.7 + depth * 0.15);
++    return color;
++}
++
++// Draws hyperspace over color, unless this pixel shows the player's own ship or hand.
++// viewPos and playerPos: of the scene at this pixel (the far plane for the sky). z0: its depth.
++void RS_DrawHyperspace(inout vec3 color, vec3 viewPos, vec3 playerPos, float z0) {
++    float cover = RS_HyperspaceCover();
++    if (cover <= 0.0) return;
++    if (z0 < 1.0 && (z0 < 0.56 || RS_OnPlayerShip(playerPos))) return;
++
++    float stretch = clamp01(RS_Hyperspace(RS_HS_STRETCH));
++    float tunnel = clamp01(RS_Hyperspace(RS_HS_TUNNEL));
++    float flash = clamp01(RS_Hyperspace(RS_HS_FLASH));
++    vec3 viewDir = normalize(viewPos);
++
++    vec3 hyperspace = vec3(0.0);
++    if (RS_StreaksShown()) {
++        hyperspace = RS_StreakPass(viewDir, 2) * mix(vec3(1.0), rsStreakTint * (1.0 + RS_STREAK_GAIN), stretch);
++    }
++    if (tunnel > 0.0 && flash < 1.0) {
++        vec3 dir = normalize(mat3(gbufferModelViewInverse) * viewDir);
++        hyperspace = mix(hyperspace, RS_HyperspaceTunnel(dir, RS_Hyperspace(RS_HS_CLOCK)), tunnel);
++    }
++    hyperspace = mix(hyperspace, rsFlashColor, flash);
++    color = mix(color, hyperspace, cover);
++}
++
++#endif
 diff --git b/shaders/lib/rs/solasSky.glsl b/shaders/lib/rs/solasSky.glsl
 new file mode 100644
 index 0000000..6b68104
@@ -1594,11 +1832,16 @@ index 30a7079..1a66325 100644
      float sunFactor = SdotU < 0.0 ? clamp(SdotU + 0.375, 0.0, 0.75) / 0.75 : clamp(SdotU + 0.03125, 0.0, 0.0625) / 0.0625;
  #endif
 diff --git a/shaders/program/deferred1.glsl b/shaders/program/deferred1.glsl
-index cd76ca9..e25de32 100644
+index cd76ca9..3ad302a 100644
 --- a/shaders/program/deferred1.glsl
 +++ b/shaders/program/deferred1.glsl
-@@ -24,7 +24,7 @@ flat in vec3 upVec, sunVec, eastVec;
+@@ -21,10 +21,12 @@ flat in vec3 upVec, sunVec, eastVec;
+ #endif
+ 
+ //Pipeline Constants//
++#ifndef RS_HYPERSPACE_SKY // Reconstructing Science: prepare1 runs before anything is drawn
  const bool colortex0MipmapEnabled = true;
++#endif
  
  //Common Variables//
 -float SdotU = dot(sunVec, upVec);
@@ -1606,7 +1849,7 @@ index cd76ca9..e25de32 100644
  float sunFactor = SdotU < 0.0 ? clamp(SdotU + 0.375, 0.0, 0.75) / 0.75 : clamp(SdotU + 0.03125, 0.0, 0.0625) / 0.0625;
  float sunVisibility = clamp(SdotU + 0.0625, 0.0, 0.125) / 0.125;
  float sunVisibility2 = sunVisibility * sunVisibility;
-@@ -231,7 +231,7 @@ float CalculateLinearDepth(float depth_sample, float near_plane, float far_plane
+@@ -231,7 +233,7 @@ float CalculateLinearDepth(float depth_sample, float near_plane, float far_plane
      #include "/lib/atmospherics/netherNoise.glsl"
  #endif
  
@@ -1615,7 +1858,7 @@ index cd76ca9..e25de32 100644
      #include "/lib/atmospherics/stars.glsl"
  #endif
  
-@@ -239,10 +239,57 @@ float CalculateLinearDepth(float depth_sample, float near_plane, float far_plane
+@@ -239,10 +241,58 @@ float CalculateLinearDepth(float depth_sample, float near_plane, float far_plane
      #include "/lib/atmospherics/nightNebula.glsl"
  #endif
  
@@ -1668,12 +1911,48 @@ index cd76ca9..e25de32 100644
  
 +#ifdef RS_SPACE
 +    #include "/lib/rs/celestialBodies.glsl"
++    #include "/lib/rs/hyperspace.glsl"
 +#endif
 +
  #if defined END && defined END_STARS
      #include "/lib/atmospherics/enderStars.glsl"
  #endif
-@@ -484,6 +531,9 @@ void main() {
+@@ -288,6 +338,34 @@ float CalculateLinearDepth(float depth_sample, float near_plane, float far_plane
+ #endif
+ 
+ //Program//
++#ifdef RS_HYPERSPACE_SKY
++// Reconstructing Science: prepare1, the first step of the hyperspace streaks (/lib/rs/hyperspace.glsl). Draws the whole
++// sky into colortex15 as the sky part of main below draws it, also where the scene will hide it, and RS_StreakScale()
++// times as wide as the screen.
++void main() {
++    vec3 color = texelFetch(colortex0, texelCoord, 0).rgb; // the clear colour, as on the sky below
++    vec4 viewPos = gbufferProjectionInverse * vec4((texCoord * 2.0 - 1.0) * RS_StreakScale(), 1.0, 1.0);
++    viewPos /= viewPos.w;
++    vec3 nViewPos = normalize(viewPos.xyz);
++    vec3 playerPos = ViewToPlayer(viewPos.xyz);
++
++    float dither = texture2DLod(noisetex, texCoord * vec2(viewWidth, viewHeight) / 128.0, 0.0).b;
++    #ifdef TAA
++        dither = fract(dither + goldenRatio * mod(float(frameCounter), 3600.0));
++    #endif
++
++    float VdotU = dot(nViewPos, upVec);
++    float VdotS = dot(nViewPos, sunVec);
++    color += GetSpaceStars(viewPos.xyz, VdotU, VdotS) * (1.0 - maxBlindnessDarkness);
++    #if NIGHT_NEBULAE == 1
++        color += GetNightNebula(viewPos.xyz, VdotU, VdotS);
++    #endif
++    RS_DrawCelestialBodies(color, normalize(playerPos), 1.0e30, dither);
++
++    /* RENDERTARGETS: 15 */
++    gl_FragData[0] = vec4(color, 1.0);
++}
++#else
+ void main() {
+     vec4 albedoTextureSample = texelFetch(colortex0, texelCoord, 0);
+     vec4 color = vec4(albedoTextureSample.rgb, 1.0);
+@@ -484,6 +562,9 @@ void main() {
  
          waterRefColor = color.rgb;
          DoFog(color, skyFade, lViewPos, playerPos, VdotU, VdotS, dither, false, 0.0);
@@ -1683,7 +1962,7 @@ index cd76ca9..e25de32 100644
      } else {
          #if defined DISTANT_HORIZONS || defined VOXY
              #ifdef DISTANT_HORIZONS
-@@ -527,6 +577,9 @@ void main() {
+@@ -527,6 +608,9 @@ void main() {
                  waterRefColor = color.rgb;
  
                  DoFog(color, skyFade, lViewPos, playerPos, VdotU, VdotS, dither, false, 0.0);
@@ -1693,7 +1972,7 @@ index cd76ca9..e25de32 100644
              } else
          #endif
          { // Sky
-@@ -537,8 +590,13 @@ void main() {
+@@ -537,8 +621,13 @@ void main() {
                      auroraBorealis = GetAuroraBorealis(viewPos.xyz, VdotU, dither);
                      color.rgb += auroraBorealis;
                  #endif
@@ -1708,18 +1987,58 @@ index cd76ca9..e25de32 100644
                      color.rgb += nightNebula;
                  #endif
              #endif
-@@ -608,6 +666,11 @@ void main() {
+@@ -608,6 +697,12 @@ void main() {
          color.rgb += pow4(skyFade) * GetEnderNebula(nebulaViewPos, VdotU) * (1.0 - maxBlindnessDarkness) * blackHoleEventHorizon;
      #endif
  
 +    #ifdef RS_SPACE
-+        // Stars and planets of the Reconstructing Science space dimension, in front of the sky and behind the scene
-+        RS_DrawCelestialBodies(color.rgb, normalize(playerPos), z0 < 1.0 ? lViewPos : 1.0e30, dither);
++        // Stars and planets of the Reconstructing Science space dimension, in front of the sky and behind the scene.
++        // Not while hyperspace hides them.
++        if (RS_HyperspaceCover() < 1.0) RS_DrawCelestialBodies(color.rgb, normalize(playerPos), z0 < 1.0 ? lViewPos : 1.0e30, dither);
 +    #endif
 +
      float cloudLinearDepth = 1.0;
      vec4 clouds = vec4(0.0);
  
+@@ -665,6 +760,11 @@ void main() {
+     // color.rgb = texelFetch(colortex9, ivec2(texelCoord * PHOTONICS_RENDER_SCALE), 0).rgb;
+     // color.rgb = vec3(clamp01(smoothstep(0.01, 1.0, GetLuminance(sample_photonics_direct(texCoord))) * 1000000));
+ 
++    #ifdef RS_SPACE
++        // Reconstructing Science: a warping ship's jump to hyperspace, over everything but the ship
++        RS_DrawHyperspace(color.rgb, viewPos.xyz, playerPos, z0);
++    #endif
++
+     /*DRAWBUFFERS:05*/
+     gl_FragData[0] = vec4(color.rgb, 1.0);
+     gl_FragData[1] = vec4(waterRefColor, cloudLinearDepth);
+@@ -719,6 +819,7 @@ void main() {
+         gl_FragData[2] = vec4(photonicsLightMask, 1.0, 1.0, 1.0);
+     #endif
+ }
++#endif
+ 
+ #endif
+ 
+@@ -744,11 +845,18 @@ flat out vec3 upVec, sunVec, eastVec;
+ //Common Functions//
+ 
+ //Includes//
++#ifdef RS_HYPERSPACE_SKY
++    #include "/lib/rs/hyperspace.glsl"
++#endif
+ 
+ //Program//
+ void main() {
+     gl_Position = ftransform();
+     texCoord = (gl_TextureMatrix[0] * gl_MultiTexCoord0).xy;
++    #ifdef RS_HYPERSPACE_SKY
++        // Reconstructing Science: prepare1 only draws while the sky is stretched into hyperspace streaks
++        if (!RS_StreaksShown()) gl_Position = vec4(-2.0, -2.0, -2.0, 1.0);
++    #endif
+ 
+     upVec = normalize(gbufferModelView[1].xyz);
+     sunVec = GetSunVector();
 diff --git a/shaders/program/dh_terrain.glsl b/shaders/program/dh_terrain.glsl
 index 7718bbb..b35639a 100644
 --- a/shaders/program/dh_terrain.glsl
@@ -1932,7 +2251,7 @@ index 8c43855..d838854 100644
  float sunVisibility = clamp(SdotU + 0.0625, 0.0, 0.125) / 0.125;
  float sunVisibility2 = sunVisibility * sunVisibility;
 diff --git a/shaders/program/gbuffers_water.glsl b/shaders/program/gbuffers_water.glsl
-index c5cf53c..a870891 100644
+index c5cf53c..0e79e78 100644
 --- a/shaders/program/gbuffers_water.glsl
 +++ b/shaders/program/gbuffers_water.glsl
 @@ -69,7 +69,7 @@ vec3 sunVec = GetSunVector();
@@ -1944,6 +2263,24 @@ index c5cf53c..a870891 100644
  float sunFactor = SdotU < 0.0 ? clamp(SdotU + 0.375, 0.0, 0.75) / 0.75 : clamp(SdotU + 0.03125, 0.0, 0.0625) / 0.0625;
  float sunVisibility = clamp(SdotU + 0.0625, 0.0, 0.125) / 0.125;
  float sunVisibility2 = sunVisibility * sunVisibility;
+@@ -194,8 +194,17 @@ float vlFactor = 0.0;
+ 
+ #include "/lib/atmospherics/fog/endCenterFog.glsl"
+ 
++#ifdef RS_SPACE
++    #include "/lib/rs/hyperspace.glsl"
++#endif
++
+ //Program//
+ void main() {
++    #ifdef RS_SPACE
++        // Reconstructing Science: a warping ship's hyperspace hides what isn't on the ship (/lib/rs/hyperspace.glsl)
++        if (RS_HyperspaceHides(playerPos)) discard;
++    #endif
++
+     #if SHOCKWAVE > 0
+         vec4 colorP = doShockwave(playerPos + relativeEyePosition, texCoord);
+     #else
 diff --git a/shaders/program/gbuffers_weather.glsl b/shaders/program/gbuffers_weather.glsl
 index 20acb5a..e3a07a1 100644
 --- a/shaders/program/gbuffers_weather.glsl
@@ -1957,6 +2294,58 @@ index 20acb5a..e3a07a1 100644
  float sunFactor = SdotU < 0.0 ? clamp(SdotU + 0.375, 0.0, 0.75) / 0.75 : clamp(SdotU + 0.03125, 0.0, 0.0625) / 0.0625;
  float sunVisibility = clamp(SdotU + 0.0625, 0.0, 0.125) / 0.125;
  float sunVisibility2 = sunVisibility * sunVisibility;
+diff --git b/shaders/program/rs_hyperspaceStreaks.glsl b/shaders/program/rs_hyperspaceStreaks.glsl
+new file mode 100644
+index 0000000..e074f7f
+--- /dev/null
++++ b/shaders/program/rs_hyperspaceStreaks.glsl
+@@ -0,0 +1,46 @@
++//////////////////////////////////////////
++// Complementary Shaders by EminGT      //
++// With Euphoria Patches by SpacEagle17 //
++//////////////////////////////////////////
++
++// Reconstructing Science: prepare2 and prepare3, the middle steps of the hyperspace streaks (/lib/rs/hyperspace.glsl).
++// Each stretches colortex15 further: RS_STREAK_PASS 0 at the finest steps, 1 at medium ones. deferred1 takes the last,
++// coarsest step. Only run while the streaks show.
++
++//Common//
++#include "/lib/common.glsl"
++
++//////////Fragment Shader//////////Fragment Shader//////////Fragment Shader//////////
++#ifdef FRAGMENT_SHADER
++
++noperspective in vec2 texCoord;
++
++//Includes//
++#include "/lib/rs/hyperspace.glsl"
++
++//Program//
++void main() {
++    vec3 streaks = RS_StreakPass(RS_StreakDir(texCoord, RS_StreakScale()), RS_STREAK_PASS);
++
++    /* RENDERTARGETS: 15 */
++    gl_FragData[0] = vec4(streaks, 1.0);
++}
++
++#endif
++
++//////////Vertex Shader//////////Vertex Shader//////////Vertex Shader//////////
++#ifdef VERTEX_SHADER
++
++noperspective out vec2 texCoord;
++
++//Includes//
++#include "/lib/rs/hyperspace.glsl"
++
++//Program//
++void main() {
++    gl_Position = ftransform();
++    texCoord = (gl_TextureMatrix[0] * gl_MultiTexCoord0).xy;
++    if (!RS_StreaksShown()) gl_Position = vec4(-2.0, -2.0, -2.0, 1.0);
++}
++
++#endif
 diff --git a/shaders/program/shadow.glsl b/shaders/program/shadow.glsl
 index cf3d1a6..9d2d55b 100644
 --- a/shaders/program/shadow.glsl
@@ -3391,6 +3780,104 @@ index 0000000..75c9f6d
 +#define PREPARE
 +
 +#include "/program/prepare.glsl"
+diff --git b/shaders/world_rs_space/prepare1.fsh b/shaders/world_rs_space/prepare1.fsh
+new file mode 100644
+index 0000000..ccece78
+--- /dev/null
++++ b/shaders/world_rs_space/prepare1.fsh
+@@ -0,0 +1,11 @@
++#version 130
++
++#define FRAGMENT_SHADER
++#define OVERWORLD
++#define DIMENSION_SPACE
++#define DIMENSION_SPACE_AIRLESS
++#define RS_SPACE
++#define DEFERRED1
++#define RS_HYPERSPACE_SKY
++
++#include "/program/deferred1.glsl"
+diff --git b/shaders/world_rs_space/prepare1.vsh b/shaders/world_rs_space/prepare1.vsh
+new file mode 100644
+index 0000000..81f4089
+--- /dev/null
++++ b/shaders/world_rs_space/prepare1.vsh
+@@ -0,0 +1,11 @@
++#version 130
++
++#define VERTEX_SHADER
++#define OVERWORLD
++#define DIMENSION_SPACE
++#define DIMENSION_SPACE_AIRLESS
++#define RS_SPACE
++#define DEFERRED1
++#define RS_HYPERSPACE_SKY
++
++#include "/program/deferred1.glsl"
+diff --git b/shaders/world_rs_space/prepare2.fsh b/shaders/world_rs_space/prepare2.fsh
+new file mode 100644
+index 0000000..9fb3952
+--- /dev/null
++++ b/shaders/world_rs_space/prepare2.fsh
+@@ -0,0 +1,10 @@
++#version 130
++
++#define FRAGMENT_SHADER
++#define OVERWORLD
++#define DIMENSION_SPACE
++#define DIMENSION_SPACE_AIRLESS
++#define RS_SPACE
++#define RS_STREAK_PASS 0
++
++#include "/program/rs_hyperspaceStreaks.glsl"
+diff --git b/shaders/world_rs_space/prepare2.vsh b/shaders/world_rs_space/prepare2.vsh
+new file mode 100644
+index 0000000..08dff5d
+--- /dev/null
++++ b/shaders/world_rs_space/prepare2.vsh
+@@ -0,0 +1,10 @@
++#version 130
++
++#define VERTEX_SHADER
++#define OVERWORLD
++#define DIMENSION_SPACE
++#define DIMENSION_SPACE_AIRLESS
++#define RS_SPACE
++#define RS_STREAK_PASS 0
++
++#include "/program/rs_hyperspaceStreaks.glsl"
+diff --git b/shaders/world_rs_space/prepare3.fsh b/shaders/world_rs_space/prepare3.fsh
+new file mode 100644
+index 0000000..fedd384
+--- /dev/null
++++ b/shaders/world_rs_space/prepare3.fsh
+@@ -0,0 +1,10 @@
++#version 130
++
++#define FRAGMENT_SHADER
++#define OVERWORLD
++#define DIMENSION_SPACE
++#define DIMENSION_SPACE_AIRLESS
++#define RS_SPACE
++#define RS_STREAK_PASS 1
++
++#include "/program/rs_hyperspaceStreaks.glsl"
+diff --git b/shaders/world_rs_space/prepare3.vsh b/shaders/world_rs_space/prepare3.vsh
+new file mode 100644
+index 0000000..142e7b3
+--- /dev/null
++++ b/shaders/world_rs_space/prepare3.vsh
+@@ -0,0 +1,10 @@
++#version 130
++
++#define VERTEX_SHADER
++#define OVERWORLD
++#define DIMENSION_SPACE
++#define DIMENSION_SPACE_AIRLESS
++#define RS_SPACE
++#define RS_STREAK_PASS 1
++
++#include "/program/rs_hyperspaceStreaks.glsl"
 diff --git b/shaders/world_rs_space/shadow.fsh b/shaders/world_rs_space/shadow.fsh
 new file mode 100644
 index 0000000..2fe0237
