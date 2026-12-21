@@ -17,6 +17,16 @@
       "coverage": 1.189,
       "scale": 0.53,
       "speed": 2.243
+    },
+    "rings": {
+      "inner_radius": 1250,
+      "outer_radius": 1900,
+      "inclination": 62,
+      "tilt_direction": 120,
+      "style": "ringlets",
+      "color": [0.45, 0.47, 0.5],
+      "color_variation": 0.25,
+      "bands": 11
     }
   }
 }

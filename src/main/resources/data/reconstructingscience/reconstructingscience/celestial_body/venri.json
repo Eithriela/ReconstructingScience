@@ -17,6 +17,20 @@
       "coverage": 2.797,
       "scale": 3.775,
       "speed": 37.986
+    },
+    "rings": {
+      "inner_radius": 3300,
+      "outer_radius": 6100,
+      "inclination": 27,
+      "tilt_direction": 140,
+      "style": "banded",
+      "color": [0.66, 0.6, 0.53],
+      "outer_color": [0.84, 0.79, 0.7],
+      "color_variation": 0.35,
+      "opacity": 0.9,
+      "bands": 48,
+      "divisions": 2,
+      "gaps": [{ "radius": 5650, "width": 40 }]
     }
   }
 }

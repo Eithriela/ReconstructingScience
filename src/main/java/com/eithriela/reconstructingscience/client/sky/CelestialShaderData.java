@@ -27,7 +27,8 @@ import java.util.List;
  * offers no way for a mod to set uniforms.
  *
  * <p>Layout (must match {@code shaders/lib/rs/celestialData.glsl}): row 0 is a header, rows 1 to {@link #MAX_BODIES}
- * hold one body each, farthest first so the shader can draw them back to front. Row {@link #HYPERSPACE_ROW} holds the
+ * hold one body each, farthest first so the shader can draw them back to front. A planet with rings also gives their
+ * size, orientation and row in {@link RingProfiles}, which holds how they look. Row {@link #HYPERSPACE_ROW} holds the
  * hyperspace jump of a warping ship ({@link HyperspaceClient}, read by {@code shaders/lib/rs/hyperspace.glsl}), in
  * every dimension. Every texel holds one number as 32-bit
  * fixed point with 8 fractional bits: {@code round(value * 256) + 2^31}, little-endian in R, G, B, A. That keeps
@@ -69,6 +70,12 @@ public final class CelestialShaderData {
     private static final int CLOUD_COVERAGE = 18;
     private static final int CLOUD_SCALE = 19;
     private static final int CLOUD_SPEED = 20;
+    private static final int RING_INNER = 21;
+    private static final int RING_OUTER = 22;
+    private static final int RING_INCLINATION = 23;
+    private static final int RING_TILT_DIRECTION = 24;
+    private static final int RING_SLOT = 25;
+    private static final int RING_DUST = 26;
 
     // Hyperspace columns: the values of HyperspaceClient.Frame, then the ship's boxes, 6 columns each (min x, y, z,
     // max x, y, z, in world coordinates).
@@ -124,6 +131,7 @@ public final class CelestialShaderData {
             texture = new DynamicTexture(WIDTH, HEIGHT, true);
             minecraft.getTextureManager().register(DATA_TEXTURE, texture);
             PlanetTextureAtlas.registerPlaceholder();
+            RingProfiles.register();
         }
         NativeImage image = texture.getPixels();
         if (image == null) {
@@ -146,24 +154,31 @@ public final class CelestialShaderData {
         write(image, 0, H_MAGIC, MAGIC);
 
         for (int i = 0; i < drawn.size(); i++) {
-            writeBody(image, i + 1, drawn.get(i), drawn);
+            writeBody(image, i + 1, drawn.get(i), drawn, level);
         }
         writeHyperspace(image, level, partialTick);
         texture.upload();
         PlanetTextureAtlas.uploadIfChanged();
+        RingProfiles.uploadIfChanged();
     }
 
     /**
      * Up to {@link #MAX_BODIES} bodies: every star first (they light the others), then the planets that look biggest
-     * from the camera. Sorted farthest first.
+     * from the camera, rings included. Sorted farthest first.
      */
     private static List<CelestialBody> selectBodies(List<CelestialBody> bodies, Vec3 camera) {
         List<CelestialBody> sorted = new ArrayList<>(bodies);
         sorted.sort(Comparator.<CelestialBody>comparingInt(body -> body.kind() == CelestialBody.Kind.STAR ? 0 : 1)
-                .thenComparingDouble(body -> -body.radius() / Math.max(1.0, body.position().distanceTo(camera))));
+                .thenComparingDouble(body -> -outerRadius(body) / Math.max(1.0, body.position().distanceTo(camera))));
         List<CelestialBody> drawn = new ArrayList<>(sorted.subList(0, Math.min(MAX_BODIES, sorted.size())));
         drawn.sort(Comparator.comparingDouble(body -> -body.position().distanceToSqr(camera)));
         return drawn;
+    }
+
+    /** How far out from its centre a body is drawn: its radius, or the outer edge of its rings if that is further. */
+    private static double outerRadius(CelestialBody body) {
+        return Math.max(body.radius(), body.resolvedAppearance().rings()
+                .map(BodyAppearance.Rings::outerRadius).orElse(0.0));
     }
 
     /** The star that shines brightest at {@code point}, by brightness over distance squared. */
@@ -184,7 +199,8 @@ public final class CelestialShaderData {
         return best;
     }
 
-    private static void writeBody(NativeImage image, int row, CelestialBody body, List<CelestialBody> drawn) {
+    private static void writeBody(NativeImage image, int row, CelestialBody body, List<CelestialBody> drawn,
+                                  ClientLevel level) {
         BodyAppearance appearance = body.resolvedAppearance();
         boolean star = body.kind() == CelestialBody.Kind.STAR;
         write(image, row, POS_X, body.position().x);
@@ -216,6 +232,28 @@ public final class CelestialShaderData {
             write(image, row, CLOUD_SCALE, clouds.scale());
             write(image, row, CLOUD_SPEED, clouds.speed());
         });
+        if (!star) {
+            appearance.rings().ifPresent(rings -> {
+                long seed = rings.seed().map(Integer::longValue).orElseGet(() -> defaultRingSeed(body, level));
+                int ringSlot = RingProfiles.slotFor(rings, seed);
+                if (ringSlot < 0) {
+                    return;
+                }
+                write(image, row, RING_INNER, rings.innerRadius());
+                write(image, row, RING_OUTER, rings.outerRadius());
+                write(image, row, RING_INCLINATION, rings.inclination());
+                write(image, row, RING_TILT_DIRECTION, rings.tiltDirection());
+                write(image, row, RING_SLOT, ringSlot);
+                write(image, row, RING_DUST, rings.resolvedDust());
+            });
+        }
+    }
+
+    /** The seed of a ring pattern the body file gives none for: from the body's id, so it stays when settings change. */
+    private static long defaultRingSeed(CelestialBody body, ClientLevel level) {
+        ResourceLocation id = level.registryAccess().registry(ModSpace.CELESTIAL_BODY)
+                .map(registry -> registry.getKey(body)).orElse(null);
+        return id == null ? body.position().hashCode() : id.toString().hashCode();
     }
 
     /** The hyperspace row: what to draw this frame, and where the player's ship is, which stays in front of it. */

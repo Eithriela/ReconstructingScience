@@ -80,7 +80,9 @@ Iris has no way for a mod to set uniforms. Instead, every frame the mod (`client
 
 Positions are absolute. The shader subtracts the camera position itself.
 
-Planet surface textures go into `reconstructingscience:dynamic/planet_atlas` (`client/sky/PlanetTextureAtlas`).
+Planet surface textures go into `reconstructingscience:dynamic/planet_atlas` (`client/sky/PlanetTextureAtlas`), and
+the look of ring systems into `reconstructingscience:dynamic/ring_profiles` (`client/sky/RingProfiles`, see Rings
+below).
 
 ## Datapack: appearance
 
@@ -107,6 +109,7 @@ Every field is optional. A body without an `appearance` gets a plain default for
 | `clouds.altitude`, `clouds.thickness` | The shell, in blocks above the surface |
 | `clouds.coverage`, `clouds.scale` | Relative to Unbound's own clouds |
 | `clouds.speed` | Drift in blocks/s at the cloud base |
+| `rings` | Planets only: a ring system. Drawn only by the r5.9.3 patch, see Rings below |
 
 ### Cubemap textures
 
@@ -207,6 +210,81 @@ e³ = 20 times as far from the axis as its star, near the axis), `RS_STREAK_FADE
 `RS_STREAK_MARGIN`, the streak tint and flash colours, and the tunnel's `RS_TUNNEL_SPEED`, `RS_TUNNEL_TWIST` and
 `RS_TUNNEL_SPIN`. The timing is the mod's: `WarpDrive.ENTER_TICKS` and `HYPERSPACE_TICKS`, and the curves in
 `HyperspaceClient`.
+
+## Rings (`rs-space-r5.9.3.patch` only)
+
+A planet can have a ring system, set in the `appearance` of its body file:
+
+```json
+"rings": {
+  "inner_radius": 3300,
+  "outer_radius": 6100,
+  "inclination": 18,
+  "tilt_direction": 35,
+  "style": "banded",
+  "color": [0.66, 0.6, 0.53],
+  "outer_color": [0.84, 0.79, 0.7],
+  "color_variation": 0.35,
+  "opacity": 0.9,
+  "bands": 48,
+  "divisions": 2,
+  "gaps": [{ "radius": 5650, "width": 40 }]
+}
+```
+
+| Field | Meaning | Default |
+| --- | --- | --- |
+| `inner_radius`, `outer_radius` | Where the rings begin and end, in blocks from the planet's centre | required |
+| `inclination` | Tilt of the ring plane from the planet's equator (the xz plane), in degrees | 0 |
+| `tilt_direction` | The direction in which the rings rise highest above the equator, in degrees from +x towards +z | 0 |
+| `style` | `banded`, `ringlets`, `diffuse` or `uniform`, see below | `banded` |
+| `color` | Colour of the ring material; at the inner edge if `outer_color` is given | `[0.82, 0.76, 0.66]` |
+| `outer_color` | Colour at the outer edge. The colour blends across the width | `color` |
+| `color_variation` | How much colour and brightness change from band to band, 0 to 1 | 0.3 |
+| `opacity` | How much light the densest part blocks, seen face-on, 0 to 1 | per style |
+| `bands` | How many bands, or separate ringlets, across the width | per style |
+| `divisions` | How many dark gaps split the rings, at places picked by the seed | per style |
+| `gaps` | Gaps at given places, in addition to the divisions: `radius` and `width` in blocks | none |
+| `dust` | How much of the material is fine dust, 0 to 1. Dust scatters light forward, so dusty rings are faint until seen against their star. Icy rings are brightest with the star behind the viewer | per style |
+| `seed` | Picks the random parts of the pattern | from the body's id |
+
+| Style | Look | `opacity` | `bands` | `divisions` | `dust` |
+| --- | --- | --- | --- | --- | --- |
+| `banded` | Broad, dense rings of many fine bands, in zones of different density split by the divisions, the innermost zone faint (Saturn) | 0.85 | 40 | 2 | 0.05 |
+| `ringlets` | A few narrow, sharp, separate ringlets with nearly empty space between them, the outermost the broadest (Uranus) | 0.9 | 9 | 0 | 0.1 |
+| `diffuse` | A faint, smooth sheet of dust: a brighter main ring, a halo inside it and a long fading outer part (Jupiter) | 0.2 | 5 | 0 | 0.85 |
+| `uniform` | One even sheet with soft edges and only faint streaks | 0.7 | 12 | 0 | 0.2 |
+
+The default seed comes from the body's id, so a planet keeps its pattern while its other settings are tuned.
+
+How it works:
+
+- The mod generates each ring system's pattern once (`client/sky/RingPattern`): its colour and face-on opacity at
+  1024 radii across its width. `client/sky/RingProfiles` writes it into a row of the 2048 x 8 texture
+  `reconstructingscience:dynamic/ring_profiles`, followed by 7 ever more blurred copies: level k is 1024 / 2^k texels
+  wide and starts at x = 2048 - 2048 / 2^k. Alpha holds the square root of the opacity, which keeps faint dust rings
+  precise. Columns 21 to 26 of the planet's row in the data texture hold the radii, inclination, tilt direction, the
+  row and the dust.
+- The shader (`lib/rs/rings.glsl`, used by `lib/rs/celestialBodies.glsl`) draws the rings as a flat plane through the
+  planet's centre, so a pixel costs one plane intersection and two texture reads. It reads the blurred level that
+  matches the size of a pixel on the rings, so fine bands don't shimmer in the distance.
+- The rings are a layer of particles that scatters starlight once. From the lit side they reflect it. From the other
+  side light diffuses through them, so thin parts glow and dense parts are dark. At a slant they hide more of what lies
+  behind them, and edge-on they shrink to a line. Rings are brightest when their star stands well above their plane: a
+  star only a few degrees above it lights them weakly, as on Saturn near its equinox, so set `inclination` and
+  `tilt_direction` with the star's direction in mind.
+- The planet's shadow falls on the rings behind it. Its edge is soft over the star's apparent size, and reddened where
+  the starlight passes through the atmosphere.
+- The rings' shadow falls on the surface, the clouds and the air, with light shafts through the gaps. It is as sharp
+  as the star's apparent size allows: the shader reads the blurred level that matches the penumbra. The lower the star
+  over the rings, the darker and wider the shadow.
+- Clouds and atmosphere are drawn in two parts, behind the rings and in front of them, so rings inside a planet's air
+  are hazed only by the air in front of them. Other planets eclipse the rings too.
+- The hyperspace jump streaks the rings like the rest of the sky: `prepare1` draws the bodies with the same function.
+
+New file: `shaders/lib/rs/rings.glsl`. Edited: `shaders.properties` (`customTexture.rsRingProfiles`),
+`lib/rs/celestialData.glsl` (the ring columns) and `lib/rs/celestialBodies.glsl`. `RS_RING_INTENSITY`, at the top of
+`lib/rs/celestialBodies.glsl`, sets how bright the rings are.
 
 ## Coloured bulbs (`rs-space-r5.9.3.patch` only)
 
