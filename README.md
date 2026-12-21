@@ -40,8 +40,11 @@ Complementary Unbound patch - works on top of the EuphoriaPatches patched versio
 Works with 5.10.1 + EP 1.11.7 and v5.9.3 + EP 1.10.5 (simply because I like the old version better)
 
 Coming soon:
-Planetary rings
+
 Asteroids
+
 Nebulae
+
 Black holes
+
 Actual tech progression and proper survival implementation.

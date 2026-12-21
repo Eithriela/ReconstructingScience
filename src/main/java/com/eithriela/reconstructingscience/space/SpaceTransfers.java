@@ -1,6 +1,7 @@
 package com.eithriela.reconstructingscience.space;
 
 import com.eithriela.reconstructingscience.ReconstructingScience;
+import com.eithriela.reconstructingscience.network.SpaceCrossingPayload;
 import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.api.sublevel.ServerSubLevelContainer;
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
@@ -15,6 +16,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3d;
 import org.joml.Vector3dc;
@@ -88,7 +90,8 @@ public final class SpaceTransfers {
         if (transfer == null) {
             return;
         }
-        List<ServerSubLevel> moved = SubLevelTransfer.transfer(ship, transfer.target, transfer.destination, transfer.launchSite);
+        List<ServerSubLevel> moved = SubLevelTransfer.transfer(ship, transfer.target, transfer.destination,
+                transfer.launchSite, true);
         for (ServerSubLevel subLevel : moved) {
             cooldowns.put(subLevel.getUniqueId(), now + COOLDOWN_TICKS);
         }
@@ -106,6 +109,7 @@ public final class SpaceTransfers {
             playerData.merge(transfer.launchSite);
         }
         Vector3dc destination = transfer.destination;
+        PacketDistributor.sendToPlayer(player, new SpaceCrossingPayload(List.of()));
         SubLevelTransfer.moveEntity(player, transfer.target, new Vec3(destination.x(), destination.y(), destination.z()));
         cooldowns.put(player.getUUID(), now + COOLDOWN_TICKS);
     }

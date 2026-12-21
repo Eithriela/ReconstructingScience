@@ -5,7 +5,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 /** Registers the mod's network payloads. Handlers run on the main thread. */
 public final class ModNetwork {
-    private static final String PROTOCOL_VERSION = "5";
+    private static final String PROTOCOL_VERSION = "6";
 
     private ModNetwork() {
     }
@@ -24,5 +24,7 @@ public final class ModNetwork {
         registrar.playToServer(WarpCoreSelectPayload.TYPE, WarpCoreSelectPayload.STREAM_CODEC,
                 WarpCoreSelectPayload::handle);
         registrar.playToClient(HyperspacePayload.TYPE, HyperspacePayload.STREAM_CODEC, HyperspacePayload::handle);
+        registrar.playToClient(SpaceCrossingPayload.TYPE, SpaceCrossingPayload.STREAM_CODEC,
+                SpaceCrossingPayload::handle);
     }
 }

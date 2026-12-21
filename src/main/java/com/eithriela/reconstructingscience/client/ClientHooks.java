@@ -1,6 +1,7 @@
 package com.eithriela.reconstructingscience.client;
 
 import com.eithriela.reconstructingscience.network.HyperspacePayload;
+import com.eithriela.reconstructingscience.network.SpaceCrossingPayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -26,5 +27,9 @@ public final class ClientHooks {
 
     public static void hyperspace(HyperspacePayload payload) {
         HyperspaceClient.handle(payload);
+    }
+
+    public static void spaceCrossing(SpaceCrossingPayload payload) {
+        CrossingHold.begin(payload.ship());
     }
 }

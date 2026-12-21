@@ -15,8 +15,10 @@ import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import com.eithriela.reconstructingscience.client.CrossingHold;
 import com.eithriela.reconstructingscience.client.HyperspaceClient;
 import com.eithriela.reconstructingscience.client.SeamlessTransitionScreen;
+import com.eithriela.reconstructingscience.client.ShaderPipelines;
 import com.eithriela.reconstructingscience.mixin.ReceivingLevelScreenAccessor;
 import net.minecraft.client.gui.screens.ReceivingLevelScreen;
 import net.neoforged.neoforge.client.event.ScreenEvent;
@@ -80,6 +82,7 @@ public class ReconstructingScienceClient {
     static void onClientTick(ClientTickEvent.Post event) {
         PilotClient.tick();
         HyperspaceClient.tick();
+        ShaderPipelines.tick();
     }
 
     @SubscribeEvent
@@ -97,6 +100,8 @@ public class ReconstructingScienceClient {
     static void onLoggingOut(ClientPlayerNetworkEvent.LoggingOut event) {
         PilotClient.reset();
         HyperspaceClient.reset();
+        ShaderPipelines.reset();
+        CrossingHold.reset();
     }
 
     @SubscribeEvent
@@ -104,11 +109,21 @@ public class ReconstructingScienceClient {
         event.register(ReconstructingScience.id("space"), new SpaceDimensionEffects());
     }
 
-    /** Fills the texture the shader pack reads the celestial bodies from, before anything of the frame renders. */
+    /**
+     * Fills the texture the shader pack reads the celestial bodies from, before anything of the frame renders, then
+     * creates the shader pipeline across the next crossing if it is missing (it uses that texture).
+     */
     @SubscribeEvent
     static void onRenderFrame(RenderFrameEvent.Pre event) {
         HyperspaceClient.renderFrame();
         CelestialShaderData.update(event.getPartialTick().getGameTimeDeltaPartialTick(false));
+        ShaderPipelines.prewarm();
+    }
+
+    /** Over the finished frame: the last frame before a crossing, while the new level gets ready. */
+    @SubscribeEvent
+    static void onRenderFrameEnd(RenderFrameEvent.Post event) {
+        CrossingHold.render();
     }
 
     @SubscribeEvent

@@ -1,6 +1,8 @@
 package com.eithriela.reconstructingscience.space;
 
 import com.eithriela.reconstructingscience.ReconstructingScience;
+import com.eithriela.reconstructingscience.mixin.SubLevelTrackingSystemAccessor;
+import com.eithriela.reconstructingscience.network.SpaceCrossingPayload;
 import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.api.SubLevelHelper;
 import dev.ryanhcode.sable.api.physics.handle.RigidBodyHandle;
@@ -8,6 +10,7 @@ import dev.ryanhcode.sable.api.sublevel.ServerSubLevelContainer;
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
 import dev.ryanhcode.sable.companion.math.BoundingBox3d;
 import dev.ryanhcode.sable.companion.math.Pose3d;
+import dev.ryanhcode.sable.network.packets.tcp.ClientboundStopTrackingSubLevelPacket;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import dev.ryanhcode.sable.sublevel.SubLevel;
 import dev.ryanhcode.sable.sublevel.storage.SubLevelRemovalReason;
@@ -17,6 +20,7 @@ import dev.ryanhcode.sable.util.SableNBTUtils;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.TicketType;
@@ -24,6 +28,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2i;
 import org.joml.Vector3d;
@@ -31,6 +36,7 @@ import org.joml.Vector3dc;
 
 import java.util.ArrayList;
 import java.util.BitSet;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -57,7 +63,8 @@ import java.util.function.UnaryOperator;
  *     <li>load the chain in the target level;</li>
  *     <li>move entities: those stored in the ship's plot (seats, mobs), then those standing on it, then seated
  *         players, who are put back in their seats;</li>
- *     <li>remove the originals from the source level.</li>
+ *     <li>remove the originals from the source level;</li>
+ *     <li>send the arrived chain to the players near it at once, instead of on the target level's next tick.</li>
  * </ol>
  */
 public final class SubLevelTransfer {
@@ -79,6 +86,18 @@ public final class SubLevelTransfer {
      */
     public static List<ServerSubLevel> transfer(ServerSubLevel main, ServerLevel target, Vector3dc destination,
                                                 @Nullable CompoundTag userData) {
+        return transfer(main, target, destination, userData, false);
+    }
+
+    /**
+     * {@link #transfer(ServerSubLevel, ServerLevel, Vector3dc, CompoundTag)}, optionally hiding the move from the players
+     * aboard.
+     *
+     * @param holdView whether the players aboard keep seeing their last frame until the ship is drawn in the target
+     *                 level ({@link SpaceCrossingPayload}, sent once the chain is loaded there, right before they move)
+     */
+    public static List<ServerSubLevel> transfer(ServerSubLevel main, ServerLevel target, Vector3dc destination,
+                                                @Nullable CompoundTag userData, boolean holdView) {
         ServerLevel source = main.getLevel();
         ServerSubLevelContainer from = SubLevelContainer.getContainer(source);
         ServerSubLevelContainer to = SubLevelContainer.getContainer(target);
@@ -129,6 +148,12 @@ public final class SubLevelTransfer {
         }
 
         // 3. Move everyone aboard.
+        if (holdView) {
+            SpaceCrossingPayload crossing = new SpaceCrossingPayload(chainIds);
+            for (ServerPlayer player : playersIn(moving)) {
+                PacketDistributor.sendToPlayer(player, crossing);
+            }
+        }
         Map<Entity, Entity> movedEntities = new IdentityHashMap<>();
         Map<ServerPlayer, Entity> seatedPlayers = new HashMap<>();
         for (Entity entity : moving.inPlot) {
@@ -177,6 +202,10 @@ public final class SubLevelTransfer {
             }
         }
 
+        // 5. The players have already switched levels on their clients (step 3), so the chain reaches them right
+        // after: it is there as the new level appears.
+        sendNow(target, to, loaded);
+
         Vector3dc velocity = prepared.get(main).linearVelocity;
         ReconstructingScience.LOGGER.debug("Moved {} sub-level(s) and {} entities from {} to {}; centre of mass now ({}, {}, {}), velocity ({}, {}, {})",
                 loaded.size(), moving.inPlot.size() + moving.onDeck.size(), source.dimension().location(),
@@ -201,7 +230,10 @@ public final class SubLevelTransfer {
      * with it) and those standing on it.
      */
     public static List<ServerPlayer> playersAboard(ServerSubLevel main) {
-        Moving moving = collectEntities(main.getLevel(), chain(main));
+        return playersIn(collectEntities(main.getLevel(), chain(main)));
+    }
+
+    private static List<ServerPlayer> playersIn(Moving moving) {
         Set<ServerPlayer> players = new LinkedHashSet<>();
         for (Entity entity : moving.inPlot) {
             for (Entity passenger : entity.getIndirectPassengers()) {
@@ -228,6 +260,9 @@ public final class SubLevelTransfer {
      */
     @Nullable
     public static Entity moveEntity(Entity entity, ServerLevel target, Vec3 position) {
+        if (entity instanceof ServerPlayer player && player.serverLevel() != target) {
+            stopTrackingShips(player);
+        }
         Vec3 velocity = entity.getDeltaMovement();
         Entity moved = entity.changeDimension(new DimensionTransition(target, position, velocity, entity.getYRot(),
                 entity.getXRot(), DimensionTransition.DO_NOTHING));
@@ -237,6 +272,48 @@ public final class SubLevelTransfer {
             player.hurtMarked = true;
         }
         return moved;
+    }
+
+    /**
+     * Stops sending the ships of {@code player}'s current level to them, before they leave it. Sable does this itself
+     * on the level's next tick, by plot number, but by then the client is in the new level, where that number can
+     * belong to another ship, such as the one that just arrived with the player: the client would drop it.
+     */
+    private static void stopTrackingShips(ServerPlayer player) {
+        ServerSubLevelContainer container = SubLevelContainer.getContainer(player.serverLevel());
+        if (container == null) {
+            return;
+        }
+        UUID id = player.getGameProfile().getId();
+        Vector2i origin = container.getOrigin();
+        for (ServerSubLevel ship : container.getAllSubLevels()) {
+            if (ship.getTrackingPlayers().remove(id)) {
+                ChunkPos plot = ship.getPlot().plotPos;
+                long plotNumber = ChunkPos.asLong(plot.x - origin.x, plot.z - origin.y);
+                player.connection.send(new ClientboundCustomPayloadPacket(
+                        new ClientboundStopTrackingSubLevelPacket(plotNumber)));
+            }
+        }
+    }
+
+    /**
+     * Sends sub-levels that just loaded in {@code level} to the players in range now, the way Sable would on the
+     * level's next tick, and takes them off Sable's queue so they are not sent twice.
+     */
+    private static void sendNow(ServerLevel level, ServerSubLevelContainer container, List<ServerSubLevel> loaded) {
+        SubLevelTrackingSystemAccessor tracking = (SubLevelTrackingSystemAccessor) container.trackingSystem();
+        for (ServerSubLevel subLevel : loaded) {
+            if (subLevel.isRemoved() || !tracking.reconstructingscience$additionQueue().remove(subLevel)) {
+                continue;
+            }
+            Collection<UUID> players = subLevel.getTrackingPlayers();
+            tracking.reconstructingscience$collectPlayers(new Vector3d(subLevel.logicalPose().position()), players);
+            for (UUID id : players) {
+                if (level.getPlayerByUUID(id) instanceof ServerPlayer player) {
+                    tracking.reconstructingscience$sendFullSync(player, subLevel, null);
+                }
+            }
+        }
     }
 
     private static Moving collectEntities(ServerLevel source, List<ServerSubLevel> chain) {
@@ -323,9 +400,12 @@ public final class SubLevelTransfer {
             }
         }
 
-        // Pose: the serialized position is the world-space centre of mass. Translating it moves the whole ship.
+        // Pose: the serialized position is the world-space centre of mass. Translating it moves the whole ship. The
+        // rotation point is that centre of mass in plot coordinates, so it moves with the plot slot; otherwise a ship
+        // in a different slot would arrive offset by the shift (2048 blocks per slot).
         Pose3d pose = SableNBTUtils.readPose3d(tag.getCompound("pose"));
         pose.position().add(translation);
+        pose.rotationPoint().add(shiftX, 0, shiftZ);
         tag.put("pose", SableNBTUtils.writePose3d(pose));
         BoundingBox3d bounds = SableNBTUtils.readBoundingBox(tag.getCompound("world_bounds"));
         bounds.move(translation.x(), translation.y(), translation.z());

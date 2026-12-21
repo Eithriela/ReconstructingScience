@@ -6,9 +6,11 @@
   "mixins": [
     "EntityMixin",
     "LivingEntityMixin",
-    "ServerSubLevelMixin"
+    "ServerSubLevelMixin",
+    "SubLevelTrackingSystemAccessor"
   ],
   "client": [
+    "MinecraftLevelChangeMixin",
     "ReceivingLevelScreenAccessor"
   ],
   "injectors": {
