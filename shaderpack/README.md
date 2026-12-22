@@ -19,8 +19,9 @@ the `reconstructingscience:space` dimension properly, and gives the Overworld a 
 
 All other dimensions compile exactly as before: every change is behind `#ifdef RS_SPACE` or `#ifdef RS_OVERWORLD`
 (`world0`, defined in `lib/common.glsl`). The only exceptions are the `RS_SDOTU(x)` and `RS_KARMAN_REVEAL(x)`
-wrappers, which are just `(x)` elsewhere, and the `RS_SKYBOX_STYLE` option, which nothing else reads. `world0` is also
-the fallback for modded dimensions without their own folder in `dimension.properties`, so those get the Karman line too.
+wrappers, which are just `(x)` elsewhere, and the `RS_SKYBOX_STYLE` option (in the r5.9.3 patch also `RS_NEBULAE`),
+which nothing else reads. `world0` is also the fallback for modded dimensions without their own folder in
+`dimension.properties`, so those get the Karman line too.
 
 The patched pack is already in `run/shaderpacks/ComplementaryUnbound_r5.10.1 + EuphoriaPatches_1.11.7 + RS Space`.
 It's a separate copy, so Euphoria Patcher never overwrites it. Select it in Iris.
@@ -53,7 +54,7 @@ Edited files:
 
 | File | Change |
 | --- | --- |
-| `shaders/dimension.properties` | `dimension.world_rs_space = reconstructingscience:space reconstructingscience:proximacentauri`: every star system dimension. A new star system has to be added here too, or Iris draws it with the Overworld (`world0`) shaders |
+| `shaders/dimension.properties` | `dimension.world_rs_space = reconstructingscience:space reconstructingscience:proximacentauri`: every star system dimension. The r5.9.3 patch also lists `reconstructingscience:terunus`. A new star system has to be added here too, or Iris draws it with the Overworld (`world0`) shaders |
 | `shaders/shaders.properties` | `customTexture.rsCelestialData` and `customTexture.rsPlanetAtlas` (the mod's dynamic textures), `customTexture.rsMilkyWay` (the Solas Milky Way), `RS_SKYBOX_STYLE` in the Atmosphere screen, and `program.world_rs_space/...enabled=false` next to every `program.world_space/...` toggle |
 | `shaders/lib/util/commonFunctions.glsl` | In `RS_SPACE`: includes `celestialData.glsl`, makes `GetSunVector()` point at the star, and defines `RS_SDOTU` |
 | `shaders/program/*.glsl`, `photonics/shader_interface.glsl`, `lib/voxelization/lightVoxelization.glsl` | `SdotU = RS_SDOTU(dot(sunVec, upVec))`, so in space it's always noon and the star never dims to a sunset near the horizon |
@@ -71,18 +72,20 @@ Edited files:
 ## How the mod talks to the shader
 
 Iris has no way for a mod to set uniforms. Instead, every frame the mod (`client/sky/CelestialShaderData`) writes a
-32 x 10 texture, `reconstructingscience:dynamic/celestial_data`:
+32 x 12 texture, `reconstructingscience:dynamic/celestial_data`:
 
 - Row 0 is a header: body count, primary star, time and a magic number.
 - Rows 1 to 8 hold up to 8 bodies, farthest first, so the shader draws them back to front.
 - Row 9 holds the jump to hyperspace (see below). Only the r5.9.3 patch reads it.
+- Rows 10 and 11 hold the nebula of the star system (see below). Only the r5.9.3 patch reads them.
 - Each texel is one number in 32-bit fixed point (8 fractional bits).
 
 Positions are absolute. The shader subtracts the camera position itself.
 
 Planet surface textures go into `reconstructingscience:dynamic/planet_atlas` (`client/sky/PlanetTextureAtlas`), and
 the look of ring systems into `reconstructingscience:dynamic/ring_profiles` (`client/sky/RingProfiles`, see Rings
-below).
+below), and the shape of the star system's nebula into `reconstructingscience:dynamic/nebula_volume`
+(`client/sky/NebulaTexture`, see Nebulae below).
 
 ## Datapack: appearance
 
@@ -110,6 +113,7 @@ Every field is optional. A body without an `appearance` gets a plain default for
 | `clouds.coverage`, `clouds.scale` | Relative to Unbound's own clouds |
 | `clouds.speed` | Drift in blocks/s at the cloud base |
 | `rings` | Planets only: a ring system. Drawn only by the r5.9.3 patch, see Rings below |
+| `nebula` | Stars only: a nebula around the star. Drawn only by the r5.9.3 patch, see Nebulae below |
 
 ### Cubemap textures
 
@@ -285,6 +289,94 @@ How it works:
 New file: `shaders/lib/rs/rings.glsl`. Edited: `shaders.properties` (`customTexture.rsRingProfiles`),
 `lib/rs/celestialData.glsl` (the ring columns) and `lib/rs/celestialBodies.glsl`. `RS_RING_INTENSITY`, at the top of
 `lib/rs/celestialBodies.glsl`, sets how bright the rings are.
+
+## Nebulae (`rs-space-r5.9.3.patch` only)
+
+A star can have a nebula: a cloud of gas and dust around it that fills its star system. It is set in the `appearance`
+of the star's body file. Star systems whose stars have no `nebula` block have none.
+
+```json
+"nebula": {
+  "style": "bubble",
+  "radius": 60000,
+  "density": 1.0,
+  "haze": 0.2,
+  "turbulence": 0.7,
+  "structure_scale": 1.0,
+  "colors": [[0.35, 0.65, 1.0], [0.95, 0.4, 0.7], [1.0, 0.3, 0.2]],
+  "seed": 5
+}
+```
+
+Only `radius` is required.
+
+| Field | Meaning | Default |
+| --- | --- | --- |
+| `style` | The kind of structure, see below | `bubble` |
+| `radius` | How far the nebula reaches from the star's centre, in blocks (100 to 1,000,000) | required |
+| `inner_radius` | The star has cleared the gas out to about this distance from its centre, in blocks | per style |
+| `density` | How thick the gas is, 0 to 20. 1 suits the style: dense parts nearly opaque, thin ones translucent | 1 |
+| `haze` | How much thin gas fills the space between the structures, 0 to 1. It shows the light shafts and the shadows of planets | per style |
+| `turbulence` | How torn the structures are, from 0 (smooth) to 1 (ragged and wispy) | per style |
+| `structure_scale` | Size of the clumps and strands, 0.1 to 10 | 1 |
+| `colors` | The palette: 1 to 4 colours, from the inside of the nebula to its outer edge | per style |
+| `glow` | How much light the gas gives off by itself where starlight reaches it, 0 to 10. 0 only scatters starlight | per style |
+| `shadow_strength` | How strongly the gas blocks the star's light from what lies behind it, 0 to 10. 0 is no shadows, 1 is as strong as the gas looks from the side | per style |
+| `inclination` | Tilt of the nebula's axis from the y axis, in degrees | 0 |
+| `tilt_direction` | The direction in which its equator rises highest, in degrees from +x towards +z | 0 |
+| `rotation_speed` | How fast it turns about its axis, in degrees per minute | per style |
+| `arms` | `accretion_disc` only: number of spiral arms, 0 to 12 | 2 |
+| `planet_gaps` | `accretion_disc` only: width of the gaps the planets have cleared. 1 is the usual width, 0 is none | 1 |
+| `seed` | Picks the random parts of the structure | from the star's id |
+
+| Style | Structure | `inner_radius` | `haze` | `turbulence` | `glow` | `shadow_strength` | `rotation_speed` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `bubble` | A primordial cloud whose inside has collapsed into the star: a broken outer shell, with loose clumps and strands around the system | 0.12 | 0.2 | 0.7 | 0.25 | 0.5 | 0 |
+| `accretion_disc` | A flat disc swirling around the star in spiral arms, with gaps where the planets have cleared their orbits | 0.1 | 0.25 | 0.5 | 0.2 | 0.12 | 1.5 |
+| `bipolar` | An hourglass: two lobes blown out along the axis from a dense, dark ring around the star's equator | 0.06 | 0.25 | 0.45 | 0.5 | 0.5 | 0 |
+| `remnant` | The debris of an explosion: a crumpled shell woven from thin, glowing filaments | 0.1 | 0.2 | 0.8 | 0.9 | 0.5 | 0 |
+| `pillars` | A star-forming cloud: thick walls all around, eroded by the star into pillars that point at it | 0.3 | 0.3 | 0.55 | 0.35 | 0.6 | 0 |
+| `ring` | A thick, soft ring of gas around the star's equator, with a faint filling (the Ring Nebula) | 0.05 | 0.3 | 0.4 | 0.7 | 0.5 | 0 |
+| `veil` | Thin, translucent sheets and streaks of dust drifting past the star (the Pleiades) | 0.05 | 0.4 | 0.35 | 0.05 | 0.6 | 0 |
+
+`inner_radius` is given here as a share of `radius`. A star system draws one nebula: if several of its stars have one,
+the largest. The planets' gaps in an `accretion_disc` follow the planets' distances from the star, their radii and
+their Hill spheres, so they move with the body files.
+
+**Atmosphere > Star System Nebulae** (`RS_NEBULAE`) sets the quality: OFF, Low, Medium (default) or High. OFF removes
+the pass and all of the nebula code when the shaders compile, so every program is the same as in the pack without
+nebulae, and the mod neither generates nor uploads anything. The game then runs as it did before nebulae were added.
+
+How it works:
+
+- The mod generates the nebula once from its settings and seed, in the background, in about a second
+  (`client/sky/NebulaField` is the density of the gas for each style, `client/sky/NebulaVolume` samples it into about
+  144³ voxels). For each voxel it also works out how much of the star's light gets through the gas in between: that is
+  what gives the gas its shadows and light shafts. `client/sky/NebulaTexture` uploads the result as slices side by
+  side in one 2D texture, about 1750 x 2280, a part per frame, and then fades the nebula in. A Warp Core's jump
+  prepares the nebula of the system it goes to. The mod does all this only while a shader reads the texture.
+- The pass `deferred` (`program/rs_nebula.glsl`) marches rays through the volume at half resolution: once up to where
+  the ray passes the star, and once from there on. The two pictures go side by side into the lower half of
+  `colortex14`, which the space programs don't otherwise use. (This version of Iris has only 16 colour textures, so
+  there is no `colortex16` to give them.) Without a nebula in the star system the vertex shader puts the triangle off
+  screen.
+- `lib/rs/celestialBodies.glsl` puts the two pictures over the sky, behind and in front of the star. For each planet
+  it works out how much of the nebula is in front of it, so planets sink into the gas with distance. Blocks and ships
+  get the haze up to their own distance.
+- Starlight on planets, their clouds, atmospheres and rings is dimmed and reddened by the gas between them and the
+  star, and so is the light on blocks and ships at the camera (`lib/lighting/mainLighting.glsl`).
+- Planets and their rings cast shadows into the gas, seen as dark shafts pointing away from the star.
+- The hyperspace jump streaks the nebula like the rest of the sky: `prepare1` marches it by itself, in fewer steps.
+
+Row 10 of the data texture holds the star, the light, the size, the rotation and the layout of the volume, and row 11
+the palette and the gas at the camera (the `NB_*` columns in `lib/rs/celestialData.glsl`).
+
+New files: `shaders/lib/rs/nebula.glsl`, `shaders/program/rs_nebula.glsl` and `shaders/world_rs_space/deferred.*`.
+Edited: `shaders.properties` (`customTexture.rsNebulaVolume`, the option, and the pass's
+`program.world_rs_space/deferred.enabled`), `lang/en_US.lang`, `lib/common.glsl` (`RS_NEBULAE`),
+`lib/lighting/mainLighting.glsl`, `lib/rs/celestialData.glsl` and `lib/rs/celestialBodies.glsl`. The tuning constants
+are at the top of `lib/rs/nebula.glsl`: steps per quality, how bright the scattered light and the glow are, and the
+light left in the darkest gas.
 
 ## Coloured bulbs (`rs-space-r5.9.3.patch` only)
 

@@ -241,7 +241,7 @@ index 54d2970..b4967c4 100644
  additionallanterns:pink_amethyst_lantern:redstone=false:on=true additionallanterns:pink_amethyst_lantern:redstone=true:on=false additionallanterns:pink_andesite_lantern:redstone=false:on=true additionallanterns:pink_andesite_lantern:redstone=true:on=false additionallanterns:pink_basalt_lantern:redstone=false:on=true additionallanterns:pink_basalt_lantern:redstone=true:on=false additionallanterns:pink_blackstone_lantern:redstone=false:on=true additionallanterns:pink_blackstone_lantern:redstone=true:on=false additionallanterns:pink_bone_lantern:redstone=false:on=true additionallanterns:pink_bone_lantern:redstone=true:on=false additionallanterns:pink_bricks_lantern:redstone=false:on=true additionallanterns:pink_bricks_lantern:redstone=true:on=false additionallanterns:pink_cobbled_deepslate_lantern:redstone=false:on=true additionallanterns:pink_cobbled_deepslate_lantern:redstone=true:on=false additionallanterns:pink_cobblestone_lantern:redstone=false:on=true additionallanterns:pink_cobblestone_lantern:redstone=true:on=false additionallanterns:pink_copper_lantern:redstone=false:on=true additionallanterns:pink_copper_lantern:redstone=true:on=false additionallanterns:pink_crimson_lantern:redstone=false:on=true additionallanterns:pink_crimson_lantern:redstone=true:on=false additionallanterns:pink_dark_prismarine_lantern:redstone=false:on=true additionallanterns:pink_dark_prismarine_lantern:redstone=true:on=false additionallanterns:pink_deepslate_bricks_lantern:redstone=false:on=true additionallanterns:pink_deepslate_bricks_lantern:redstone=true:on=false additionallanterns:pink_diamond_lantern:redstone=false:on=true additionallanterns:pink_diamond_lantern:redstone=true:on=false additionallanterns:pink_diorite_lantern:redstone=false:on=true additionallanterns:pink_diorite_lantern:redstone=true:on=false additionallanterns:pink_emerald_lantern:redstone=false:on=true additionallanterns:pink_emerald_lantern:redstone=true:on=false additionallanterns:pink_end_stone_lantern:redstone=false:on=true additionallanterns:pink_end_stone_lantern:redstone=true:on=false additionallanterns:pink_exposed_copper_lantern:redstone=false:on=true additionallanterns:pink_exposed_copper_lantern:redstone=true:on=false additionallanterns:pink_gold_lantern:redstone=false:on=true additionallanterns:pink_gold_lantern:redstone=true:on=false additionallanterns:pink_granite_lantern:redstone=false:on=true additionallanterns:pink_granite_lantern:redstone=true:on=false additionallanterns:pink_iron_lantern:redstone=false:on=true additionallanterns:pink_iron_lantern:redstone=true:on=false additionallanterns:pink_mossy_cobblestone_lantern:redstone=false:on=true additionallanterns:pink_mossy_cobblestone_lantern:redstone=true:on=false additionallanterns:pink_netherite_lantern:redstone=false:on=true additionallanterns:pink_netherite_lantern:redstone=true:on=false additionallanterns:pink_normal_lantern:redstone=false:on=true additionallanterns:pink_normal_lantern:redstone=true:on=false additionallanterns:pink_normal_nether_bricks_lantern:redstone=false:on=true additionallanterns:pink_normal_nether_bricks_lantern:redstone=true:on=false additionallanterns:pink_normal_sandstone_lantern:redstone=false:on=true additionallanterns:pink_normal_sandstone_lantern:redstone=true:on=false additionallanterns:pink_obsidian_lantern:redstone=false:on=true additionallanterns:pink_obsidian_lantern:redstone=true:on=false additionallanterns:pink_oxidized_copper_lantern:redstone=false:on=true additionallanterns:pink_oxidized_copper_lantern:redstone=true:on=false additionallanterns:pink_prismarine_lantern:redstone=false:on=true additionallanterns:pink_prismarine_lantern:redstone=true:on=false additionallanterns:pink_purpur_lantern:redstone=false:on=true additionallanterns:pink_purpur_lantern:redstone=true:on=false additionallanterns:pink_quartz_lantern:redstone=false:on=true additionallanterns:pink_quartz_lantern:redstone=true:on=false additionallanterns:pink_red_nether_bricks_lantern:redstone=false:on=true additionallanterns:pink_red_nether_bricks_lantern:redstone=true:on=false additionallanterns:pink_red_sandstone_lantern:redstone=false:on=true additionallanterns:pink_red_sandstone_lantern:redstone=true:on=false additionallanterns:pink_smooth_stone_lantern:redstone=false:on=true additionallanterns:pink_smooth_stone_lantern:redstone=true:on=false additionallanterns:pink_stone_bricks_lantern:redstone=false:on=true additionallanterns:pink_stone_bricks_lantern:redstone=true:on=false additionallanterns:pink_stone_lantern:redstone=false:on=true additionallanterns:pink_stone_lantern:redstone=true:on=false additionallanterns:pink_warped_lantern:redstone=false:on=true additionallanterns:pink_warped_lantern:redstone=true:on=false additionallanterns:pink_waxed_copper_lantern:redstone=false:on=true additionallanterns:pink_waxed_copper_lantern:redstone=true:on=false additionallanterns:pink_waxed_exposed_copper_lantern:redstone=false:on=true additionallanterns:pink_waxed_exposed_copper_lantern:redstone=true:on=false additionallanterns:pink_waxed_oxidized_copper_lantern:redstone=false:on=true additionallanterns:pink_waxed_oxidized_copper_lantern:redstone=true:on=false additionallanterns:pink_waxed_weathered_copper_lantern:redstone=false:on=true additionallanterns:pink_waxed_weathered_copper_lantern:redstone=true:on=false additionallanterns:pink_weathered_copper_lantern:redstone=false:on=true additionallanterns:pink_weathered_copper_lantern:redstone=true:on=false \
  \
 diff --git a/shaders/dimension.properties b/shaders/dimension.properties
-index 157e3ef..0a1fa9f 100644
+index 157e3ef..29a1aa6 100644
 --- a/shaders/dimension.properties
 +++ b/shaders/dimension.properties
 @@ -65,6 +65,9 @@ prominent:unholy_prison prominent:end_of_time \
@@ -249,16 +249,16 @@ index 157e3ef..0a1fa9f 100644
  untagged_mobs:moon
  
 +# Reconstructing Science space - Space, plus the mod's stars and planets drawn as spheres with clouds and atmospheres
-+dimension.world_rs_space = reconstructingscience:space reconstructingscience:proximacentauri
++dimension.world_rs_space = reconstructingscience:space reconstructingscience:proximacentauri reconstructingscience:terunus
 +
  
  
  
 diff --git a/shaders/lang/en_US.lang b/shaders/lang/en_US.lang
-index a89732b..9ee52a1 100644
+index a89732b..161f6a6 100644
 --- a/shaders/lang/en_US.lang
 +++ b/shaders/lang/en_US.lang
-@@ -668,6 +668,10 @@ option.NIGHT_NEBULAE.comment=Adds galaxy-style nebulae to the night sky. The neb
+@@ -668,6 +668,16 @@ option.NIGHT_NEBULAE.comment=Adds galaxy-style nebulae to the night sky. The neb
  value.NIGHT_NEBULAE.-1=OFF
  value.NIGHT_NEBULAE.1=§eON
  
@@ -266,6 +266,12 @@ index a89732b..9ee52a1 100644
 +option.RS_SKYBOX_STYLE.comment=The starry sky of the Reconstructing Science space dimension, and of the Overworld at night and above its Karman line (y 500). §eComplementary§r: Unbound's stars and Night Nebula all around (the Night Nebula is always on in the Overworld). §eSolas§r: the stars and Milky Way band of Solas Shader (no Night Nebula).
 +value.RS_SKYBOX_STYLE.1=Complementary
 +value.RS_SKYBOX_STYLE.2=Solas
++option.RS_NEBULAE=Star System Nebulae
++option.RS_NEBULAE.comment=The clouds of gas and dust around some stars of Reconstructing Science, lit by the star, with shadows and light shafts. Higher settings are smoother. §cOff§r: space is drawn without them, at no cost.
++value.RS_NEBULAE.0=OFF
++value.RS_NEBULAE.1=§eLow
++value.RS_NEBULAE.2=§aMedium
++value.RS_NEBULAE.3=§bHigh
  option.NIGHT_NEBULA_I=Night Nebula Brightness
  option.NIGHT_NEBULA_I.comment=Adjusts the brightness of Night Nebulae.
  
@@ -631,18 +637,19 @@ index c048277..efb7208 100644
              vec4 skyColorTexture = texelFetch(colortex14, texelCoord, 0);
              int hasCustomSky = int(texelFetch(colortex6, texelCoord, 0).g * 255.1);
 diff --git a/shaders/lib/common.glsl b/shaders/lib/common.glsl
-index d7de40f..ef83d2b 100644
+index d7de40f..6825c42 100644
 --- a/shaders/lib/common.glsl
 +++ b/shaders/lib/common.glsl
-@@ -85,6 +85,7 @@
+@@ -85,6 +85,8 @@
  
      #define AURORA_STYLE_DEFINE -1 //[-1 0 1 2]
      #define NIGHT_NEBULAE -1 //[-1 1]
 +    #define RS_SKYBOX_STYLE 1 //[1 2]
++    #define RS_NEBULAE 2 //[0 1 2 3]
      #define NIGHT_NEBULA_I 100 //[10 12 15 25 30 35 40 45 50 55 60 65 70 75 80 85 90 95 100 110 120 130 140 150 160 170 180 190 200 220 240 260 280 300]
      #define WEATHER_TEX_OPACITY 100 //[25 30 35 40 45 50 55 60 65 70 75 80 85 90 95 100 110 120 130 140 150 160 170 180 190 200 220 240 260 280 300 325 350 375 400 425 450 475 500 550 600 650 700 750 800 850 900]
      #define SPECIAL_BIOME_WEATHER
-@@ -289,7 +290,7 @@
+@@ -289,7 +291,7 @@
      //#define ATLAS_ROTATION
  
      #define SEASONS 0 //[0 1 2 3 4 5] 0 = off, 1 = cycling, 2 = summer, 3 = autumn, 4 = winter, 5 = spring
@@ -651,7 +658,7 @@ index d7de40f..ef83d2b 100644
          #undef SEASONS
          #define SEASONS 0
      #endif
-@@ -503,6 +504,25 @@
+@@ -503,6 +505,25 @@
      #else
          #define RAINBOW_STYLE RAINBOW_STYLE_DEFINE
      #endif
@@ -677,7 +684,7 @@ index d7de40f..ef83d2b 100644
      // Thanks to SpacEagle17 and isuewo for the sun angle handling
      #ifdef END
          #if END_SUN_ANGLE == 0
-@@ -878,7 +898,9 @@
+@@ -878,7 +899,9 @@
      #endif
      #include "/lib/materials/materialHandling/materialDefines.glsl"
  
@@ -688,7 +695,7 @@ index d7de40f..ef83d2b 100644
        float timeAngle = worldTimeSmooth / 24000.0;
      #else
        float tAmin     = fract(sunAngle - 0.033333333);
-@@ -913,6 +935,16 @@
+@@ -913,6 +936,16 @@
      float noonFactor = sqrt(noonFactorRaw);
      float nightFactor = max(sin(timeAngle * (-6.28318530718)), 0.0);
      float invNightFactor = 1.0 - nightFactor;
@@ -706,10 +713,24 @@ index d7de40f..ef83d2b 100644
  
      float cloudHeightM = isnan(cloudHeight) ? 192.0 : cloudHeight; // iris returns "nan" if there are no clouds
 diff --git a/shaders/lib/lighting/mainLighting.glsl b/shaders/lib/lighting/mainLighting.glsl
-index 9971349..f98b10f 100644
+index 9971349..e16c620 100644
 --- a/shaders/lib/lighting/mainLighting.glsl
 +++ b/shaders/lib/lighting/mainLighting.glsl
-@@ -228,6 +228,10 @@ void DoLighting(inout vec4 color, inout vec3 shadowMult, vec3 playerPos, vec3 vi
+@@ -114,6 +114,13 @@ void DoLighting(inout vec4 color, inout vec3 shadowMult, vec3 playerPos, vec3 vi
+         subsurfaceColor = mix(vec3(1.0), vec3(1.3, 0.2, 0.2), bloodMoonFactor);
+     #endif
+ 
++    #if defined RS_SPACE && RS_NEBULAE > 0
++        // Reconstructing Science: the light of the star, dimmed by its nebula
++        vec3 rsNebulaLight = RS_NebulaCameraLight();
++        lightColor *= rsNebulaLight;
++        highlightColor *= rsNebulaLight;
++    #endif
++
+     vec3 lightColorM = lightColor;
+     vec3 ambientColorM = ambientColor;
+     vec3 nViewPos = normalize(viewPos);
+@@ -228,6 +235,10 @@ void DoLighting(inout vec4 color, inout vec3 shadowMult, vec3 playerPos, vec3 vi
  
              subsurfaceMode = 0;
          #endif
@@ -720,7 +741,7 @@ index 9971349..f98b10f 100644
          float NdotLmax0 = max0(NdotL);
          float NdotLM = NdotLmax0 * 0.9999;
  
-@@ -293,7 +297,7 @@ void DoLighting(inout vec4 color, inout vec3 shadowMult, vec3 playerPos, vec3 vi
+@@ -293,7 +304,7 @@ void DoLighting(inout vec4 color, inout vec3 shadowMult, vec3 playerPos, vec3 vi
                              } else {
                                  float centerFactor = max(glColor.a, lightmapYM);
  
@@ -729,7 +750,7 @@ index 9971349..f98b10f 100644
                                      // Fake Variable Penumbra Shadows
                                      // Making centerFactor also work in daylight if AO gradient is facing towards sun
                                      if (geoNdotU > 0.99) {
-@@ -841,7 +845,11 @@ void DoLighting(inout vec4 color, inout vec3 shadowMult, vec3 playerPos, vec3 vi
+@@ -841,7 +852,11 @@ void DoLighting(inout vec4 color, inout vec3 shadowMult, vec3 playerPos, vec3 vi
          #else
              float highlightF0 = 0.05;
          #endif
@@ -786,7 +807,7 @@ index 1c38da6..737ca29 100644
              vec3 starColor = GetStars(starCoord, RVdotU, RVdotS, 1.0 * starSize, 0.0);
  
              #define ADD_STAR_LAYER_OW1 (STAR_LAYER_OW == 1 || STAR_LAYER_OW == 3)
-diff --git b/shaders/lib/moddedDimensions.glsl b/shaders/lib/moddedDimensions.glsl
+diff --git a/shaders/lib/moddedDimensions.glsl b/shaders/lib/moddedDimensions.glsl
 new file mode 100644
 index 0000000..ce210c2
 --- /dev/null
@@ -838,12 +859,12 @@ index 0000000..ce210c2
 +        #define NIGHT_NEBULAE 1
 +    #endif
 +#endif
-diff --git b/shaders/lib/rs/celestialBodies.glsl b/shaders/lib/rs/celestialBodies.glsl
+diff --git a/shaders/lib/rs/celestialBodies.glsl b/shaders/lib/rs/celestialBodies.glsl
 new file mode 100644
-index 0000000..de0c5ee
+index 0000000..67e0088
 --- /dev/null
 +++ b/shaders/lib/rs/celestialBodies.glsl
-@@ -0,0 +1,527 @@
+@@ -0,0 +1,614 @@
 +// Reconstructing Science: draws the stars and planets of the space dimension (reconstructingscience:space) as
 +// perfect spheres, by tracing each view ray against them. Planets get a surface, Complementary Unbound's volumetric
 +// clouds wrapped around them in a spherical shell, a scattering atmosphere with cloud shadows (light shafts at
@@ -915,6 +936,45 @@ index 0000000..de0c5ee
 +}
 +
 +#include "/lib/rs/rings.glsl"
++#if RS_NEBULAE > 0
++    #include "/lib/rs/nebula.glsl"
++
++    // Whether the nebula is drawn over the sky at this pixel.
++    bool rsNebulaOverSky = false;
++    // The nebula along this pixel's ray: up to where it passes the star, and all of it.
++    vec4 rsNebulaFront = vec4(0.0, 0.0, 0.0, 1.0);
++    vec4 rsNebulaAll = vec4(0.0, 0.0, 0.0, 1.0);
++
++    // Finds the two above: from the half-resolution pass, or in prepare1, which runs before it, by marching here.
++    void RS_FindNebula(vec3 rayDir, float dither) {
++        vec4 back;
++        #ifdef RS_HYPERSPACE_SKY
++            RS_LoadNebula();
++            RS_FindNebulaShadows(rayDir);
++            vec2 range = RS_NebulaRange(rayDir);
++            float split = RS_NebulaSplit(rayDir, range);
++            rsNebulaFront = RS_MarchNebula(rayDir, range.x, split, 24, dither);
++            back = RS_MarchNebula(rayDir, split, range.y, 24, dither);
++        #else
++            rsNebulaFront = RS_NebulaPicture(texCoord, 0.0);
++            back = RS_NebulaPicture(texCoord, 1.0);
++        #endif
++        rsNebulaAll = RS_NebulaOver(rsNebulaFront, back);
++    }
++
++    // The nebula between the camera and a body t blocks away. For the part in front of the star and the part behind it,
++    // whichever the body is in, only that one is marched.
++    vec4 RS_NebulaBefore(vec3 rayDir, float t, float dither) {
++        RS_LoadNebula();
++        vec2 range = RS_NebulaRange(rayDir);
++        if (t <= range.x) return vec4(0.0, 0.0, 0.0, 1.0);
++        if (t >= range.y) return rsNebulaAll;
++        RS_FindNebulaShadows(rayDir);
++        float split = RS_NebulaSplit(rayDir, range);
++        if (t <= split) return RS_MarchNebula(rayDir, range.x, t, RS_NEBULA_STEPS / 2, dither);
++        return RS_NebulaOver(rsNebulaFront, RS_MarchNebula(rayDir, split, t, RS_NEBULA_STEPS / 2, dither));
++    }
++#endif
 +
 +// Everything about a planet that drawing it needs. Positions are relative to the camera.
 +struct RS_Planet {
@@ -939,6 +999,9 @@ index 0000000..de0c5ee
 +    float starAngle;
 +    vec3 light;
 +    RS_Ring ring;
++    #if RS_NEBULAE > 0
++        bool inNebula; // its star has a nebula, which dims its light
++    #endif
 +};
 +
 +//////////// Clouds ////////////
@@ -1226,6 +1289,9 @@ index 0000000..de0c5ee
 +    float phase = mix(icy, dusty, ring.dust);
 +
 +    vec3 shadow = RS_PlanetShadow(planet, q, toStar) * RS_EclipseShadow(planet.body, point, planet.starPos, count);
++    #if RS_NEBULAE > 0
++        if (planet.inNebula) shadow *= RS_NebulaStarlight(point);
++    #endif
 +    vec3 light = profile.rgb * (planet.light * shadow * (phase * slab * RS_RING_INTENSITY) + vec3(0.002) * (1.0 - viewThrough));
 +    return vec4(light * coverage, 1.0 - coverage * (1.0 - viewThrough));
 +}
@@ -1265,6 +1331,9 @@ index 0000000..de0c5ee
 +    // Behind the camera, or behind the scene (a ship in front of it).
 +    if (closestT <= 0.0 || closestT - radius > maxDist) return;
 +
++    #if RS_NEBULAE > 0
++        if (rsNebulaOverSky) color = RS_WithoutNebula(color, rsNebulaFront);
++    #endif
 +    vec3 starColor = RS_BodyColor(body) * RS_Body(body, RS_BRIGHTNESS);
 +    float x = length(center - closestT * rayDir) / radius; // 1 at the edge of the disc
 +    if (x < 1.0) {
@@ -1273,6 +1342,9 @@ index 0000000..de0c5ee
 +    }
 +    float glow = 0.35 * exp(-3.0 * max0(x - 1.0)) + 0.04 / max(x * x, 1.0);
 +    color += starColor * RS_STAR_GLOW_INTENSITY * glow;
++    #if RS_NEBULAE > 0
++        if (rsNebulaOverSky) color = RS_ThroughNebula(color, rsNebulaFront);
++    #endif
 +}
 +
 +void RS_DrawPlanet(inout vec3 color, int body, int count, vec3 rayDir, float maxDist, float dither, float pixelAngle) {
@@ -1316,6 +1388,9 @@ index 0000000..de0c5ee
 +        planet.light = RS_BodyColor(star) * RS_Body(star, RS_BRIGHTNESS) * RS_LIGHT_INTENSITY;
 +    }
 +    planet.ring = RS_GetRing(body);
++    #if RS_NEBULAE > 0
++        planet.inNebula = RS_NebulaShown() && star == RS_BodyIndex(RS_Field(RS_NEBULA_ROW, RS_NB_STAR));
++    #endif
 +
 +    vec2 tOuter = RS_RaySphere(rayDir, center, outer);
 +    bool inOuter = tOuter.x <= tOuter.y && tOuter.y >= 0.0 && tOuter.x <= maxDist;
@@ -1333,6 +1408,17 @@ index 0000000..de0c5ee
 +    if (!inOuter && !ringHit) return;
 +
 +    vec3 c = color;
++    #if RS_NEBULAE > 0
++        // Where the ray meets the planet, or passes it. The nebula dims the starlight there. The part of it in front of
++        // the planet is taken off the sky here, and put back over the planet at the end.
++        float tBody = hitSurface ? tSurface.x : ringHit ? tRing : max0(dot(center, rayDir));
++        if (planet.inNebula) planet.light *= RS_NebulaStarlight(rayDir * tBody);
++        vec4 nebula = vec4(0.0, 0.0, 0.0, 1.0);
++        if (rsNebulaOverSky) {
++            nebula = RS_NebulaBefore(rayDir, tBody, dither);
++            c = RS_WithoutNebula(c, nebula);
++        }
++    #endif
 +    if (hitSurface) {
 +        vec3 q = rayDir * tSurface.x - center;
 +        vec3 n = normalize(q);
@@ -1353,6 +1439,9 @@ index 0000000..de0c5ee
 +        c = c * ring.a + ring.rgb;
 +        if (inOuter) RS_PlanetMedia(c, planet, rayDir, 0.0, split, dither, pixelAngle);
 +    }
++    #if RS_NEBULAE > 0
++        if (rsNebulaOverSky) c = RS_ThroughNebula(c, nebula);
++    #endif
 +
 +    color = c;
 +}
@@ -1363,25 +1452,45 @@ index 0000000..de0c5ee
 +    int count = RS_BodyCount();
 +    // The angle a pixel spans, for how much to blur the rings so their fine bands don't shimmer.
 +    float pixelAngle = 2.0 / (viewHeight * gbufferProjection[1][1]);
++    #if RS_NEBULAE > 0
++        // The nebula goes over the sky first. Each body then takes off the part in front of it, draws itself over what is
++        // left, and puts that part back on.
++        bool nebulaShown = RS_NebulaShown();
++        rsNebulaOverSky = nebulaShown && maxDist > 1.0e29;
++        if (rsNebulaOverSky) {
++            RS_FindNebula(rayDir, dither);
++            color = RS_ThroughNebula(color, rsNebulaAll);
++        }
++    #endif
 +    for (int body = 0; body < RS_MAX_BODIES; body++) {
 +        if (body >= count) break;
 +        if (RS_BodyIndex(RS_Body(body, RS_KIND)) == RS_KIND_STAR) RS_DrawStar(color, body, rayDir, maxDist);
 +        else RS_DrawPlanet(color, body, count, rayDir, maxDist, dither, pixelAngle);
 +    }
++    #if RS_NEBULAE > 0
++        // The haze between the camera and the scene. Blocks are near, so it is thin.
++        if (nebulaShown && !rsNebulaOverSky && maxDist * RS_Field(RS_NEBULA_ROW + 1, RS_NB2_CAMERA_GAS) > 5.0) {
++            RS_LoadNebula();
++            rsNebulaShadowed = vec2(1.0, -1.0); // too near for a planet's shadow to matter
++            vec2 range = RS_NebulaRange(rayDir);
++            color = RS_ThroughNebula(color, RS_MarchNebula(rayDir, range.x, min(range.y, maxDist), 2, dither));
++        }
++    #endif
 +}
 +
 +#endif
-diff --git b/shaders/lib/rs/celestialData.glsl b/shaders/lib/rs/celestialData.glsl
+diff --git a/shaders/lib/rs/celestialData.glsl b/shaders/lib/rs/celestialData.glsl
 new file mode 100644
-index 0000000..48f79c3
+index 0000000..7bc4bcc
 --- /dev/null
 +++ b/shaders/lib/rs/celestialData.glsl
-@@ -0,0 +1,107 @@
+@@ -0,0 +1,149 @@
 +// Reconstructing Science: celestial bodies of the space dimension, written each frame by the mod into a small texture
 +// (customTexture.rsCelestialData in shaders.properties). Layout and encoding must match the mod's
 +// client/sky/CelestialShaderData.java:
 +//   row 0: header; rows 1..8: one body each, farthest from the camera first. A planet with rings also gives their size,
-+//   orientation and row in rsRingProfiles (/lib/rs/rings.glsl).
++//   orientation and row in rsRingProfiles (/lib/rs/rings.glsl). Row 9: hyperspace (/lib/rs/hyperspace.glsl). Rows 10
++//   and 11: the nebula, if the star system has one (/lib/rs/nebula.glsl).
 +//   Each texel is one number in 32-bit fixed point with 8 fractional bits, little-endian in RGBA, offset by 2^31.
 +// Only included in the reconstructingscience:space dimension (RS_SPACE).
 +
@@ -1432,6 +1541,31 @@ index 0000000..48f79c3
 +#define RS_KIND_STAR 1
 +#define RS_KIND_PLANET 2
 +
++// The nebula, in row 10. Row 11 has its palette (4 colours).
++#define RS_NEBULA_ROW 10
++#define RS_NB_STRENGTH 0       // 0 without a nebula, up to 1 as it fades in
++#define RS_NB_STAR 1           // the star at its centre, as a body index
++#define RS_NB_POS 2            // that star: position (3 columns), radius and light (3 columns)
++#define RS_NB_STAR_RADIUS 5
++#define RS_NB_STAR_LIGHT 6
++#define RS_NB_RADIUS 9         // of the nebula, in blocks
++#define RS_NB_EXTENT_ACROSS 10 // half the size of the volume in blocks: along its x and z axes, and along y
++#define RS_NB_EXTENT_ALONG 11
++#define RS_NB_OPTICAL_DEPTH 12 // of one radius of the densest gas
++#define RS_NB_GLOW 13
++#define RS_NB_MATRIX 14        // rows of the matrix from world axes to its own, times 1000000 (9 columns)
++#define RS_NB_VOXELS_ACROSS 23 // layout of rsNebulaVolume
++#define RS_NB_VOXELS_ALONG 24
++#define RS_NB_COLUMNS 25
++#define RS_NB_DETAIL_Y 26
++#define RS_NB_TEXTURE_WIDTH 27
++#define RS_NB_TEXTURE_HEIGHT 28
++#define RS_NB_DETAIL 29        // strength and size of the fine detail
++#define RS_NB_DETAIL_SCALE 30
++#define RS_NB_CAMERA_LIGHT 31  // share of the star light that reaches the camera
++// In row 11, after the palette: how thick the gas around the camera is, as optical depth per 1000 blocks.
++#define RS_NB2_CAMERA_GAS 12
++
 +float RS_Decode(vec4 texel) {
 +    vec4 b = floor(texel * 255.0 + 0.5);
 +    float high = b.b + b.a * 256.0 - 32768.0; // signed upper 16 bits, in units of 256 blocks
@@ -1475,6 +1609,22 @@ index 0000000..48f79c3
 +    return star >= 0 && star < RS_MAX_BODIES ? star : -1;
 +}
 +
++#if RS_NEBULAE > 0
++    // Dust lets red light through better than blue: exponents of the share of light that gets through the nebula.
++    const vec3 rsNebulaReddening = vec3(0.82, 1.0, 1.2);
++
++    // Whether there is a nebula to draw.
++    bool RS_NebulaShown() {
++        return abs(RS_Field(0, RS_H_MAGIC) - 1234.5) < 0.01 && RS_Field(RS_NEBULA_ROW, RS_NB_STRENGTH) > 0.0;
++    }
++
++    // The share of the primary star's light that reaches the camera's surroundings through the nebula, per colour.
++    vec3 RS_NebulaCameraLight() {
++        if (!RS_NebulaShown()) return vec3(1.0);
++        return pow(vec3(clamp(RS_Field(RS_NEBULA_ROW, RS_NB_CAMERA_LIGHT), 0.0001, 1.0)), rsNebulaReddening);
++    }
++#endif
++
 +// Replaces Complementary's sun vector in this dimension: view-space direction to the primary star. The mod points
 +// Iris's shadow map at the same star, so shadows and lighting agree. Without a star, light comes from straight up.
 +vec3 RS_GetSunVector() {
@@ -1484,7 +1634,7 @@ index 0000000..48f79c3
 +}
 +
 +#endif
-diff --git b/shaders/lib/rs/hyperspace.glsl b/shaders/lib/rs/hyperspace.glsl
+diff --git a/shaders/lib/rs/hyperspace.glsl b/shaders/lib/rs/hyperspace.glsl
 new file mode 100644
 index 0000000..75a3bd9
 --- /dev/null
@@ -1722,7 +1872,401 @@ index 0000000..75a3bd9
 +}
 +
 +#endif
-diff --git b/shaders/lib/rs/rings.glsl b/shaders/lib/rs/rings.glsl
+diff --git a/shaders/lib/rs/nebula.glsl b/shaders/lib/rs/nebula.glsl
+new file mode 100644
+index 0000000..505bb5c
+--- /dev/null
++++ b/shaders/lib/rs/nebula.glsl
+@@ -0,0 +1,388 @@
++// Reconstructing Science: the nebula around a star (the "nebula" block of a star's body file), drawn as a volume. The
++// mod generates it once from the settings and the seed (client/sky/NebulaField.java) and hands it over in
++// rsNebulaVolume (client/sky/NebulaVolume.java): how dense the gas is in each voxel, and how much of the star's light
++// reaches it through the gas in between. That second number gives the gas its shadows and light shafts, and shades the
++// planets, their air and their rings. Where the nebula is, and how it looks, is in rows 10 and 11 of the celestial data
++// texture (client/sky/CelestialShaderData.java).
++//
++// The pass "deferred" (/program/rs_nebula.glsl) marches it at half resolution, before deferred1 draws the sky: once from
++// the camera to where the ray passes the star, and once from there on. The two go side by side into the lower half of
++// colortex14, as light added (rgb) and share of the light behind that gets through (a). celestialBodies.glsl puts them
++// over the sky, and works out for each planet how much of the nebula is in front of it.
++//
++// Everything here is left out when the option RS_NEBULAE is 0, and the pass is disabled in shaders.properties.
++
++#ifndef INCLUDE_RS_NEBULA
++#define INCLUDE_RS_NEBULA
++
++#include "/lib/rs/celestialData.glsl"
++#include "/lib/rs/rings.glsl"
++
++/*
++const int colortex14Format = RGBA16F; // Reconstructing Science: the nebula, before and behind the star
++*/
++const bool colortex14Clear = false;
++
++uniform sampler2D rsNebulaVolume;
++
++// Tuning
++#if RS_NEBULAE == 1
++    #define RS_NEBULA_STEPS 20
++#elif RS_NEBULAE == 2
++    #define RS_NEBULA_STEPS 44
++#else
++    #define RS_NEBULA_STEPS 96
++#endif
++#define RS_NEBULA_LIGHT 0.5         // starlight the gas scatters
++#define RS_NEBULA_GLOW 0.22         // light it gives off at a glow of 1
++#define RS_NEBULA_DETAIL_REPEAT 15.0 // size of the repeating detail noise, in voxels
++#define RS_NEBULA_MIN_LIGHT 0.02    // light in the darkest gas, from the gas all around
++
++struct RS_Nebula {
++    int star;          // the star at its centre, as a body index
++    vec3 center;       // the star's centre, relative to the camera
++    float starRadius;
++    vec3 starLight;
++    float radius;      // blocks
++    vec3 extent;       // half the size of the volume, in blocks
++    float extinction;  // optical depth per block of the densest gas
++    float strength;    // 0 to 1 as it fades in
++    float glow;
++    mat3 toLocal;      // from world axes to the nebula's own
++    vec3 voxels;       // size of the volume in voxels
++    float columns;     // slices per row of the texture
++    float detailY;     // where the detail noise starts in the texture
++    vec2 texel;        // 1 / texture size
++    float detail;      // how strong the detail noise is
++    float detailScale; // repeats per block
++    vec3 colorA;       // the palette, from the inside out
++    vec3 colorB;
++    vec3 colorC;
++    vec3 colorD;
++};
++
++RS_Nebula rsNebula = RS_Nebula(-1, vec3(0.0), 1.0, vec3(0.0), 1.0, vec3(1.0), 0.0, 0.0, 0.0, mat3(1.0), vec3(1.0), 1.0,
++    0.0, vec2(1.0), 0.0, 0.0, vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0));
++bool rsNebulaLoaded = false;
++
++float RS_NebulaField(int column) {
++    return RS_Field(RS_NEBULA_ROW, column);
++}
++
++vec3 RS_NebulaVec(int column) {
++    return vec3(RS_NebulaField(column), RS_NebulaField(column + 1), RS_NebulaField(column + 2));
++}
++
++vec3 RS_NebulaColor(int stop) {
++    vec3 color = vec3(RS_Field(RS_NEBULA_ROW + 1, stop * 3), RS_Field(RS_NEBULA_ROW + 1, stop * 3 + 1),
++                      RS_Field(RS_NEBULA_ROW + 1, stop * 3 + 2));
++    return color * color; // from the body file's scale to light, like planet surfaces
++}
++
++// Reads the nebula's settings into rsNebula, the first time. Only when RS_NebulaShown().
++void RS_LoadNebula() {
++    if (rsNebulaLoaded) return;
++    rsNebulaLoaded = true;
++    rsNebula.strength = clamp(RS_NebulaField(RS_NB_STRENGTH), 0.0, 1.0);
++    rsNebula.star = RS_BodyIndex(RS_NebulaField(RS_NB_STAR));
++    rsNebula.center = (RS_NebulaVec(RS_NB_POS) - vec3(cameraPositionBestInt)) - cameraPositionBestFract;
++    rsNebula.starRadius = RS_NebulaField(RS_NB_STAR_RADIUS);
++    rsNebula.starLight = RS_NebulaVec(RS_NB_STAR_LIGHT);
++    rsNebula.radius = RS_NebulaField(RS_NB_RADIUS);
++    rsNebula.extent = vec3(RS_NebulaField(RS_NB_EXTENT_ACROSS), RS_NebulaField(RS_NB_EXTENT_ALONG), 0.0).xyx;
++    rsNebula.extinction = RS_NebulaField(RS_NB_OPTICAL_DEPTH) / rsNebula.radius * rsNebula.strength;
++    rsNebula.glow = RS_NebulaField(RS_NB_GLOW);
++    vec3 rowX = RS_NebulaVec(RS_NB_MATRIX) * 1.0e-6;
++    vec3 rowY = RS_NebulaVec(RS_NB_MATRIX + 3) * 1.0e-6;
++    vec3 rowZ = RS_NebulaVec(RS_NB_MATRIX + 6) * 1.0e-6;
++    rsNebula.toLocal = mat3(vec3(rowX.x, rowY.x, rowZ.x), vec3(rowX.y, rowY.y, rowZ.y), vec3(rowX.z, rowY.z, rowZ.z));
++    rsNebula.voxels = vec3(RS_NebulaField(RS_NB_VOXELS_ACROSS), RS_NebulaField(RS_NB_VOXELS_ALONG), 0.0).xyx;
++    rsNebula.columns = RS_NebulaField(RS_NB_COLUMNS);
++    rsNebula.detailY = RS_NebulaField(RS_NB_DETAIL_Y);
++    rsNebula.texel = 1.0 / vec2(RS_NebulaField(RS_NB_TEXTURE_WIDTH), RS_NebulaField(RS_NB_TEXTURE_HEIGHT));
++    rsNebula.detail = RS_NebulaField(RS_NB_DETAIL);
++    rsNebula.detailScale = rsNebula.voxels.x
++                         / (2.0 * rsNebula.extent.x * RS_NEBULA_DETAIL_REPEAT * RS_NebulaField(RS_NB_DETAIL_SCALE));
++    rsNebula.colorA = RS_NebulaColor(0);
++    rsNebula.colorB = RS_NebulaColor(1);
++    rsNebula.colorC = RS_NebulaColor(2);
++    rsNebula.colorD = RS_NebulaColor(3);
++}
++
++//////////// The volume ////////////
++
++// The volume at p (in the nebula's own axes, blocks from the star): density (x) and starlight (y), blended between the
++// 8 voxels around it. Each texel holds two neighbouring slices, so one filtered read is enough.
++vec2 RS_NebulaVoxels(vec3 p) {
++    vec3 v = (p / rsNebula.extent * 0.5 + 0.5) * rsNebula.voxels;
++    float height = clamp(v.y - 0.5, 0.0, rsNebula.voxels.y - 1.0);
++    float slice = min(floor(height), rsNebula.voxels.y - 2.0);
++    float row = floor((slice + 0.5) / rsNebula.columns);
++    vec2 tile = vec2(slice - row * rsNebula.columns, row) * (rsNebula.voxels.x + 2.0);
++    vec2 uv = (tile + 1.0 + clamp(v.xz, vec2(0.0), rsNebula.voxels.xz)) * rsNebula.texel;
++    vec4 stored = textureLod(rsNebulaVolume, uv, 0.0);
++    vec2 value = mix(stored.rb, stored.ga, height - slice);
++    return value * value;
++}
++
++// The detail noise at p, which repeats every 1 along each axis: thin wisps (x) and soft billows (y), 0 to 1.
++vec2 RS_NebulaDetail(vec3 p) {
++    p = fract(p) * 64.0;
++    float height = p.y - 0.5;
++    float slice = floor(height);
++    float blend = height - slice;
++    if (slice < 0.0) slice = 63.0;
++    float row = floor((slice + 0.5) / 8.0);
++    vec2 tile = vec2(slice - row * 8.0, row) * 66.0;
++    vec4 stored = textureLod(rsNebulaVolume, (vec2(0.0, rsNebula.detailY) + tile + 1.0 + p.xz) * rsNebula.texel, 0.0);
++    return mix(stored.rb, stored.ga, blend);
++}
++
++// The share of the star's light that reaches p (relative to the camera) through the nebula, 0 to 1 per colour. Beyond
++// the volume, as much as leaves it on the way there.
++vec3 RS_NebulaStarlight(vec3 p) {
++    RS_LoadNebula();
++    vec3 local = rsNebula.toLocal * (p - rsNebula.center);
++    vec3 outside = abs(local) / rsNebula.extent;
++    local /= max(max(outside.x, outside.y), max(outside.z, 1.0));
++    float light = RS_NebulaVoxels(local).y;
++    return pow(vec3(max(light, 1.0e-4)), rsNebulaReddening * rsNebula.strength);
++}
++
++vec3 RS_NebulaPalette(float x) {
++    x = clamp(x, 0.0, 1.0) * 3.0;
++    return x < 1.0 ? mix(rsNebula.colorA, rsNebula.colorB, x)
++         : x < 2.0 ? mix(rsNebula.colorB, rsNebula.colorC, x - 1.0)
++                   : mix(rsNebula.colorC, rsNebula.colorD, x - 2.0);
++}
++
++//////////// Shadows of the planets ////////////
++
++// Where the shadow of each planet crosses a view ray: from (x) to (y) along the ray, and how dark it is (z).
++vec3 rsNebulaShadows[RS_MAX_BODIES];
++int rsNebulaShadowCount = 0;
++// The stretch of the ray that holds all of them, rings included. Most rays cross none.
++vec2 rsNebulaShadowed = vec2(1.0, -1.0);
++// The ring system that casts the widest shadow: its stretch of the ray (y <= x for none), and what its shadow needs.
++vec2 rsNebulaRingSpan = vec2(1.0, -1.0);
++vec3 rsNebulaRingCenter = vec3(0.0);
++RS_Ring rsNebulaRing = RS_Ring(vec3(0.0, 1.0, 0.0), 0.0, 0.0, -1.0, 0.0);
++
++// The stretch of the ray inside the cone behind a disc of the given radius around c (relative to the star), and how much
++// of the star the disc hides there. The cone starts at the star's centre, so seen from there it is a circle, and the ray
++// an arc of a great circle: the shadow is where they overlap.
++vec3 RS_ShadowSpan(vec3 rayDir, vec3 c, float radius) {
++    float t0 = dot(rsNebula.center, rayDir);       // where the ray passes the star
++    vec3 foot = rayDir * t0 - rsNebula.center;
++    float miss = max(length(foot), 1.0);
++    float planetDistance = length(c);
++    vec3 dir = c / planetDistance;
++    vec3 across = foot / miss;
++    float along = dot(dir, rayDir);
++    float side = dot(dir, across);
++    float alpha = radius / planetDistance;
++    // From the arc to the cone's middle. The angles that matter are small, so sines will do.
++    float beta2 = max0(1.0 - along * along - side * side);
++    float widest = alpha + rsNebula.starRadius / planetDistance;
++    if (beta2 > widest * widest) return vec3(1.0, -1.0, 0.0);
++    float beta = sqrt(beta2);
++    float middle = atan(along, side);              // the angle along the arc, from where the ray passes the star
++    if (cos(middle) < 1.0e-3) return vec3(1.0, -1.0, 0.0);
++
++    // Behind the planet the shadow's edge gets softer, and a planet that looks smaller than the star hides only a part.
++    float r = miss / cos(middle);
++    float behind = max(r - planetDistance, 0.0);
++    float soft = rsNebula.starRadius * behind / (planetDistance * r);
++    float edge = alpha + soft;
++    if (beta >= edge) return vec3(1.0, -1.0, 0.0);
++    float apparent = radius * r / max(behind * rsNebula.starRadius, 1.0);
++    float darkness = min(apparent * apparent, 1.0) * (1.0 - smoothstep(max(alpha - soft, 0.0), edge, beta));
++    float reach = sqrt(edge * edge - beta * beta);
++    darkness *= alpha / edge;
++    vec2 span = t0 + miss * tan(clamp(vec2(middle - reach, middle + reach), -1.5707, 1.5707));
++
++    // Only behind the planet, not between it and the star.
++    if (miss < planetDistance) {
++        float inside = sqrt(planetDistance * planetDistance - miss * miss);
++        if (middle > 0.0) span.x = max(span.x, t0 + inside);
++        else span.y = min(span.y, t0 - inside);
++    }
++    return vec3(span, darkness);
++}
++
++// Finds the shadows of the planets that this ray crosses in the nebula.
++void RS_FindNebulaShadows(vec3 rayDir) {
++    rsNebulaShadowCount = 0;
++    rsNebulaShadowed = vec2(1.0e30, -1.0e30);
++    float widest = 0.0;
++    int count = RS_BodyCount();
++    for (int body = 0; body < RS_MAX_BODIES; body++) {
++        if (body >= count) break;
++        if (RS_BodyIndex(RS_Body(body, RS_KIND)) != RS_KIND_PLANET) continue;
++        vec3 center = RS_BodyPos(body);
++        vec3 c = center - rsNebula.center;
++        vec3 span = RS_ShadowSpan(rayDir, c, RS_Body(body, RS_RADIUS));
++        if (span.y > max(span.x, 0.0) && span.z > 0.01) {
++            rsNebulaShadows[rsNebulaShadowCount] = span;
++            rsNebulaShadowCount++;
++            rsNebulaShadowed = vec2(min(rsNebulaShadowed.x, span.x), max(rsNebulaShadowed.y, span.y));
++        }
++        float ringOuter = RS_Body(body, RS_RING_OUTER);
++        if (ringOuter > widest * length(c)) {
++            span = RS_ShadowSpan(rayDir, c, ringOuter);
++            if (span.y > max(span.x, 0.0)) {
++                widest = ringOuter / length(c);
++                rsNebulaRingSpan = span.xy;
++                rsNebulaRingCenter = center;
++                rsNebulaRing = RS_GetRing(body);
++                rsNebulaShadowed = vec2(min(rsNebulaShadowed.x, span.x), max(rsNebulaShadowed.y, span.y));
++            }
++        }
++    }
++}
++
++// How much of the stretch from a to b along the ray the planets leave in the star's light. p: a point in it.
++float RS_NebulaUnshadowed(vec3 p, float a, float b) {
++    float lit = 1.0;
++    for (int i = 0; i < RS_MAX_BODIES; i++) {
++        if (i >= rsNebulaShadowCount) break;
++        vec3 span = rsNebulaShadows[i];
++        lit *= 1.0 - span.z * clamp((min(b, span.y) - max(a, span.x)) / (b - a), 0.0, 1.0);
++    }
++    if (b > rsNebulaRingSpan.x && a < rsNebulaRingSpan.y) {
++        vec3 q = p - rsNebulaRingCenter;
++        vec3 toStar = normalize(rsNebula.center - p);
++        lit *= RS_RingShadow(rsNebulaRing, q, toStar, rsNebula.starRadius / length(rsNebula.center - p), (b - a) * 0.3);
++    }
++    return lit;
++}
++
++//////////// Drawing it ////////////
++
++// Where the ray enters (x) and leaves (y) the nebula; x > y when it misses. Not negative.
++vec2 RS_NebulaRange(vec3 rayDir) {
++    vec3 origin = rsNebula.toLocal * -rsNebula.center;
++    vec3 dir = rsNebula.toLocal * rayDir;
++    dir = mix(dir, vec3(1.0e-6), lessThan(abs(dir), vec3(1.0e-6)));
++    vec3 a = (-rsNebula.extent - origin) / dir;
++    vec3 b = (rsNebula.extent - origin) / dir;
++    vec3 low = min(a, b);
++    vec3 high = max(a, b);
++    vec2 box = vec2(max(max(low.x, low.y), low.z), min(min(high.x, high.y), high.z));
++    float closestT = dot(rsNebula.center, rayDir);
++    vec3 closest = rsNebula.center - closestT * rayDir;
++    float h = rsNebula.radius * rsNebula.radius - dot(closest, closest);
++    if (h <= 0.0) return vec2(1.0, -1.0);
++    h = sqrt(h);
++    return vec2(max(max(box.x, closestT - h), 0.0), min(box.y, closestT + h));
++}
++
++float RS_NebulaPhase(float mu, float g) {
++    float g2 = g * g;
++    return (1.0 - g2) / pow(1.0 + g2 - 2.0 * g * mu, 1.5);
++}
++
++// The nebula between tMin and tMax along the ray: the light it adds (rgb) and the share of the light behind it that gets
++// through (a). RS_FindNebulaShadows first.
++vec4 RS_MarchNebula(vec3 rayDir, float tMin, float tMax, int maxSteps, float dither) {
++    float span = tMax - tMin;
++    if (span <= 0.0) return vec4(0.0, 0.0, 0.0, 1.0);
++    vec3 origin = rsNebula.toLocal * -rsNebula.center;
++    vec3 dir = rsNebula.toLocal * rayDir;
++    float voxel = 2.0 * rsNebula.extent.x / rsNebula.voxels.x;
++    int steps = int(clamp(ceil(span / voxel), 2.0, float(maxSteps)));
++    // From inside the nebula, shorter steps near the camera, where the gas looks bigger.
++    float first = tMin > 0.0 ? 1.0 : 0.35;
++
++    vec3 light = vec3(0.0);
++    float depth = 0.0;
++    for (int i = 0; i < steps; i++) {
++        float x0 = float(i) / float(steps);
++        float x1 = float(i + 1) / float(steps);
++        float a = tMin + span * x0 * (first + (1.0 - first) * x0);
++        float b = tMin + span * x1 * (first + (1.0 - first) * x1);
++        float t = mix(a, b, dither);
++        vec3 p = origin + dir * t;
++        vec2 gas = RS_NebulaVoxels(p);
++        if (gas.x < 0.0005) continue;
++
++        // Detail finer than the voxels, except in thin haze: noise crinkles the edges of the gas, its wisps tear up the
++        // thin parts and its billows shape the dense ones.
++        vec2 detail = vec2(0.5);
++        if (gas.x > 0.012) {
++            vec3 q = p * rsNebula.detailScale;
++            detail = RS_NebulaDetail(q) * 0.62 + RS_NebulaDetail(q.zxy * 3.17 + 0.37) * 0.38;
++            vec2 moved = RS_NebulaVoxels(p + (detail.xyx - 0.5) * vec3(1.0, 1.0, -1.0) * (2.4 * voxel * rsNebula.detail));
++            float shape = mix(detail.x * 1.1, detail.y, clamp(moved.x * 2.5, 0.0, 1.0));
++            gas.x = mix(gas.x, moved.x * mix(1.0, 5.0 * shape * shape * shape + 0.12, rsNebula.detail),
++                        smoothstep(0.012, 0.03, gas.x));
++        }
++        float stepDepth = gas.x * rsNebula.extinction * (b - a);
++
++        float r = length(p);
++        vec3 fromStar = p / max(r, 1.0);
++        float r01 = r / rsNebula.radius;
++        vec3 color = RS_NebulaPalette(r01 + (detail.y - 0.5) * 0.35);
++        float lit = b > rsNebulaShadowed.x && a < rsNebulaShadowed.y ? RS_NebulaUnshadowed(rayDir * t, a, b) : 1.0;
++        float starlight = pow(max(gas.y, 1.0e-4), rsNebula.strength);
++
++        // Light scattered once, mostly forwards, and light scattered many times, which gets deeper into the gas and
++        // comes from all sides.
++        float mu = -dot(fromStar, dir);
++        float once = 0.6 * RS_NebulaPhase(mu, 0.5) + 0.4 * RS_NebulaPhase(mu, -0.2);
++        float falloff = 1.0 / (0.2 + 2.2 * r01 * r01);
++        vec3 source = pow(vec3(starlight), rsNebulaReddening) * (once * lit)
++                    + 0.22 * pow(starlight, 0.35) * (0.3 + 0.7 * lit) + RS_NEBULA_MIN_LIGHT;
++        source *= rsNebula.starLight * RS_NEBULA_LIGHT * falloff;
++        source += rsNebula.glow * RS_NEBULA_GLOW * sqrt(starlight) * color * 2.0;
++
++        light += exp(-depth * rsNebulaReddening) * (1.0 - exp(-stepDepth)) * color * source;
++        depth += stepDepth;
++        if (depth > 6.0) break;
++    }
++    return vec4(light, exp(-depth));
++}
++
++// Puts one stretch of the nebula in front of another.
++vec4 RS_NebulaOver(vec4 front, vec4 back) {
++    return vec4(front.rgb + pow(vec3(front.a), rsNebulaReddening) * back.rgb, front.a * back.a);
++}
++
++// color as seen through a stretch of the nebula.
++vec3 RS_ThroughNebula(vec3 color, vec4 nebula) {
++    return color * pow(vec3(nebula.a), rsNebulaReddening) + nebula.rgb;
++}
++
++// The reverse: what color was before the nebula was put in front of it.
++vec3 RS_WithoutNebula(vec3 color, vec4 nebula) {
++    return max(color - nebula.rgb, vec3(0.0)) / max(pow(vec3(nebula.a), rsNebulaReddening), vec3(1.0e-3));
++}
++
++// Where the ray is split in two: where it passes the star, within the nebula.
++float RS_NebulaSplit(vec3 rayDir, vec2 range) {
++    return clamp(dot(rsNebula.center, rayDir), range.x, max(range.x, range.y));
++}
++
++//////////// The half-resolution pass ////////////
++
++// Size of each of the two pictures in colortex14.
++vec2 RS_NebulaView() {
++    return floor(vec2(viewWidth, viewHeight) * 0.5);
++}
++
++// One of the two pictures at a point on the screen, 0 to 1. The dither pattern of the march is evened out by averaging a
++// few texels around it.
++vec4 RS_NebulaPicture(vec2 coord, float index) {
++    vec2 size = RS_NebulaView();
++    vec2 pixel = coord * size;
++    vec2 offset = vec2(index * size.x, 0.0);
++    vec2 view = vec2(viewWidth, viewHeight);
++    vec4 sum = vec4(0.0);
++    for (int i = 0; i < 4; i++) {
++        vec2 at = pixel + vec2(float(i % 2), float(i / 2)) * 1.0 - 0.5;
++        sum += texture2DLod(colortex14, (offset + clamp(at, vec2(0.5), size - 0.5)) / view, 0.0);
++    }
++    return sum * 0.25;
++}
++
++#endif
+diff --git a/shaders/lib/rs/rings.glsl b/shaders/lib/rs/rings.glsl
 new file mode 100644
 index 0000000..3f35d41
 --- /dev/null
@@ -1817,7 +2361,7 @@ index 0000000..3f35d41
 +}
 +
 +#endif
-diff --git b/shaders/lib/rs/solasSky.glsl b/shaders/lib/rs/solasSky.glsl
+diff --git a/shaders/lib/rs/solasSky.glsl b/shaders/lib/rs/solasSky.glsl
 new file mode 100644
 index 0000000..6b68104
 --- /dev/null
@@ -2553,7 +3097,7 @@ index 20acb5a..e3a07a1 100644
  float sunFactor = SdotU < 0.0 ? clamp(SdotU + 0.375, 0.0, 0.75) / 0.75 : clamp(SdotU + 0.03125, 0.0, 0.0625) / 0.0625;
  float sunVisibility = clamp(SdotU + 0.0625, 0.0, 0.125) / 0.125;
  float sunVisibility2 = sunVisibility * sunVisibility;
-diff --git b/shaders/program/rs_hyperspaceStreaks.glsl b/shaders/program/rs_hyperspaceStreaks.glsl
+diff --git a/shaders/program/rs_hyperspaceStreaks.glsl b/shaders/program/rs_hyperspaceStreaks.glsl
 new file mode 100644
 index 0000000..e074f7f
 --- /dev/null
@@ -2605,6 +3149,96 @@ index 0000000..e074f7f
 +}
 +
 +#endif
+diff --git a/shaders/program/rs_nebula.glsl b/shaders/program/rs_nebula.glsl
+new file mode 100644
+index 0000000..2c80eed
+--- /dev/null
++++ b/shaders/program/rs_nebula.glsl
+@@ -0,0 +1,84 @@
++//////////////////////////////////////////
++// Complementary Shaders by EminGT      //
++// With Euphoria Patches by SpacEagle17 //
++//////////////////////////////////////////
++
++// Reconstructing Science: the pass "deferred" of the space dimension. Marches the nebula around the star at half
++// resolution (/lib/rs/nebula.glsl), as if nothing were in front of it. The left picture is the part up to where each ray
++// passes the star, the right one the part behind it. Only runs where there is a nebula, and only if RS_NEBULAE is on.
++
++//Common//
++#include "/lib/common.glsl"
++
++//////////Fragment Shader//////////Fragment Shader//////////Fragment Shader//////////
++#ifdef FRAGMENT_SHADER
++
++noperspective in vec2 texCoord;
++
++//Includes//
++#include "/lib/util/spaceConversion.glsl"
++#include "/lib/rs/nebula.glsl"
++
++//Program//
++void main() {
++    vec4 nebula = vec4(0.0, 0.0, 0.0, 1.0);
++    ivec2 size = ivec2(RS_NebulaView());
++    ivec2 pixel = ivec2(gl_FragCoord.xy);
++    bool back = pixel.x >= size.x;
++    if (back) pixel.x -= size.x;
++
++    // Whether deferred1 can need this texel: not if the scene hides the sky all around it.
++    bool sky = false;
++    if (pixel.x < size.x && pixel.y < size.y) {
++        ivec2 last = ivec2(viewWidth, viewHeight) - 1;
++        for (int i = 0; i < 16; i++) {
++            ivec2 at = pixel * 2 + ivec2(i % 4, i / 4) * 2 - 3 + (i & 1);
++            if (texelFetch(depthtex0, clamp(at, ivec2(0), last), 0).r >= 1.0) {
++                sky = true;
++                break;
++            }
++        }
++    }
++    if (sky) {
++        vec2 coord = (vec2(pixel) + 0.5) / vec2(size);
++        vec4 viewPos = gbufferProjectionInverse * vec4(coord * 2.0 - 1.0, 1.0, 1.0);
++        vec3 rayDir = normalize(ViewToPlayer(viewPos.xyz / viewPos.w));
++        float dither = texelFetch(noisetex, pixel & 127, 0).b;
++        #ifdef TAA
++            dither = fract(dither + goldenRatio * mod(float(frameCounter), 3600.0));
++        #endif
++
++        RS_LoadNebula();
++        vec2 range = RS_NebulaRange(rayDir);
++        if (range.y > range.x) {
++            RS_FindNebulaShadows(rayDir);
++            float split = RS_NebulaSplit(rayDir, range);
++            nebula = back ? RS_MarchNebula(rayDir, split, range.y, RS_NEBULA_STEPS, dither)
++                          : RS_MarchNebula(rayDir, range.x, split, RS_NEBULA_STEPS, dither);
++        }
++    }
++
++    /* RENDERTARGETS: 14 */
++    gl_FragData[0] = nebula;
++}
++
++#endif
++
++//////////Vertex Shader//////////Vertex Shader//////////Vertex Shader//////////
++#ifdef VERTEX_SHADER
++
++noperspective out vec2 texCoord;
++
++//Includes//
++#include "/lib/rs/hyperspace.glsl"
++
++//Program//
++void main() {
++    gl_Position = ftransform();
++    texCoord = (gl_TextureMatrix[0] * gl_MultiTexCoord0).xy;
++    // Only the lower half of colortex14 is used
++    gl_Position.y = 0.5 * (gl_Position.y - gl_Position.w);
++    if (!RS_NebulaShown() || RS_HyperspaceCover() >= 1.0) gl_Position = vec4(-2.0, -2.0, -2.0, 1.0);
++}
++
++#endif
 diff --git a/shaders/program/shadow.glsl b/shaders/program/shadow.glsl
 index cf3d1a6..9d2d55b 100644
 --- a/shaders/program/shadow.glsl
@@ -2645,7 +3279,7 @@ index cfb86aa..e957486 100644
  float sunVisibility = clamp(SdotU + 0.0625, 0.0, 0.125) / 0.125;
  float sunVisibility2 = sunVisibility * sunVisibility;
 diff --git a/shaders/shaders.properties b/shaders/shaders.properties
-index 795d409..d2221e5 100644
+index 795d409..c99d522 100644
 --- a/shaders/shaders.properties
 +++ b/shaders/shaders.properties
 @@ -39,7 +39,7 @@
@@ -2653,11 +3287,11 @@ index 795d409..d2221e5 100644
          screen.WORLD_BLUR_SETTINGS=<empty> <empty> WORLD_BLUR WB_FOV_SCALED WB_CHROMATIC WB_ANAMORPHIC <empty> <empty> WB_DOF_I WB_DOF_FOCUS <empty> <empty> WB_DB_DAY_I WB_DB_NIGHT_I WB_DB_RAIN_I WB_DB_WATER_I WB_DB_NETHER_I WB_DB_END_I
          screen.TAA_SETTINGS=<empty> <empty> TAA_DEFINE <empty> <empty> <empty> TAA_SMOOTHING TAA_JITTER TAA_MOVEMENT_IMPROVEMENT_FILTER <empty> <empty> <empty> FXAA_STRENGTH FXAA_TAA_INTERACTION
 -    screen.ATMOSPHERE_SETTINGS=<empty> <empty> [ATM_COLOR_SETTINGS] [CLOUD_SETTINGS] [FOG_SETTINGS] [SUN_MOON_SETTINGS] [NETHER_SETTINGS] [WEATHER_SETTINGS] [END_SETTINGS] NIGHT_STAR_AMOUNT AURORA_STYLE_DEFINE AURORA_CONDITION NIGHT_NEBULAE NIGHT_NEBULA_I RAINBOWS RAINBOW_STYLE_DEFINE
-+    screen.ATMOSPHERE_SETTINGS=<empty> <empty> [ATM_COLOR_SETTINGS] [CLOUD_SETTINGS] [FOG_SETTINGS] [SUN_MOON_SETTINGS] [NETHER_SETTINGS] [WEATHER_SETTINGS] [END_SETTINGS] NIGHT_STAR_AMOUNT AURORA_STYLE_DEFINE AURORA_CONDITION NIGHT_NEBULAE NIGHT_NEBULA_I RAINBOWS RAINBOW_STYLE_DEFINE RS_SKYBOX_STYLE
++    screen.ATMOSPHERE_SETTINGS=<empty> <empty> [ATM_COLOR_SETTINGS] [CLOUD_SETTINGS] [FOG_SETTINGS] [SUN_MOON_SETTINGS] [NETHER_SETTINGS] [WEATHER_SETTINGS] [END_SETTINGS] NIGHT_STAR_AMOUNT AURORA_STYLE_DEFINE AURORA_CONDITION NIGHT_NEBULAE NIGHT_NEBULA_I RAINBOWS RAINBOW_STYLE_DEFINE RS_SKYBOX_STYLE RS_NEBULAE
          screen.CLOUD_SETTINGS=<empty> <empty> CLOUD_STYLE_DEFINE <empty> <empty> <empty> CLOUD_ALT1 CLOUD_SPEED_MULT CLOUD_CLOSED_AREA_CHECK CLOUD_SHADOWS [CLOUD_COLOR_SETTINGS] <empty> <empty> <empty> [CLOUD_UNBOUND_SETTINGS] [CLOUD_REIMAGINED_SETTINGS]
              screen.CLOUD_COLOR_SETTINGS=<empty> <empty> CLOUD_R CLOUD_G CLOUD_B
              screen.CLOUD_UNBOUND_SETTINGS=<empty> <empty> CLOUD_UNBOUND_AMOUNT CLOUD_UNBOUND_SIZE_MULT CLOUD_UNBOUND_RAIN_ADD
-@@ -250,32 +250,38 @@
+@@ -250,32 +250,41 @@
          program.world0/shadow.enabled=false
          program.world-1/shadow.enabled=false
          program.world1/shadow.enabled=false
@@ -2693,10 +3327,13 @@ index 795d409..d2221e5 100644
          program.world-1/composite9.enabled=false
          program.world1/composite9.enabled=false
 +        program.world_rs_space/composite9.enabled=false
++    #endif
++    #if RS_NEBULAE == 0
++        program.world_rs_space/deferred.enabled=false
      #endif
  
  # Photonics Settings
-@@ -335,9 +341,11 @@
+@@ -335,9 +344,11 @@
          program.world0/gbuffers_voxels.enabled=false
          program.world-1/gbuffers_voxels.enabled=false
          program.world1/gbuffers_voxels.enabled=false
@@ -2708,7 +3345,7 @@ index 795d409..d2221e5 100644
      #endif
  
  # WindLink Settings
-@@ -549,6 +557,14 @@
+@@ -549,6 +560,18 @@
  
      customTexture.epWatermark=lib/textures/euphoria_patches.png
  
@@ -2717,13 +3354,17 @@ index 795d409..d2221e5 100644
 +    customTexture.rsCelestialData = reconstructingscience:dynamic/celestial_data
 +    customTexture.rsPlanetAtlas = reconstructingscience:dynamic/planet_atlas
 +    customTexture.rsRingProfiles = reconstructingscience:dynamic/ring_profiles
++    #if RS_NEBULAE > 0
++        # The nebula around the star, as a 3D volume cut into slices (lib/rs/nebula.glsl)
++        customTexture.rsNebulaVolume = reconstructingscience:dynamic/nebula_volume
++    #endif
 +    # Milky Way of the Solas skybox style (RS_SKYBOX_STYLE 2), copied from Solas Shader V3.3's shaders/tex/milkyWay.png
 +    customTexture.rsMilkyWay = lib/rs/milkyWay.png
 +
      #if USE_TEXTURE_PALETTE == 1
          texture.composite.depthtex2=palettes/palette1.png
      #elif USE_TEXTURE_PALETTE == 2
-diff --git b/shaders/world_rs_space/clrwl_gbuffers.fsh b/shaders/world_rs_space/clrwl_gbuffers.fsh
+diff --git a/shaders/world_rs_space/clrwl_gbuffers.fsh b/shaders/world_rs_space/clrwl_gbuffers.fsh
 new file mode 100644
 index 0000000..9a1161c
 --- /dev/null
@@ -2740,7 +3381,7 @@ index 0000000..9a1161c
 +#define GBUFFERS_COLORWHEEL
 +
 +#include "/program/gbuffers_terrain.glsl"
-diff --git b/shaders/world_rs_space/clrwl_gbuffers.vsh b/shaders/world_rs_space/clrwl_gbuffers.vsh
+diff --git a/shaders/world_rs_space/clrwl_gbuffers.vsh b/shaders/world_rs_space/clrwl_gbuffers.vsh
 new file mode 100644
 index 0000000..ce09a23
 --- /dev/null
@@ -2757,7 +3398,7 @@ index 0000000..ce09a23
 +#define GBUFFERS_COLORWHEEL
 +
 +#include "/program/gbuffers_terrain.glsl"
-diff --git b/shaders/world_rs_space/clrwl_gbuffers_damagedblock.fsh b/shaders/world_rs_space/clrwl_gbuffers_damagedblock.fsh
+diff --git a/shaders/world_rs_space/clrwl_gbuffers_damagedblock.fsh b/shaders/world_rs_space/clrwl_gbuffers_damagedblock.fsh
 new file mode 100644
 index 0000000..3744b3c
 --- /dev/null
@@ -2774,7 +3415,7 @@ index 0000000..3744b3c
 +#define GBUFFERS_COLORWHEEL
 +
 +#include "/program/gbuffers_damagedblock.glsl"
-diff --git b/shaders/world_rs_space/clrwl_gbuffers_damagedblock.vsh b/shaders/world_rs_space/clrwl_gbuffers_damagedblock.vsh
+diff --git a/shaders/world_rs_space/clrwl_gbuffers_damagedblock.vsh b/shaders/world_rs_space/clrwl_gbuffers_damagedblock.vsh
 new file mode 100644
 index 0000000..de9c3cd
 --- /dev/null
@@ -2791,7 +3432,7 @@ index 0000000..de9c3cd
 +#define GBUFFERS_COLORWHEEL
 +
 +#include "/program/gbuffers_damagedblock.glsl"
-diff --git b/shaders/world_rs_space/clrwl_gbuffers_translucent.fsh b/shaders/world_rs_space/clrwl_gbuffers_translucent.fsh
+diff --git a/shaders/world_rs_space/clrwl_gbuffers_translucent.fsh b/shaders/world_rs_space/clrwl_gbuffers_translucent.fsh
 new file mode 100644
 index 0000000..2b0a5e4
 --- /dev/null
@@ -2808,7 +3449,7 @@ index 0000000..2b0a5e4
 +#define GBUFFERS_COLORWHEEL_TRANSLUCENT
 +
 +#include "/program/gbuffers_water.glsl"
-diff --git b/shaders/world_rs_space/clrwl_gbuffers_translucent.vsh b/shaders/world_rs_space/clrwl_gbuffers_translucent.vsh
+diff --git a/shaders/world_rs_space/clrwl_gbuffers_translucent.vsh b/shaders/world_rs_space/clrwl_gbuffers_translucent.vsh
 new file mode 100644
 index 0000000..a68467c
 --- /dev/null
@@ -2825,7 +3466,7 @@ index 0000000..a68467c
 +#define GBUFFERS_COLORWHEEL_TRANSLUCENT
 +
 +#include "/program/gbuffers_water.glsl"
-diff --git b/shaders/world_rs_space/clrwl_shadow.fsh b/shaders/world_rs_space/clrwl_shadow.fsh
+diff --git a/shaders/world_rs_space/clrwl_shadow.fsh b/shaders/world_rs_space/clrwl_shadow.fsh
 new file mode 100644
 index 0000000..281c9b5
 --- /dev/null
@@ -2842,7 +3483,7 @@ index 0000000..281c9b5
 +#define SHADOW_COLORWHEEL
 +
 +#include "/program/shadow.glsl"
-diff --git b/shaders/world_rs_space/clrwl_shadow.vsh b/shaders/world_rs_space/clrwl_shadow.vsh
+diff --git a/shaders/world_rs_space/clrwl_shadow.vsh b/shaders/world_rs_space/clrwl_shadow.vsh
 new file mode 100644
 index 0000000..a527e68
 --- /dev/null
@@ -2859,7 +3500,7 @@ index 0000000..a527e68
 +#define SHADOW_COLORWHEEL
 +
 +#include "/program/shadow.glsl"
-diff --git b/shaders/world_rs_space/composite.fsh b/shaders/world_rs_space/composite.fsh
+diff --git a/shaders/world_rs_space/composite.fsh b/shaders/world_rs_space/composite.fsh
 new file mode 100644
 index 0000000..6c9581d
 --- /dev/null
@@ -2875,7 +3516,7 @@ index 0000000..6c9581d
 +#define COMPOSITE
 +
 +#include "/program/composite.glsl"
-diff --git b/shaders/world_rs_space/composite.vsh b/shaders/world_rs_space/composite.vsh
+diff --git a/shaders/world_rs_space/composite.vsh b/shaders/world_rs_space/composite.vsh
 new file mode 100644
 index 0000000..c469a5a
 --- /dev/null
@@ -2891,7 +3532,7 @@ index 0000000..c469a5a
 +#define COMPOSITE
 +
 +#include "/program/composite.glsl"
-diff --git b/shaders/world_rs_space/composite1.fsh b/shaders/world_rs_space/composite1.fsh
+diff --git a/shaders/world_rs_space/composite1.fsh b/shaders/world_rs_space/composite1.fsh
 new file mode 100644
 index 0000000..668ad8e
 --- /dev/null
@@ -2907,7 +3548,7 @@ index 0000000..668ad8e
 +#define COMPOSITE1
 +
 +#include "/program/composite1.glsl"
-diff --git b/shaders/world_rs_space/composite1.vsh b/shaders/world_rs_space/composite1.vsh
+diff --git a/shaders/world_rs_space/composite1.vsh b/shaders/world_rs_space/composite1.vsh
 new file mode 100644
 index 0000000..6a99e68
 --- /dev/null
@@ -2923,7 +3564,7 @@ index 0000000..6a99e68
 +#define COMPOSITE1
 +
 +#include "/program/composite1.glsl"
-diff --git b/shaders/world_rs_space/composite2.fsh b/shaders/world_rs_space/composite2.fsh
+diff --git a/shaders/world_rs_space/composite2.fsh b/shaders/world_rs_space/composite2.fsh
 new file mode 100644
 index 0000000..a2d010d
 --- /dev/null
@@ -2939,7 +3580,7 @@ index 0000000..a2d010d
 +#define COMPOSITE2
 +
 +#include "/program/composite2.glsl"
-diff --git b/shaders/world_rs_space/composite2.vsh b/shaders/world_rs_space/composite2.vsh
+diff --git a/shaders/world_rs_space/composite2.vsh b/shaders/world_rs_space/composite2.vsh
 new file mode 100644
 index 0000000..a49950e
 --- /dev/null
@@ -2955,7 +3596,7 @@ index 0000000..a49950e
 +#define COMPOSITE2
 +
 +#include "/program/composite2.glsl"
-diff --git b/shaders/world_rs_space/composite3.fsh b/shaders/world_rs_space/composite3.fsh
+diff --git a/shaders/world_rs_space/composite3.fsh b/shaders/world_rs_space/composite3.fsh
 new file mode 100644
 index 0000000..c12f449
 --- /dev/null
@@ -2971,7 +3612,7 @@ index 0000000..c12f449
 +#define COMPOSITE3
 +
 +#include "/program/composite3.glsl"
-diff --git b/shaders/world_rs_space/composite3.vsh b/shaders/world_rs_space/composite3.vsh
+diff --git a/shaders/world_rs_space/composite3.vsh b/shaders/world_rs_space/composite3.vsh
 new file mode 100644
 index 0000000..66701fd
 --- /dev/null
@@ -2987,7 +3628,7 @@ index 0000000..66701fd
 +#define COMPOSITE3
 +
 +#include "/program/composite3.glsl"
-diff --git b/shaders/world_rs_space/composite4.fsh b/shaders/world_rs_space/composite4.fsh
+diff --git a/shaders/world_rs_space/composite4.fsh b/shaders/world_rs_space/composite4.fsh
 new file mode 100644
 index 0000000..78ef66e
 --- /dev/null
@@ -3003,7 +3644,7 @@ index 0000000..78ef66e
 +#define COMPOSITE4
 +
 +#include "/program/composite4.glsl"
-diff --git b/shaders/world_rs_space/composite4.vsh b/shaders/world_rs_space/composite4.vsh
+diff --git a/shaders/world_rs_space/composite4.vsh b/shaders/world_rs_space/composite4.vsh
 new file mode 100644
 index 0000000..a73fe52
 --- /dev/null
@@ -3019,7 +3660,7 @@ index 0000000..a73fe52
 +#define COMPOSITE4
 +
 +#include "/program/composite4.glsl"
-diff --git b/shaders/world_rs_space/composite5.fsh b/shaders/world_rs_space/composite5.fsh
+diff --git a/shaders/world_rs_space/composite5.fsh b/shaders/world_rs_space/composite5.fsh
 new file mode 100644
 index 0000000..66f40a8
 --- /dev/null
@@ -3035,7 +3676,7 @@ index 0000000..66f40a8
 +#define COMPOSITE5
 +
 +#include "/program/composite5.glsl"
-diff --git b/shaders/world_rs_space/composite5.vsh b/shaders/world_rs_space/composite5.vsh
+diff --git a/shaders/world_rs_space/composite5.vsh b/shaders/world_rs_space/composite5.vsh
 new file mode 100644
 index 0000000..a11b27f
 --- /dev/null
@@ -3051,7 +3692,7 @@ index 0000000..a11b27f
 +#define COMPOSITE5
 +
 +#include "/program/composite5.glsl"
-diff --git b/shaders/world_rs_space/composite6.fsh b/shaders/world_rs_space/composite6.fsh
+diff --git a/shaders/world_rs_space/composite6.fsh b/shaders/world_rs_space/composite6.fsh
 new file mode 100644
 index 0000000..6191a7b
 --- /dev/null
@@ -3067,7 +3708,7 @@ index 0000000..6191a7b
 +#define COMPOSITE6
 +
 +#include "/program/composite6.glsl"
-diff --git b/shaders/world_rs_space/composite6.vsh b/shaders/world_rs_space/composite6.vsh
+diff --git a/shaders/world_rs_space/composite6.vsh b/shaders/world_rs_space/composite6.vsh
 new file mode 100644
 index 0000000..4a04bcb
 --- /dev/null
@@ -3083,7 +3724,7 @@ index 0000000..4a04bcb
 +#define COMPOSITE6
 +
 +#include "/program/composite6.glsl"
-diff --git b/shaders/world_rs_space/composite7.fsh b/shaders/world_rs_space/composite7.fsh
+diff --git a/shaders/world_rs_space/composite7.fsh b/shaders/world_rs_space/composite7.fsh
 new file mode 100644
 index 0000000..20e49b1
 --- /dev/null
@@ -3099,7 +3740,7 @@ index 0000000..20e49b1
 +#define COMPOSITE7
 +
 +#include "/program/composite7.glsl"
-diff --git b/shaders/world_rs_space/composite7.vsh b/shaders/world_rs_space/composite7.vsh
+diff --git a/shaders/world_rs_space/composite7.vsh b/shaders/world_rs_space/composite7.vsh
 new file mode 100644
 index 0000000..2a0a9ae
 --- /dev/null
@@ -3115,7 +3756,7 @@ index 0000000..2a0a9ae
 +#define COMPOSITE7
 +
 +#include "/program/composite7.glsl"
-diff --git b/shaders/world_rs_space/composite8.fsh b/shaders/world_rs_space/composite8.fsh
+diff --git a/shaders/world_rs_space/composite8.fsh b/shaders/world_rs_space/composite8.fsh
 new file mode 100644
 index 0000000..9e99d41
 --- /dev/null
@@ -3131,7 +3772,7 @@ index 0000000..9e99d41
 +#define COMPOSITE8
 +
 +#include "/program/composite8.glsl"
-diff --git b/shaders/world_rs_space/composite8.vsh b/shaders/world_rs_space/composite8.vsh
+diff --git a/shaders/world_rs_space/composite8.vsh b/shaders/world_rs_space/composite8.vsh
 new file mode 100644
 index 0000000..6d99280
 --- /dev/null
@@ -3147,7 +3788,7 @@ index 0000000..6d99280
 +#define COMPOSITE8
 +
 +#include "/program/composite8.glsl"
-diff --git b/shaders/world_rs_space/composite9.fsh b/shaders/world_rs_space/composite9.fsh
+diff --git a/shaders/world_rs_space/composite9.fsh b/shaders/world_rs_space/composite9.fsh
 new file mode 100644
 index 0000000..ab12354
 --- /dev/null
@@ -3163,7 +3804,7 @@ index 0000000..ab12354
 +#define COMPOSITE9
 +
 +#include "/program/composite9.glsl"
-diff --git b/shaders/world_rs_space/composite9.vsh b/shaders/world_rs_space/composite9.vsh
+diff --git a/shaders/world_rs_space/composite9.vsh b/shaders/world_rs_space/composite9.vsh
 new file mode 100644
 index 0000000..f4aa21c
 --- /dev/null
@@ -3179,7 +3820,39 @@ index 0000000..f4aa21c
 +#define COMPOSITE9
 +
 +#include "/program/composite9.glsl"
-diff --git b/shaders/world_rs_space/deferred1.fsh b/shaders/world_rs_space/deferred1.fsh
+diff --git a/shaders/world_rs_space/deferred.fsh b/shaders/world_rs_space/deferred.fsh
+new file mode 100644
+index 0000000..475b630
+--- /dev/null
++++ b/shaders/world_rs_space/deferred.fsh
+@@ -0,0 +1,10 @@
++#version 130
++
++#define FRAGMENT_SHADER
++#define OVERWORLD
++#define DIMENSION_SPACE
++#define DIMENSION_SPACE_AIRLESS
++#define RS_SPACE
++#define DEFERRED
++
++#include "/program/rs_nebula.glsl"
+diff --git a/shaders/world_rs_space/deferred.vsh b/shaders/world_rs_space/deferred.vsh
+new file mode 100644
+index 0000000..81ab1a4
+--- /dev/null
++++ b/shaders/world_rs_space/deferred.vsh
+@@ -0,0 +1,10 @@
++#version 130
++
++#define VERTEX_SHADER
++#define OVERWORLD
++#define DIMENSION_SPACE
++#define DIMENSION_SPACE_AIRLESS
++#define RS_SPACE
++#define DEFERRED
++
++#include "/program/rs_nebula.glsl"
+diff --git a/shaders/world_rs_space/deferred1.fsh b/shaders/world_rs_space/deferred1.fsh
 new file mode 100644
 index 0000000..a0efd29
 --- /dev/null
@@ -3195,7 +3868,7 @@ index 0000000..a0efd29
 +#define DEFERRED1
 +
 +#include "/program/deferred1.glsl"
-diff --git b/shaders/world_rs_space/deferred1.vsh b/shaders/world_rs_space/deferred1.vsh
+diff --git a/shaders/world_rs_space/deferred1.vsh b/shaders/world_rs_space/deferred1.vsh
 new file mode 100644
 index 0000000..1747a8f
 --- /dev/null
@@ -3211,7 +3884,7 @@ index 0000000..1747a8f
 +#define DEFERRED1
 +
 +#include "/program/deferred1.glsl"
-diff --git b/shaders/world_rs_space/dh_terrain.fsh b/shaders/world_rs_space/dh_terrain.fsh
+diff --git a/shaders/world_rs_space/dh_terrain.fsh b/shaders/world_rs_space/dh_terrain.fsh
 new file mode 100644
 index 0000000..b132704
 --- /dev/null
@@ -3227,7 +3900,7 @@ index 0000000..b132704
 +#define DH_TERRAIN
 +
 +#include "/program/dh_terrain.glsl"
-diff --git b/shaders/world_rs_space/dh_terrain.vsh b/shaders/world_rs_space/dh_terrain.vsh
+diff --git a/shaders/world_rs_space/dh_terrain.vsh b/shaders/world_rs_space/dh_terrain.vsh
 new file mode 100644
 index 0000000..ea75a73
 --- /dev/null
@@ -3243,7 +3916,7 @@ index 0000000..ea75a73
 +#define DH_TERRAIN
 +
 +#include "/program/dh_terrain.glsl"
-diff --git b/shaders/world_rs_space/dh_water.fsh b/shaders/world_rs_space/dh_water.fsh
+diff --git a/shaders/world_rs_space/dh_water.fsh b/shaders/world_rs_space/dh_water.fsh
 new file mode 100644
 index 0000000..8c32a90
 --- /dev/null
@@ -3259,7 +3932,7 @@ index 0000000..8c32a90
 +#define DH_WATER
 +
 +#include "/program/dh_water.glsl"
-diff --git b/shaders/world_rs_space/dh_water.vsh b/shaders/world_rs_space/dh_water.vsh
+diff --git a/shaders/world_rs_space/dh_water.vsh b/shaders/world_rs_space/dh_water.vsh
 new file mode 100644
 index 0000000..3fc7d6c
 --- /dev/null
@@ -3275,7 +3948,7 @@ index 0000000..3fc7d6c
 +#define DH_WATER
 +
 +#include "/program/dh_water.glsl"
-diff --git b/shaders/world_rs_space/final.fsh b/shaders/world_rs_space/final.fsh
+diff --git a/shaders/world_rs_space/final.fsh b/shaders/world_rs_space/final.fsh
 new file mode 100644
 index 0000000..59baec9
 --- /dev/null
@@ -3291,7 +3964,7 @@ index 0000000..59baec9
 +#define FINAL
 +
 +#include "/program/final.glsl"
-diff --git b/shaders/world_rs_space/final.vsh b/shaders/world_rs_space/final.vsh
+diff --git a/shaders/world_rs_space/final.vsh b/shaders/world_rs_space/final.vsh
 new file mode 100644
 index 0000000..2fb7242
 --- /dev/null
@@ -3307,7 +3980,7 @@ index 0000000..2fb7242
 +#define FINAL
 +
 +#include "/program/final.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_armor_glint.fsh b/shaders/world_rs_space/gbuffers_armor_glint.fsh
+diff --git a/shaders/world_rs_space/gbuffers_armor_glint.fsh b/shaders/world_rs_space/gbuffers_armor_glint.fsh
 new file mode 100644
 index 0000000..d289d60
 --- /dev/null
@@ -3323,7 +3996,7 @@ index 0000000..d289d60
 +#define GBUFFERS_ARMOR_GLINT
 +
 +#include "/program/gbuffers_armor_glint.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_armor_glint.vsh b/shaders/world_rs_space/gbuffers_armor_glint.vsh
+diff --git a/shaders/world_rs_space/gbuffers_armor_glint.vsh b/shaders/world_rs_space/gbuffers_armor_glint.vsh
 new file mode 100644
 index 0000000..3415a19
 --- /dev/null
@@ -3339,7 +4012,7 @@ index 0000000..3415a19
 +#define GBUFFERS_ARMOR_GLINT
 +
 +#include "/program/gbuffers_armor_glint.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_basic.fsh b/shaders/world_rs_space/gbuffers_basic.fsh
+diff --git a/shaders/world_rs_space/gbuffers_basic.fsh b/shaders/world_rs_space/gbuffers_basic.fsh
 new file mode 100644
 index 0000000..eb26d50
 --- /dev/null
@@ -3356,7 +4029,7 @@ index 0000000..eb26d50
 +#define GBUFFERS_BASIC
 +
 +#include "/program/gbuffers_basic.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_basic.vsh b/shaders/world_rs_space/gbuffers_basic.vsh
+diff --git a/shaders/world_rs_space/gbuffers_basic.vsh b/shaders/world_rs_space/gbuffers_basic.vsh
 new file mode 100644
 index 0000000..28938a8
 --- /dev/null
@@ -3372,7 +4045,7 @@ index 0000000..28938a8
 +#define GBUFFERS_BASIC
 +
 +#include "/program/gbuffers_basic.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_beaconbeam.fsh b/shaders/world_rs_space/gbuffers_beaconbeam.fsh
+diff --git a/shaders/world_rs_space/gbuffers_beaconbeam.fsh b/shaders/world_rs_space/gbuffers_beaconbeam.fsh
 new file mode 100644
 index 0000000..9e996f3
 --- /dev/null
@@ -3388,7 +4061,7 @@ index 0000000..9e996f3
 +#define GBUFFERS_BEACONBEAM
 +
 +#include "/program/gbuffers_beaconbeam.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_beaconbeam.vsh b/shaders/world_rs_space/gbuffers_beaconbeam.vsh
+diff --git a/shaders/world_rs_space/gbuffers_beaconbeam.vsh b/shaders/world_rs_space/gbuffers_beaconbeam.vsh
 new file mode 100644
 index 0000000..ee4515d
 --- /dev/null
@@ -3404,7 +4077,7 @@ index 0000000..ee4515d
 +#define GBUFFERS_BEACONBEAM
 +
 +#include "/program/gbuffers_beaconbeam.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_block.fsh b/shaders/world_rs_space/gbuffers_block.fsh
+diff --git a/shaders/world_rs_space/gbuffers_block.fsh b/shaders/world_rs_space/gbuffers_block.fsh
 new file mode 100644
 index 0000000..1f25595
 --- /dev/null
@@ -3420,7 +4093,7 @@ index 0000000..1f25595
 +#define GBUFFERS_BLOCK
 +
 +#include "/program/gbuffers_block.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_block.vsh b/shaders/world_rs_space/gbuffers_block.vsh
+diff --git a/shaders/world_rs_space/gbuffers_block.vsh b/shaders/world_rs_space/gbuffers_block.vsh
 new file mode 100644
 index 0000000..43864a8
 --- /dev/null
@@ -3436,7 +4109,7 @@ index 0000000..43864a8
 +#define GBUFFERS_BLOCK
 +
 +#include "/program/gbuffers_block.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_block_translucent.fsh b/shaders/world_rs_space/gbuffers_block_translucent.fsh
+diff --git a/shaders/world_rs_space/gbuffers_block_translucent.fsh b/shaders/world_rs_space/gbuffers_block_translucent.fsh
 new file mode 100644
 index 0000000..2fb382b
 --- /dev/null
@@ -3453,7 +4126,7 @@ index 0000000..2fb382b
 +#define GBUFFERS_BLOCK_TRANSLUCENT
 +
 +#include "/program/gbuffers_block.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_block_translucent.vsh b/shaders/world_rs_space/gbuffers_block_translucent.vsh
+diff --git a/shaders/world_rs_space/gbuffers_block_translucent.vsh b/shaders/world_rs_space/gbuffers_block_translucent.vsh
 new file mode 100644
 index 0000000..9b2e9f6
 --- /dev/null
@@ -3470,7 +4143,7 @@ index 0000000..9b2e9f6
 +#define GBUFFERS_BLOCK_TRANSLUCENT
 +
 +#include "/program/gbuffers_block.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_clouds.fsh b/shaders/world_rs_space/gbuffers_clouds.fsh
+diff --git a/shaders/world_rs_space/gbuffers_clouds.fsh b/shaders/world_rs_space/gbuffers_clouds.fsh
 new file mode 100644
 index 0000000..1226bec
 --- /dev/null
@@ -3486,7 +4159,7 @@ index 0000000..1226bec
 +#define GBUFFERS_CLOUDS
 +
 +#include "/program/gbuffers_clouds.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_clouds.vsh b/shaders/world_rs_space/gbuffers_clouds.vsh
+diff --git a/shaders/world_rs_space/gbuffers_clouds.vsh b/shaders/world_rs_space/gbuffers_clouds.vsh
 new file mode 100644
 index 0000000..6b8c2ba
 --- /dev/null
@@ -3502,7 +4175,7 @@ index 0000000..6b8c2ba
 +#define GBUFFERS_CLOUDS
 +
 +#include "/program/gbuffers_clouds.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_damagedblock.fsh b/shaders/world_rs_space/gbuffers_damagedblock.fsh
+diff --git a/shaders/world_rs_space/gbuffers_damagedblock.fsh b/shaders/world_rs_space/gbuffers_damagedblock.fsh
 new file mode 100644
 index 0000000..b9a3ab6
 --- /dev/null
@@ -3518,7 +4191,7 @@ index 0000000..b9a3ab6
 +#define GBUFFERS_DAMAGEDBLOCK
 +
 +#include "/program/gbuffers_damagedblock.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_damagedblock.vsh b/shaders/world_rs_space/gbuffers_damagedblock.vsh
+diff --git a/shaders/world_rs_space/gbuffers_damagedblock.vsh b/shaders/world_rs_space/gbuffers_damagedblock.vsh
 new file mode 100644
 index 0000000..f330dba
 --- /dev/null
@@ -3534,7 +4207,7 @@ index 0000000..f330dba
 +#define GBUFFERS_DAMAGEDBLOCK
 +
 +#include "/program/gbuffers_damagedblock.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_entities.fsh b/shaders/world_rs_space/gbuffers_entities.fsh
+diff --git a/shaders/world_rs_space/gbuffers_entities.fsh b/shaders/world_rs_space/gbuffers_entities.fsh
 new file mode 100644
 index 0000000..5ec8971
 --- /dev/null
@@ -3550,7 +4223,7 @@ index 0000000..5ec8971
 +#define GBUFFERS_ENTITIES
 +
 +#include "/program/gbuffers_entities.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_entities.vsh b/shaders/world_rs_space/gbuffers_entities.vsh
+diff --git a/shaders/world_rs_space/gbuffers_entities.vsh b/shaders/world_rs_space/gbuffers_entities.vsh
 new file mode 100644
 index 0000000..691980a
 --- /dev/null
@@ -3566,7 +4239,7 @@ index 0000000..691980a
 +#define GBUFFERS_ENTITIES
 +
 +#include "/program/gbuffers_entities.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_entities_glowing.fsh b/shaders/world_rs_space/gbuffers_entities_glowing.fsh
+diff --git a/shaders/world_rs_space/gbuffers_entities_glowing.fsh b/shaders/world_rs_space/gbuffers_entities_glowing.fsh
 new file mode 100644
 index 0000000..2c2082d
 --- /dev/null
@@ -3583,7 +4256,7 @@ index 0000000..2c2082d
 +#define GBUFFERS_ENTITIES_GLOWING
 +
 +#include "/program/gbuffers_entities.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_entities_glowing.vsh b/shaders/world_rs_space/gbuffers_entities_glowing.vsh
+diff --git a/shaders/world_rs_space/gbuffers_entities_glowing.vsh b/shaders/world_rs_space/gbuffers_entities_glowing.vsh
 new file mode 100644
 index 0000000..13f5a2f
 --- /dev/null
@@ -3600,7 +4273,7 @@ index 0000000..13f5a2f
 +#define GBUFFERS_ENTITIES_GLOWING
 +
 +#include "/program/gbuffers_entities.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_entities_translucent.fsh b/shaders/world_rs_space/gbuffers_entities_translucent.fsh
+diff --git a/shaders/world_rs_space/gbuffers_entities_translucent.fsh b/shaders/world_rs_space/gbuffers_entities_translucent.fsh
 new file mode 100644
 index 0000000..7373ba7
 --- /dev/null
@@ -3617,7 +4290,7 @@ index 0000000..7373ba7
 +#define GBUFFERS_ENTITIES_TRANSLUCENT
 +
 +#include "/program/gbuffers_entities.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_entities_translucent.vsh b/shaders/world_rs_space/gbuffers_entities_translucent.vsh
+diff --git a/shaders/world_rs_space/gbuffers_entities_translucent.vsh b/shaders/world_rs_space/gbuffers_entities_translucent.vsh
 new file mode 100644
 index 0000000..598f876
 --- /dev/null
@@ -3634,7 +4307,7 @@ index 0000000..598f876
 +#define GBUFFERS_ENTITIES_TRANSLUCENT
 +
 +#include "/program/gbuffers_entities.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_hand.fsh b/shaders/world_rs_space/gbuffers_hand.fsh
+diff --git a/shaders/world_rs_space/gbuffers_hand.fsh b/shaders/world_rs_space/gbuffers_hand.fsh
 new file mode 100644
 index 0000000..7938daf
 --- /dev/null
@@ -3650,7 +4323,7 @@ index 0000000..7938daf
 +#define GBUFFERS_HAND
 +
 +#include "/program/gbuffers_hand.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_hand.vsh b/shaders/world_rs_space/gbuffers_hand.vsh
+diff --git a/shaders/world_rs_space/gbuffers_hand.vsh b/shaders/world_rs_space/gbuffers_hand.vsh
 new file mode 100644
 index 0000000..834c32b
 --- /dev/null
@@ -3666,7 +4339,7 @@ index 0000000..834c32b
 +#define GBUFFERS_HAND
 +
 +#include "/program/gbuffers_hand.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_hand_water.fsh b/shaders/world_rs_space/gbuffers_hand_water.fsh
+diff --git a/shaders/world_rs_space/gbuffers_hand_water.fsh b/shaders/world_rs_space/gbuffers_hand_water.fsh
 new file mode 100644
 index 0000000..93d5092
 --- /dev/null
@@ -3683,7 +4356,7 @@ index 0000000..93d5092
 +#define GBUFFERS_HAND_TRANSLUCENT
 +
 +#include "/program/gbuffers_hand.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_hand_water.vsh b/shaders/world_rs_space/gbuffers_hand_water.vsh
+diff --git a/shaders/world_rs_space/gbuffers_hand_water.vsh b/shaders/world_rs_space/gbuffers_hand_water.vsh
 new file mode 100644
 index 0000000..a7412d4
 --- /dev/null
@@ -3700,7 +4373,7 @@ index 0000000..a7412d4
 +#define GBUFFERS_HAND_TRANSLUCENT
 +
 +#include "/program/gbuffers_hand.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_lightning.fsh b/shaders/world_rs_space/gbuffers_lightning.fsh
+diff --git a/shaders/world_rs_space/gbuffers_lightning.fsh b/shaders/world_rs_space/gbuffers_lightning.fsh
 new file mode 100644
 index 0000000..7668c57
 --- /dev/null
@@ -3716,7 +4389,7 @@ index 0000000..7668c57
 +#define GBUFFERS_LIGHTNING
 +
 +#include "/program/gbuffers_lightning.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_lightning.vsh b/shaders/world_rs_space/gbuffers_lightning.vsh
+diff --git a/shaders/world_rs_space/gbuffers_lightning.vsh b/shaders/world_rs_space/gbuffers_lightning.vsh
 new file mode 100644
 index 0000000..32f32cc
 --- /dev/null
@@ -3732,7 +4405,7 @@ index 0000000..32f32cc
 +#define GBUFFERS_LIGHTNING
 +
 +#include "/program/gbuffers_lightning.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_line.fsh b/shaders/world_rs_space/gbuffers_line.fsh
+diff --git a/shaders/world_rs_space/gbuffers_line.fsh b/shaders/world_rs_space/gbuffers_line.fsh
 new file mode 100644
 index 0000000..6aec7b2
 --- /dev/null
@@ -3749,7 +4422,7 @@ index 0000000..6aec7b2
 +#define GBUFFERS_LINE
 +
 +#include "/program/gbuffers_basic.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_line.vsh b/shaders/world_rs_space/gbuffers_line.vsh
+diff --git a/shaders/world_rs_space/gbuffers_line.vsh b/shaders/world_rs_space/gbuffers_line.vsh
 new file mode 100644
 index 0000000..afe8c1f
 --- /dev/null
@@ -3766,7 +4439,7 @@ index 0000000..afe8c1f
 +#define GBUFFERS_LINE
 +
 +#include "/program/gbuffers_basic.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_skybasic.fsh b/shaders/world_rs_space/gbuffers_skybasic.fsh
+diff --git a/shaders/world_rs_space/gbuffers_skybasic.fsh b/shaders/world_rs_space/gbuffers_skybasic.fsh
 new file mode 100644
 index 0000000..f5dbbfc
 --- /dev/null
@@ -3778,7 +4451,7 @@ index 0000000..f5dbbfc
 +void main() {
 +    discard;
 +}
-diff --git b/shaders/world_rs_space/gbuffers_skybasic.vsh b/shaders/world_rs_space/gbuffers_skybasic.vsh
+diff --git a/shaders/world_rs_space/gbuffers_skybasic.vsh b/shaders/world_rs_space/gbuffers_skybasic.vsh
 new file mode 100644
 index 0000000..2d02938
 --- /dev/null
@@ -3790,7 +4463,7 @@ index 0000000..2d02938
 +void main() {
 +    gl_Position = ftransform();
 +}
-diff --git b/shaders/world_rs_space/gbuffers_skytextured.fsh b/shaders/world_rs_space/gbuffers_skytextured.fsh
+diff --git a/shaders/world_rs_space/gbuffers_skytextured.fsh b/shaders/world_rs_space/gbuffers_skytextured.fsh
 new file mode 100644
 index 0000000..f5dbbfc
 --- /dev/null
@@ -3802,7 +4475,7 @@ index 0000000..f5dbbfc
 +void main() {
 +    discard;
 +}
-diff --git b/shaders/world_rs_space/gbuffers_skytextured.vsh b/shaders/world_rs_space/gbuffers_skytextured.vsh
+diff --git a/shaders/world_rs_space/gbuffers_skytextured.vsh b/shaders/world_rs_space/gbuffers_skytextured.vsh
 new file mode 100644
 index 0000000..2d02938
 --- /dev/null
@@ -3814,7 +4487,7 @@ index 0000000..2d02938
 +void main() {
 +    gl_Position = ftransform();
 +}
-diff --git b/shaders/world_rs_space/gbuffers_spidereyes.fsh b/shaders/world_rs_space/gbuffers_spidereyes.fsh
+diff --git a/shaders/world_rs_space/gbuffers_spidereyes.fsh b/shaders/world_rs_space/gbuffers_spidereyes.fsh
 new file mode 100644
 index 0000000..a378296
 --- /dev/null
@@ -3830,7 +4503,7 @@ index 0000000..a378296
 +#define GBUFFERS_SPIDEREYES
 +
 +#include "/program/gbuffers_spidereyes.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_spidereyes.vsh b/shaders/world_rs_space/gbuffers_spidereyes.vsh
+diff --git a/shaders/world_rs_space/gbuffers_spidereyes.vsh b/shaders/world_rs_space/gbuffers_spidereyes.vsh
 new file mode 100644
 index 0000000..00ec4d6
 --- /dev/null
@@ -3846,7 +4519,7 @@ index 0000000..00ec4d6
 +#define GBUFFERS_SPIDEREYES
 +
 +#include "/program/gbuffers_spidereyes.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_terrain.fsh b/shaders/world_rs_space/gbuffers_terrain.fsh
+diff --git a/shaders/world_rs_space/gbuffers_terrain.fsh b/shaders/world_rs_space/gbuffers_terrain.fsh
 new file mode 100644
 index 0000000..6909691
 --- /dev/null
@@ -3862,7 +4535,7 @@ index 0000000..6909691
 +#define GBUFFERS_TERRAIN
 +
 +#include "/program/gbuffers_terrain.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_terrain.vsh b/shaders/world_rs_space/gbuffers_terrain.vsh
+diff --git a/shaders/world_rs_space/gbuffers_terrain.vsh b/shaders/world_rs_space/gbuffers_terrain.vsh
 new file mode 100644
 index 0000000..d65e0e4
 --- /dev/null
@@ -3878,7 +4551,7 @@ index 0000000..d65e0e4
 +#define GBUFFERS_TERRAIN
 +
 +#include "/program/gbuffers_terrain.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_textured.fsh b/shaders/world_rs_space/gbuffers_textured.fsh
+diff --git a/shaders/world_rs_space/gbuffers_textured.fsh b/shaders/world_rs_space/gbuffers_textured.fsh
 new file mode 100644
 index 0000000..45925a4
 --- /dev/null
@@ -3894,7 +4567,7 @@ index 0000000..45925a4
 +#define GBUFFERS_TEXTURED
 +
 +#include "/program/gbuffers_textured.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_textured.vsh b/shaders/world_rs_space/gbuffers_textured.vsh
+diff --git a/shaders/world_rs_space/gbuffers_textured.vsh b/shaders/world_rs_space/gbuffers_textured.vsh
 new file mode 100644
 index 0000000..1b93e6c
 --- /dev/null
@@ -3910,7 +4583,7 @@ index 0000000..1b93e6c
 +#define GBUFFERS_TEXTURED
 +
 +#include "/program/gbuffers_textured.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_voxels.fsh b/shaders/world_rs_space/gbuffers_voxels.fsh
+diff --git a/shaders/world_rs_space/gbuffers_voxels.fsh b/shaders/world_rs_space/gbuffers_voxels.fsh
 new file mode 100644
 index 0000000..32ce8e2
 --- /dev/null
@@ -3927,7 +4600,7 @@ index 0000000..32ce8e2
 +#define GBUFFERS_TERRAIN
 +
 +#include "/program/gbuffers_terrain.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_voxels.vsh b/shaders/world_rs_space/gbuffers_voxels.vsh
+diff --git a/shaders/world_rs_space/gbuffers_voxels.vsh b/shaders/world_rs_space/gbuffers_voxels.vsh
 new file mode 100644
 index 0000000..927ecc8
 --- /dev/null
@@ -3944,7 +4617,7 @@ index 0000000..927ecc8
 +#define GBUFFERS_TERRAIN
 +
 +#include "/program/gbuffers_terrain.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_water.fsh b/shaders/world_rs_space/gbuffers_water.fsh
+diff --git a/shaders/world_rs_space/gbuffers_water.fsh b/shaders/world_rs_space/gbuffers_water.fsh
 new file mode 100644
 index 0000000..44e9546
 --- /dev/null
@@ -3960,7 +4633,7 @@ index 0000000..44e9546
 +#define GBUFFERS_WATER
 +
 +#include "/program/gbuffers_water.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_water.vsh b/shaders/world_rs_space/gbuffers_water.vsh
+diff --git a/shaders/world_rs_space/gbuffers_water.vsh b/shaders/world_rs_space/gbuffers_water.vsh
 new file mode 100644
 index 0000000..253e158
 --- /dev/null
@@ -3976,7 +4649,7 @@ index 0000000..253e158
 +#define GBUFFERS_WATER
 +
 +#include "/program/gbuffers_water.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_weather.fsh b/shaders/world_rs_space/gbuffers_weather.fsh
+diff --git a/shaders/world_rs_space/gbuffers_weather.fsh b/shaders/world_rs_space/gbuffers_weather.fsh
 new file mode 100644
 index 0000000..0bbecce
 --- /dev/null
@@ -3992,7 +4665,7 @@ index 0000000..0bbecce
 +#define GBUFFERS_WEATHER
 +
 +#include "/program/gbuffers_weather.glsl"
-diff --git b/shaders/world_rs_space/gbuffers_weather.vsh b/shaders/world_rs_space/gbuffers_weather.vsh
+diff --git a/shaders/world_rs_space/gbuffers_weather.vsh b/shaders/world_rs_space/gbuffers_weather.vsh
 new file mode 100644
 index 0000000..489a55a
 --- /dev/null
@@ -4008,7 +4681,7 @@ index 0000000..489a55a
 +#define GBUFFERS_WEATHER
 +
 +#include "/program/gbuffers_weather.glsl"
-diff --git b/shaders/world_rs_space/prepare.fsh b/shaders/world_rs_space/prepare.fsh
+diff --git a/shaders/world_rs_space/prepare.fsh b/shaders/world_rs_space/prepare.fsh
 new file mode 100644
 index 0000000..9b0c0ba
 --- /dev/null
@@ -4024,7 +4697,7 @@ index 0000000..9b0c0ba
 +#define PREPARE
 +
 +#include "/program/prepare.glsl"
-diff --git b/shaders/world_rs_space/prepare.vsh b/shaders/world_rs_space/prepare.vsh
+diff --git a/shaders/world_rs_space/prepare.vsh b/shaders/world_rs_space/prepare.vsh
 new file mode 100644
 index 0000000..75c9f6d
 --- /dev/null
@@ -4040,7 +4713,7 @@ index 0000000..75c9f6d
 +#define PREPARE
 +
 +#include "/program/prepare.glsl"
-diff --git b/shaders/world_rs_space/prepare1.fsh b/shaders/world_rs_space/prepare1.fsh
+diff --git a/shaders/world_rs_space/prepare1.fsh b/shaders/world_rs_space/prepare1.fsh
 new file mode 100644
 index 0000000..ccece78
 --- /dev/null
@@ -4057,7 +4730,7 @@ index 0000000..ccece78
 +#define RS_HYPERSPACE_SKY
 +
 +#include "/program/deferred1.glsl"
-diff --git b/shaders/world_rs_space/prepare1.vsh b/shaders/world_rs_space/prepare1.vsh
+diff --git a/shaders/world_rs_space/prepare1.vsh b/shaders/world_rs_space/prepare1.vsh
 new file mode 100644
 index 0000000..81f4089
 --- /dev/null
@@ -4074,7 +4747,7 @@ index 0000000..81f4089
 +#define RS_HYPERSPACE_SKY
 +
 +#include "/program/deferred1.glsl"
-diff --git b/shaders/world_rs_space/prepare2.fsh b/shaders/world_rs_space/prepare2.fsh
+diff --git a/shaders/world_rs_space/prepare2.fsh b/shaders/world_rs_space/prepare2.fsh
 new file mode 100644
 index 0000000..9fb3952
 --- /dev/null
@@ -4090,7 +4763,7 @@ index 0000000..9fb3952
 +#define RS_STREAK_PASS 0
 +
 +#include "/program/rs_hyperspaceStreaks.glsl"
-diff --git b/shaders/world_rs_space/prepare2.vsh b/shaders/world_rs_space/prepare2.vsh
+diff --git a/shaders/world_rs_space/prepare2.vsh b/shaders/world_rs_space/prepare2.vsh
 new file mode 100644
 index 0000000..08dff5d
 --- /dev/null
@@ -4106,7 +4779,7 @@ index 0000000..08dff5d
 +#define RS_STREAK_PASS 0
 +
 +#include "/program/rs_hyperspaceStreaks.glsl"
-diff --git b/shaders/world_rs_space/prepare3.fsh b/shaders/world_rs_space/prepare3.fsh
+diff --git a/shaders/world_rs_space/prepare3.fsh b/shaders/world_rs_space/prepare3.fsh
 new file mode 100644
 index 0000000..fedd384
 --- /dev/null
@@ -4122,7 +4795,7 @@ index 0000000..fedd384
 +#define RS_STREAK_PASS 1
 +
 +#include "/program/rs_hyperspaceStreaks.glsl"
-diff --git b/shaders/world_rs_space/prepare3.vsh b/shaders/world_rs_space/prepare3.vsh
+diff --git a/shaders/world_rs_space/prepare3.vsh b/shaders/world_rs_space/prepare3.vsh
 new file mode 100644
 index 0000000..142e7b3
 --- /dev/null
@@ -4138,7 +4811,7 @@ index 0000000..142e7b3
 +#define RS_STREAK_PASS 1
 +
 +#include "/program/rs_hyperspaceStreaks.glsl"
-diff --git b/shaders/world_rs_space/shadow.fsh b/shaders/world_rs_space/shadow.fsh
+diff --git a/shaders/world_rs_space/shadow.fsh b/shaders/world_rs_space/shadow.fsh
 new file mode 100644
 index 0000000..2fe0237
 --- /dev/null
@@ -4154,7 +4827,7 @@ index 0000000..2fe0237
 +#define SHADOW
 +
 +#include "/program/shadow.glsl"
-diff --git b/shaders/world_rs_space/shadow.vsh b/shaders/world_rs_space/shadow.vsh
+diff --git a/shaders/world_rs_space/shadow.vsh b/shaders/world_rs_space/shadow.vsh
 new file mode 100644
 index 0000000..a2ea5e6
 --- /dev/null
@@ -4170,7 +4843,7 @@ index 0000000..a2ea5e6
 +#define SHADOW
 +
 +#include "/program/shadow.glsl"
-diff --git b/shaders/world_rs_space/shadow_voxels.fsh b/shaders/world_rs_space/shadow_voxels.fsh
+diff --git a/shaders/world_rs_space/shadow_voxels.fsh b/shaders/world_rs_space/shadow_voxels.fsh
 new file mode 100644
 index 0000000..80f8dc0
 --- /dev/null
@@ -4185,7 +4858,7 @@ index 0000000..80f8dc0
 +#define FRAGMENT_SHADER
 +
 +#include "/program/shadow_voxels.glsl"
-diff --git b/shaders/world_rs_space/shadow_voxels.vsh b/shaders/world_rs_space/shadow_voxels.vsh
+diff --git a/shaders/world_rs_space/shadow_voxels.vsh b/shaders/world_rs_space/shadow_voxels.vsh
 new file mode 100644
 index 0000000..8bb6920
 --- /dev/null
@@ -4200,7 +4873,7 @@ index 0000000..8bb6920
 +#define VERTEX_SHADER
 +
 +#include "/program/shadow_voxels.glsl"
-diff --git b/shaders/world_rs_space/shadowcomp.csh b/shaders/world_rs_space/shadowcomp.csh
+diff --git a/shaders/world_rs_space/shadowcomp.csh b/shaders/world_rs_space/shadowcomp.csh
 new file mode 100644
 index 0000000..c130cc3
 --- /dev/null
@@ -4216,14 +4889,14 @@ index 0000000..c130cc3
 +#define SHADOWCOMP
 +
 +#include "/program/shadowcomp.glsl"
-diff --git b/shaders/world_rs_space/voxy.json b/shaders/world_rs_space/voxy.json
+diff --git a/shaders/world_rs_space/voxy.json b/shaders/world_rs_space/voxy.json
 new file mode 100644
 index 0000000..6b0510e
 --- /dev/null
 +++ b/shaders/world_rs_space/voxy.json
 @@ -0,0 +1 @@
 +#include "/program/voxy.json"
-diff --git b/shaders/world_rs_space/voxy_opaque.glsl b/shaders/world_rs_space/voxy_opaque.glsl
+diff --git a/shaders/world_rs_space/voxy_opaque.glsl b/shaders/world_rs_space/voxy_opaque.glsl
 new file mode 100644
 index 0000000..30f42ae
 --- /dev/null
@@ -4237,7 +4910,7 @@ index 0000000..30f42ae
 +#define VOXY_OPAQUE
 +
 +#include "/program/voxy_opaque.glsl"
-diff --git b/shaders/world_rs_space/voxy_translucent.glsl b/shaders/world_rs_space/voxy_translucent.glsl
+diff --git a/shaders/world_rs_space/voxy_translucent.glsl b/shaders/world_rs_space/voxy_translucent.glsl
 new file mode 100644
 index 0000000..372d961
 --- /dev/null

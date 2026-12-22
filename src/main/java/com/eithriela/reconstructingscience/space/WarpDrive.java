@@ -398,7 +398,7 @@ public final class WarpDrive {
                 aboard.add(player.getUUID());
                 if (audience.add(player.getUUID())) {
                     if (shipIds == null) shipIds = shipIds(ship);
-                    PacketDistributor.sendToPlayer(player, HyperspacePayload.start(age, shipIds, axis));
+                    PacketDistributor.sendToPlayer(player, HyperspacePayload.start(age, shipIds, axis, destination));
                 }
             }
             audience.removeIf(id -> {

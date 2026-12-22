@@ -1,0 +1,22 @@
+{
+  "dimension": "reconstructingscience:terunus",
+  "kind": "planet",
+  "mass": 201549744,
+  "radius": 2950,
+  "position": [-33339.0, -34160.0, -630716.0],
+  "appearance": {
+    "color": [0.784, 0.672, 0.484],
+    "atmosphere": {
+      "height": 176,
+      "density": 2.007,
+      "color": [0.727, 0.581, 0.544]
+    },
+    "clouds": {
+      "altitude": 29,
+      "thickness": 121,
+      "coverage": 2.991,
+      "scale": 2.811,
+      "speed": 38.019
+    }
+  }
+}

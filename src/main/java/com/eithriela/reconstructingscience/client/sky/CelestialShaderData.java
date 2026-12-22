@@ -10,10 +10,14 @@ import dev.ryanhcode.sable.companion.math.BoundingBox3d;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Matrix3d;
+import org.joml.Vector3d;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
 
@@ -30,9 +34,10 @@ import java.util.List;
  * hold one body each, farthest first so the shader can draw them back to front. A planet with rings also gives their
  * size, orientation and row in {@link RingProfiles}, which holds how they look. Row {@link #HYPERSPACE_ROW} holds the
  * hyperspace jump of a warping ship ({@link HyperspaceClient}, read by {@code shaders/lib/rs/hyperspace.glsl}), in
- * every dimension. Every texel holds one number as 32-bit
- * fixed point with 8 fractional bits: {@code round(value * 256) + 2^31}, little-endian in R, G, B, A. That keeps
- * world positions exact to 1/256 block up to 8 million blocks out. Positions are absolute; the shader subtracts the
+ * every dimension. The two rows from {@link #NEBULA_ROW} hold the nebula of the star system ({@link StarNebula}, read
+ * by {@code shaders/lib/rs/nebula.glsl}): where it is, how it looks, and how its {@link NebulaVolume} is laid out in
+ * {@link NebulaTexture}. Every texel holds one number as 32-bit fixed point with 8 fractional bits:
+ * {@code round(value * 256) + 2^31}, little-endian in R, G, B, A. That keeps world positions exact to 1/256 block up to 8 million blocks out. Positions are absolute; the shader subtracts the
  * camera position itself, so the texture only has to change when the time does.
  */
 public final class CelestialShaderData {
@@ -43,7 +48,8 @@ public final class CelestialShaderData {
     public static final int MAX_BODIES = 8;
     private static final int HYPERSPACE_ROW = MAX_BODIES + 1;
     private static final int WIDTH = 32;
-    private static final int HEIGHT = HYPERSPACE_ROW + 1;
+    private static final int NEBULA_ROW = HYPERSPACE_ROW + 1;
+    private static final int HEIGHT = NEBULA_ROW + 2;
 
     /** Lets the shader tell real data from Iris's missing-texture fallback. */
     private static final double MAGIC = 1234.5;
@@ -89,6 +95,34 @@ public final class CelestialShaderData {
     /** After the 4 boxes: the direction the jump heads, as azimuth (from +x towards +z) and elevation, in degrees. */
     private static final int HS_AXIS = HS_BOXES + 6 * HyperspaceClient.MAX_SHIP_BOXES;
 
+    // Nebula columns. All 0 without a nebula.
+    private static final int NB_STRENGTH = 0;
+    private static final int NB_STAR = 1;
+    private static final int NB_POS_X = 2;
+    private static final int NB_STAR_RADIUS = 5;
+    private static final int NB_STAR_LIGHT_R = 6;
+    private static final int NB_RADIUS = 9;
+    private static final int NB_EXTENT_ACROSS = 10;
+    private static final int NB_EXTENT_ALONG = 11;
+    private static final int NB_OPTICAL_DEPTH = 12;
+    private static final int NB_GLOW = 13;
+    /** The matrix from world axes to the nebula's own, row by row, times {@link #MATRIX_SCALE}. */
+    private static final int NB_MATRIX = 14;
+    private static final int NB_VOXELS_ACROSS = 23;
+    private static final int NB_VOXELS_ALONG = 24;
+    private static final int NB_COLUMNS = 25;
+    private static final int NB_DETAIL_Y = 26;
+    private static final int NB_TEXTURE_WIDTH = 27;
+    private static final int NB_TEXTURE_HEIGHT = 28;
+    private static final int NB_DETAIL = 29;
+    private static final int NB_DETAIL_SCALE = 30;
+    private static final int NB_CAMERA_LIGHT = 31;
+    // In its second row.
+    private static final int NB2_COLORS = 0;
+    private static final int NB2_CAMERA_GAS = 3 * BodyAppearance.Nebula.MAX_COLORS;
+    /** Keeps 8 decimals of a matrix entry. */
+    private static final double MATRIX_SCALE = 1.0e6;
+
     private static final int KIND_STAR = 1;
     private static final int KIND_PLANET = 2;
 
@@ -101,6 +135,12 @@ public final class CelestialShaderData {
 
     /** Position of the star that lights the camera's surroundings, for the shadow map; null outside space. */
     private static volatile Vec3 primaryStar;
+
+    /** The nebula of the star system {@link #nebulaBodies}, or null if it has none. */
+    @Nullable
+    private static StarNebula nebula;
+    @Nullable
+    private static GravityField.Bodies nebulaBodies;
 
     private CelestialShaderData() {
     }
@@ -132,6 +172,7 @@ public final class CelestialShaderData {
             minecraft.getTextureManager().register(DATA_TEXTURE, texture);
             PlanetTextureAtlas.registerPlaceholder();
             RingProfiles.register();
+            NebulaTexture.register();
         }
         NativeImage image = texture.getPixels();
         if (image == null) {
@@ -157,6 +198,8 @@ public final class CelestialShaderData {
             writeBody(image, i + 1, drawn.get(i), drawn, level);
         }
         writeHyperspace(image, level, partialTick);
+        updateNebula(image, level, bodies.isEmpty() ? null : GravityField.fieldIn(level), drawn, primary, camera,
+                partialTick);
         texture.upload();
         PlanetTextureAtlas.uploadIfChanged();
         RingProfiles.uploadIfChanged();
@@ -279,6 +322,96 @@ public final class CelestialShaderData {
             write(image, HYPERSPACE_ROW, column + 3, box.maxX);
             write(image, HYPERSPACE_ROW, column + 4, box.maxY);
             write(image, HYPERSPACE_ROW, column + 5, box.maxZ);
+        }
+    }
+
+    /** Gets the nebula of the star system the player is in ready, and writes it into its rows once it is. */
+    private static void updateNebula(NativeImage image, @Nullable ClientLevel level, @Nullable GravityField.Bodies bodies,
+                                     List<CelestialBody> drawn, @Nullable CelestialBody primary, Vec3 camera,
+                                     float partialTick) {
+        if (bodies != nebulaBodies) {
+            nebulaBodies = bodies;
+            nebula = bodies == null ? null : StarNebula.of(bodies, GravityField.registry(level));
+        }
+        boolean hidden = HyperspaceClient.frame(partialTick).cover() >= 1;
+        float strength = NebulaTexture.update(nebula == null ? null : nebula.source(), hidden);
+        if (strength > 0) {
+            writeNebula(image, nebula, NebulaTexture.volume(nebula.source()), strength, drawn.indexOf(nebula.star()),
+                    nebula.star() == primary, camera, level.getGameTime() + (double) partialTick);
+        }
+    }
+
+    /**
+     * The nebula rows.
+     *
+     * @param strength     how far it has faded in, 0 to 1
+     * @param starIndex    the star at its centre, as an index into the bodies drawn
+     * @param lightsCamera whether that star is the one that lights the camera's surroundings
+     * @param time         game time in ticks, for how far the nebula has turned
+     */
+    static void writeNebula(NativeImage image, StarNebula nebula, NebulaVolume volume, float strength, int starIndex,
+                            boolean lightsCamera, Vec3 camera, double time) {
+        CelestialBody star = nebula.star();
+        BodyAppearance.Nebula settings = nebula.source().nebula();
+        BodyAppearance look = star.resolvedAppearance();
+        double radius = settings.radius();
+        double opticalDepth = NebulaField.opticalDepth(settings.style()) * settings.density();
+        write(image, NEBULA_ROW, NB_STRENGTH, strength);
+        write(image, NEBULA_ROW, NB_STAR, starIndex);
+        write(image, NEBULA_ROW, NB_POS_X, star.position().x);
+        write(image, NEBULA_ROW, NB_POS_X + 1, star.position().y);
+        write(image, NEBULA_ROW, NB_POS_X + 2, star.position().z);
+        write(image, NEBULA_ROW, NB_STAR_RADIUS, star.radius());
+        write(image, NEBULA_ROW, NB_STAR_LIGHT_R, look.color().x * look.brightness());
+        write(image, NEBULA_ROW, NB_STAR_LIGHT_R + 1, look.color().y * look.brightness());
+        write(image, NEBULA_ROW, NB_STAR_LIGHT_R + 2, look.color().z * look.brightness());
+        write(image, NEBULA_ROW, NB_RADIUS, radius);
+        write(image, NEBULA_ROW, NB_EXTENT_ACROSS, volume.extentAcross * radius);
+        write(image, NEBULA_ROW, NB_EXTENT_ALONG, volume.extentAlong * radius);
+        write(image, NEBULA_ROW, NB_OPTICAL_DEPTH, opticalDepth);
+        write(image, NEBULA_ROW, NB_GLOW, settings.resolvedGlow());
+        Matrix3d toLocal = nebula.toLocal(time);
+        for (int row = 0; row < 3; row++) {
+            for (int column = 0; column < 3; column++) {
+                write(image, NEBULA_ROW, NB_MATRIX + row * 3 + column, toLocal.get(column, row) * MATRIX_SCALE);
+            }
+        }
+        write(image, NEBULA_ROW, NB_VOXELS_ACROSS, volume.across);
+        write(image, NEBULA_ROW, NB_VOXELS_ALONG, volume.along);
+        write(image, NEBULA_ROW, NB_COLUMNS, volume.columns);
+        write(image, NEBULA_ROW, NB_DETAIL_Y, volume.detailY);
+        write(image, NEBULA_ROW, NB_TEXTURE_WIDTH, volume.width);
+        write(image, NEBULA_ROW, NB_TEXTURE_HEIGHT, volume.height);
+        write(image, NEBULA_ROW, NB_DETAIL, 0.35 + 0.65 * settings.resolvedTurbulence());
+        write(image, NEBULA_ROW, NB_DETAIL_SCALE, settings.structureScale());
+
+        // Ships and blocks take the starlight at the camera, if the nebula's star is the one that lights them.
+        Vector3d point = toLocal.transform(new Vector3d(camera.x - star.position().x, camera.y - star.position().y,
+                camera.z - star.position().z)).div(radius);
+        double light = lightsCamera ? Math.pow(volume.lightAt(point.x, point.y, point.z), strength) : 1.0;
+        write(image, NEBULA_ROW, NB_CAMERA_LIGHT, light);
+        List<Vec3> colors = settings.resolvedColors();
+        for (int i = 0; i < BodyAppearance.Nebula.MAX_COLORS; i++) {
+            // The palette spread evenly over the shader's four colours.
+            double at = (double) i / (BodyAppearance.Nebula.MAX_COLORS - 1) * (colors.size() - 1);
+            Vec3 color = colors.get((int) at).lerp(colors.get(Math.min((int) at + 1, colors.size() - 1)), at - (int) at);
+            write(image, NEBULA_ROW + 1, NB2_COLORS + i * 3, color.x);
+            write(image, NEBULA_ROW + 1, NB2_COLORS + i * 3 + 1, color.y);
+            write(image, NEBULA_ROW + 1, NB2_COLORS + i * 3 + 2, color.z);
+        }
+        double gas = volume.densityAt(point.x, point.y, point.z) * opticalDepth / radius * strength;
+        write(image, NEBULA_ROW + 1, NB2_CAMERA_GAS, gas * 1000.0);
+    }
+
+    /** Starts generating the nebula of the star system that the player's ship is warping to, so it is there on arrival. */
+    public static void prepareNebula(ResourceKey<Level> dimension) {
+        ClientLevel level = Minecraft.getInstance().level;
+        if (level == null) {
+            return;
+        }
+        StarNebula destination = StarNebula.of(GravityField.fieldIn(level, dimension), GravityField.registry(level));
+        if (destination != null) {
+            NebulaTexture.prepare(destination.source());
         }
     }
 

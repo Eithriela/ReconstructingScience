@@ -103,11 +103,16 @@ public final class GravityField {
 
     /** The bodies in {@code level}'s dimension, ready for {@link #acceleration}. Empty outside space dimensions. */
     public static Bodies fieldIn(Level level) {
+        return fieldIn(level, level.dimension());
+    }
+
+    /** The bodies in any dimension, as the registry of {@code level} has them. Empty outside space dimensions. */
+    public static Bodies fieldIn(Level level, ResourceKey<Level> dimension) {
         Registry<CelestialBody> registry = registry(level);
         if (registry == null) {
             return Bodies.EMPTY;
         }
-        return CACHE.computeIfAbsent(registry, GravityField::groupByDimension).getOrDefault(level.dimension(), Bodies.EMPTY);
+        return CACHE.computeIfAbsent(registry, GravityField::groupByDimension).getOrDefault(dimension, Bodies.EMPTY);
     }
 
     private static Map<ResourceKey<Level>, Bodies> groupByDimension(Registry<CelestialBody> registry) {

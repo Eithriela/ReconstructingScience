@@ -1,5 +1,6 @@
 package com.eithriela.reconstructingscience.client;
 
+import com.eithriela.reconstructingscience.client.sky.CelestialShaderData;
 import com.eithriela.reconstructingscience.network.HyperspacePayload;
 import com.eithriela.reconstructingscience.space.WarpDrive;
 import dev.ryanhcode.sable.api.sublevel.ClientSubLevelContainer;
@@ -99,7 +100,10 @@ public final class HyperspaceClient {
 
     public static void handle(HyperspacePayload payload) {
         switch (payload.stage()) {
-            case START -> start(payload.elapsedTicks(), payload.ship(), payload.axis());
+            case START -> {
+                start(payload.elapsedTicks(), payload.ship(), payload.axis());
+                payload.destination().ifPresent(CelestialShaderData::prepareNebula);
+            }
             case ARRIVED -> arrived(payload.ship());
             case ABORT -> abort();
         }
