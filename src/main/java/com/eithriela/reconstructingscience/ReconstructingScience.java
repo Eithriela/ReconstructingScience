@@ -125,6 +125,7 @@ public class ReconstructingScience {
             event.accept(ModBlocks.WIDE_SLANTED_FRAMELESS_WINDOW);
             event.accept(ModItems.LINKER);
             event.accept(ModBlocks.TITANIUM_ORE);
+            event.accept(ModBlocks.RAW_TITANIUM_BLOCK);
             event.accept(ModBlocks.TITANIUM_BLOCK);
             event.accept(ModItems.RAW_TITANIUM);
             event.accept(ModItems.TITANIUM_INGOT);

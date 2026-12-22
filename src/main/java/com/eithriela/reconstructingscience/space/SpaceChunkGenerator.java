@@ -1,7 +1,9 @@
 package com.eithriela.reconstructingscience.space;
 
+import com.eithriela.reconstructingscience.space.asteroid.AsteroidField;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.WorldGenRegion;
@@ -19,13 +21,15 @@ import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.blending.Blender;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * Generates a space dimension: empty void. Celestial bodies have no blocks of their own; the shader pack draws them.
+ * Generates a space dimension: empty void with asteroids in it (see {@link AsteroidField}). Celestial bodies have no
+ * blocks of their own; the shader pack draws them.
  */
 public class SpaceChunkGenerator extends ChunkGenerator {
     public static final MapCodec<SpaceChunkGenerator> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
@@ -33,10 +37,29 @@ public class SpaceChunkGenerator extends ChunkGenerator {
     ).apply(instance, SpaceChunkGenerator::new));
 
     private final Holder<Biome> biome;
+    /**
+     * Set when the level loads, because a generator does not know its dimension and so not its bodies either.
+     * {@code null} without a star.
+     */
+    @Nullable
+    private volatile AsteroidField asteroids;
 
     public SpaceChunkGenerator(Holder<Biome> biome) {
-        super(new FixedBiomeSource(biome));
+        // Only the features in the biome's own file. Mods that add their ores to every biome would otherwise put them in
+        // the asteroids.
+        super(new FixedBiomeSource(biome),
+                holder -> holder.value().modifiableBiomeInfo().getOriginalBiomeInfo().generationSettings());
         this.biome = biome;
+    }
+
+    /** The dimension's asteroids, or {@code null} if it has none. */
+    @Nullable
+    public AsteroidField asteroids() {
+        return asteroids;
+    }
+
+    public void setAsteroids(@Nullable AsteroidField asteroids) {
+        this.asteroids = asteroids;
     }
 
     @Override
@@ -50,7 +73,14 @@ public class SpaceChunkGenerator extends ChunkGenerator {
 
     @Override
     public CompletableFuture<ChunkAccess> fillFromNoise(Blender blender, RandomState randomState, StructureManager structureManager, ChunkAccess chunk) {
-        return CompletableFuture.completedFuture(chunk);
+        AsteroidField field = asteroids;
+        if (field == null || !field.mayHaveAsteroid(chunk.getPos())) {
+            return CompletableFuture.completedFuture(chunk);
+        }
+        return CompletableFuture.supplyAsync(Util.wrapThreadWithTaskName("asteroid_fill", () -> {
+            field.fill(chunk);
+            return chunk;
+        }), Util.backgroundExecutor());
     }
 
     @Override
@@ -77,16 +107,21 @@ public class SpaceChunkGenerator extends ChunkGenerator {
         return -2032;
     }
 
-    /** Used for structure placement and spawn search, neither of which happens in space. Every column is empty. */
+    /** Used for structure placement and spawn search, neither of which happens in space. */
     @Override
     public int getBaseHeight(int x, int z, Heightmap.Types type, LevelHeightAccessor level, RandomState random) {
-        return level.getMinBuildHeight();
+        AsteroidField field = asteroids;
+        return field == null ? level.getMinBuildHeight() : field.topOfColumn(x, z, type, level.getMinBuildHeight());
     }
 
     @Override
     public NoiseColumn getBaseColumn(int x, int z, LevelHeightAccessor level, RandomState random) {
         BlockState[] column = new BlockState[level.getHeight()];
         Arrays.fill(column, Blocks.AIR.defaultBlockState());
+        AsteroidField field = asteroids;
+        if (field != null) {
+            field.fillColumn(x, z, level.getMinBuildHeight(), column);
+        }
         return new NoiseColumn(level.getMinBuildHeight(), column);
     }
 

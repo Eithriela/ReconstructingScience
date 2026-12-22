@@ -9,9 +9,11 @@ import org.joml.Vector3d;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.WeakHashMap;
 
 /**
@@ -99,6 +101,13 @@ public final class GravityField {
     /** Every celestial body in {@code level}'s dimension. Empty outside space dimensions. */
     public static List<CelestialBody> bodiesIn(Level level) {
         return fieldIn(level).list();
+    }
+
+    /** The star a system is built around: the most massive one of {@code bodies}. Empty if there is no star. */
+    public static Optional<CelestialBody> mainStar(List<CelestialBody> bodies) {
+        return bodies.stream()
+                .filter(body -> body.kind() == CelestialBody.Kind.STAR)
+                .max(Comparator.comparingDouble(CelestialBody::mass));
     }
 
     /** The bodies in {@code level}'s dimension, ready for {@link #acceleration}. Empty outside space dimensions. */

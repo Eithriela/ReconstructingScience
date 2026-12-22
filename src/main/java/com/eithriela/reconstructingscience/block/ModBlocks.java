@@ -44,7 +44,8 @@ public class ModBlocks {
             () -> new Block(BlockBehaviour.Properties.of()
                     .strength(4f).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE_BRICKS)));
 
-    // Has no world generation. Titanium comes from space ore veins (with Create: Ore Excavation).
+    // Generates only in blackstone asteroids (space/asteroid). Titanium also comes from space ore veins (with Create:
+    // Ore Excavation).
     public static final DeferredBlock<Block> TITANIUM_ORE = registerBlock("titanium_ore",
             () -> new Block(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM)
@@ -54,6 +55,11 @@ public class ModBlocks {
             () -> new Block(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL).instrument(NoteBlockInstrument.IRON_XYLOPHONE)
                     .strength(5f, 6f).requiresCorrectToolForDrops().sound(SoundType.METAL)));
+
+    public static final DeferredBlock<Block> RAW_TITANIUM_BLOCK = registerBlock("raw_titanium_block",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.ICE).instrument(NoteBlockInstrument.BASEDRUM)
+                    .strength(5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
 
     public static final DeferredBlock<FlatscreenMonitorBlock> FLATSCREEN_MONITOR = registerBlock("flatscreen_monitor",
             () -> new FlatscreenMonitorBlock(BlockBehaviour.Properties.of()

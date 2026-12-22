@@ -1,6 +1,7 @@
 package com.eithriela.reconstructingscience.space;
 
 import com.eithriela.reconstructingscience.ReconstructingScience;
+import com.eithriela.reconstructingscience.space.asteroid.AsteroidField;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
@@ -59,6 +60,7 @@ public final class ModSpace {
         NeoForge.EVENT_BUS.register(SpaceTransfers.class);
         NeoForge.EVENT_BUS.register(WarpDrive.class);
         NeoForge.EVENT_BUS.register(SpaceChunkLoader.class);
+        NeoForge.EVENT_BUS.register(AsteroidField.class);
     }
 
     private static void registerDatapackRegistries(DataPackRegistryEvent.NewRegistry event) {

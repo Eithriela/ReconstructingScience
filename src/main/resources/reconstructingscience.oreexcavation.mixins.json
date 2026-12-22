@@ -4,6 +4,7 @@
   "package": "com.eithriela.reconstructingscience.compat.oreexcavation",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "OreVeinGeneratorMixin",
     "VeinRecipeMixin"
   ],
   "injectors": {

@@ -262,10 +262,7 @@ public final class WarpDrive {
      * surface of its most massive star. A system without a star is entered next to its origin.
      */
     static Vector3d arrivalPoint(ServerLevel target) {
-        CelestialBody star = GravityField.bodiesIn(target).stream()
-                .filter(body -> body.kind() == CelestialBody.Kind.STAR)
-                .max(Comparator.comparingDouble(CelestialBody::mass))
-                .orElse(null);
+        CelestialBody star = GravityField.mainStar(GravityField.bodiesIn(target)).orElse(null);
         Vec3 centre = star == null ? Vec3.ZERO : star.position();
         double distance = (star == null ? 0 : star.radius()) + ARRIVAL_DISTANCE;
         if (star == null) {

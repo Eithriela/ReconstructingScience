@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reconstructingscience:raw_titanium_block"
+    }
+  ],
+  "result": {
+    "id": "reconstructingscience:raw_titanium",
+    "count": 9
+  }
+}
