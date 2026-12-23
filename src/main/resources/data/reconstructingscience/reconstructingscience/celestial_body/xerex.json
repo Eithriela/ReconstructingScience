@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:sablemar",
+  "kind": "planet",
+  "mass": 62070092,
+  "radius": 1826,
+  "position": [-425195, -285, -152704],
+  "appearance": {
+    "color": [0.193, 0.086, 0.071],
+    "texture": "reconstructingscience:textures/planet/gas_giant_8.png",
+    "atmosphere": {
+      "height": 143,
+      "density": 1.903,
+      "color": [0.918, 0.293, 0.193]
+    }
+  }
+}

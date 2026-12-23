@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:belisar",
+  "kind": "planet",
+  "mass": 629025,
+  "radius": 330,
+  "position": [-165034, 6374, -54113],
+  "appearance": {
+    "color": [0.532, 0.513, 0.438],
+    "texture": "reconstructingscience:textures/planet/volcanic6.png",
+    "atmosphere": {
+      "height": 40,
+      "density": 2.012,
+      "color": [0.888, 0.753, 0.361]
+    }
+  }
+}

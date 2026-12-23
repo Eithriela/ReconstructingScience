@@ -1,0 +1,35 @@
+{
+  "dimension": "reconstructingscience:sol",
+  "kind": "planet",
+  "mass": 22767203,
+  "radius": 1690,
+  "position": [24823, 427, -858],
+  "appearance": {
+    "color": [0.531, 0.641, 0.695],
+    "texture": "reconstructingscience:textures/planet/gas_giant_17.png",
+    "atmosphere": {
+      "height": 116,
+      "density": 1.996,
+      "color": [0.648, 0.829, 0.93]
+    },
+    "rings": {
+      "inner_radius": 2583,
+      "outer_radius": 3520,
+      "inclination": -77,
+      "tilt_direction": 31,
+      "style": "banded",
+      "color": [0.565, 0.608, 0.6],
+      "outer_color": [0.652, 0.509, 0.467],
+      "color_variation": 0.6,
+      "opacity": 0.61,
+      "bands": 32,
+      "divisions": 5,
+      "gaps": [
+        { "radius": 2787, "width": 37 },
+        { "radius": 3310, "width": 16 }
+      ],
+      "dust": 0.03,
+      "seed": 451680
+    }
+  }
+}

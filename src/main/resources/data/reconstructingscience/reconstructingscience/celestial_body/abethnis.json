@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:solmara",
+  "kind": "planet",
+  "mass": 7925203,
+  "radius": 891,
+  "position": [-20905, -465, 18734],
+  "appearance": {
+    "color": [0.004, 0.434, 0.656],
+    "texture": "reconstructingscience:textures/planet/ocean2.png",
+    "atmosphere": {
+      "height": 145,
+      "density": 1.108,
+      "color": [0.163, 0.477, 0.999]
+    },
+    "clouds": {
+      "altitude": 32,
+      "thickness": 42,
+      "coverage": 1.378,
+      "scale": 0.661,
+      "speed": 8.091
+    }
+  }
+}

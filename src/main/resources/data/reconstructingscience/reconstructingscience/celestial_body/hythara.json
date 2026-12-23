@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:hythara",
+  "kind": "star",
+  "mass": 139064484,
+  "radius": 824,
+  "position": [0, 0, 0],
+  "luminosity": 0.2,
+  "appearance": {
+    "color": [1, 0.761, 0.548],
+    "brightness": 0.893
+  }
+}

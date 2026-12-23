@@ -1,0 +1,33 @@
+{
+  "dimension": "reconstructingscience:meridia",
+  "kind": "star",
+  "mass": 313115670,
+  "radius": 1866,
+  "position": [0, 0, 0],
+  "luminosity": 3.44,
+  "appearance": {
+    "color": [0.969, 0.96, 0.97],
+    "brightness": 1.091,
+    "nebula": {
+      "style": "veil",
+      "radius": 288900,
+      "inner_radius": 16640,
+      "density": 0.48,
+      "haze": 0.32,
+      "turbulence": 0.37,
+      "structure_scale": 1.06,
+      "colors": [
+        [0.474, 0.675, 0.891],
+        [0.524, 0.189, 0.905],
+        [0.875, 0.423, 0.686],
+        [0.893, 0.594, 0.423]
+      ],
+      "glow": 0.06,
+      "shadow_strength": 0.46,
+      "inclination": -54,
+      "tilt_direction": 157,
+      "rotation_speed": -0.44,
+      "seed": 122734
+    }
+  }
+}

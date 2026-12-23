@@ -1,0 +1,32 @@
+{
+  "dimension": "reconstructingscience:istria",
+  "kind": "star",
+  "mass": 85773377,
+  "radius": 673,
+  "position": [0, 0, 0],
+  "luminosity": 0.0367,
+  "appearance": {
+    "color": [1, 0.692, 0.438],
+    "brightness": 0.792,
+    "nebula": {
+      "style": "remnant",
+      "radius": 24000,
+      "inner_radius": 3270,
+      "density": 0.67,
+      "haze": 0.21,
+      "turbulence": 0.96,
+      "structure_scale": 0.83,
+      "colors": [
+        [0.907, 0.851, 0.388],
+        [0.935, 0.3, 0.262],
+        [0.962, 0.191, 0.792],
+        [0.416, 0.232, 0.711]
+      ],
+      "glow": 1.24,
+      "shadow_strength": 0.53,
+      "inclination": 41,
+      "tilt_direction": 19,
+      "seed": 475646
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:sol",
+  "kind": "planet",
+  "mass": 1121067,
+  "radius": 429,
+  "position": [36669, 375, 23109],
+  "appearance": {
+    "color": [0.654, 0.518, 0.407],
+    "texture": "reconstructingscience:textures/planet/venusian2.png",
+    "atmosphere": {
+      "height": 60,
+      "density": 3.057,
+      "color": [0.703, 0.538, 0.35]
+    }
+  }
+}

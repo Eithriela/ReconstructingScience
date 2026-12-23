@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:marivel",
+  "kind": "star",
+  "mass": 293411895,
+  "radius": 1664,
+  "position": [0, 0, 0],
+  "luminosity": 2.74,
+  "appearance": {
+    "color": [0.984, 0.96, 0.945],
+    "brightness": 1.074
+  }
+}

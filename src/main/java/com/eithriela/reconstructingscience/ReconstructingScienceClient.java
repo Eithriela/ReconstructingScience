@@ -70,6 +70,7 @@ public class ReconstructingScienceClient {
     @SubscribeEvent
     static void registerKeyMappings(RegisterKeyMappingsEvent event) {
         event.register(PilotClient.PILOT_KEY);
+        event.register(PilotClient.STAR_MAP_KEY);
     }
 
     /** The pilot mode target circle, drawn over the crosshair. */

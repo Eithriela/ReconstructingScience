@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:khoranth",
+  "kind": "planet",
+  "mass": 2410250,
+  "radius": 547,
+  "position": [-63930, -3133, -80560],
+  "appearance": {
+    "color": [0.405, 0.462, 0.56],
+    "texture": "reconstructingscience:textures/planet/snowyocean1.png",
+    "atmosphere": {
+      "height": 89,
+      "density": 1.224,
+      "color": [0.28, 0.544, 1]
+    },
+    "clouds": {
+      "altitude": 19,
+      "thickness": 29,
+      "coverage": 1.081,
+      "scale": 0.58,
+      "speed": 4.435
+    }
+  }
+}

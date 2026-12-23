@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:leviane",
+  "kind": "planet",
+  "mass": 511557,
+  "radius": 325,
+  "position": [5530, 242, -6441],
+  "appearance": {
+    "color": [0.461, 0.341, 0.369],
+    "texture": "reconstructingscience:textures/planet/rocky11.png",
+    "atmosphere": {
+      "height": 25,
+      "density": 0.213,
+      "color": [0.805, 0.589, 0.587]
+    }
+  }
+}

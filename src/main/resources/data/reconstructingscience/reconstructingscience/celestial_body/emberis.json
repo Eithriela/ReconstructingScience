@@ -1,0 +1,34 @@
+{
+  "dimension": "reconstructingscience:emberis",
+  "kind": "star",
+  "mass": 311808722,
+  "radius": 1853,
+  "position": [0, 0, 0],
+  "luminosity": 3.39,
+  "appearance": {
+    "color": [0.971, 0.96, 0.967],
+    "brightness": 1.09,
+    "nebula": {
+      "style": "accretion_disc",
+      "radius": 184500,
+      "inner_radius": 23270,
+      "density": 1.21,
+      "haze": 0.27,
+      "turbulence": 0.55,
+      "structure_scale": 0.73,
+      "colors": [
+        [0.892, 0.158, 0.428],
+        [0.238, 0.285, 0.999],
+        [0.24, 0.893, 0.399]
+      ],
+      "glow": 0.25,
+      "shadow_strength": 0.11,
+      "inclination": 4,
+      "tilt_direction": 128,
+      "rotation_speed": -0.95,
+      "arms": 6,
+      "planet_gaps": 1.4,
+      "seed": 405737
+    }
+  }
+}

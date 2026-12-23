@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:leviane",
+  "kind": "star",
+  "mass": 58890921,
+  "radius": 574,
+  "position": [0, 0, 0],
+  "luminosity": 0.00981,
+  "appearance": {
+    "color": [1, 0.629, 0.366],
+    "brightness": 0.722
+  }
+}

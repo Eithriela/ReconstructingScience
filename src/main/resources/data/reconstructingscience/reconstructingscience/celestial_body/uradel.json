@@ -1,0 +1,32 @@
+{
+  "dimension": "reconstructingscience:uradel",
+  "kind": "star",
+  "mass": 182792669,
+  "radius": 925,
+  "position": [0, 0, 0],
+  "luminosity": 0.522,
+  "appearance": {
+    "color": [1, 0.856, 0.698],
+    "brightness": 0.955,
+    "nebula": {
+      "style": "veil",
+      "radius": 57500,
+      "inner_radius": 3020,
+      "density": 1.06,
+      "haze": 0.35,
+      "turbulence": 0.34,
+      "structure_scale": 1.57,
+      "colors": [
+        [0.712, 0.99, 0.377],
+        [0.39, 0.876, 0.461],
+        [0.155, 0.949, 0.822],
+        [0.343, 0.534, 0.753]
+      ],
+      "glow": 0.03,
+      "shadow_strength": 0.64,
+      "inclination": 43,
+      "tilt_direction": 77,
+      "seed": 918647
+    }
+  }
+}

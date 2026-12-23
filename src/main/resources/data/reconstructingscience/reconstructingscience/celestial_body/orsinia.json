@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:orsinia",
+  "kind": "star",
+  "mass": 209760270,
+  "radius": 980,
+  "position": [0, 0, 0],
+  "luminosity": 0.846,
+  "appearance": {
+    "color": [1, 0.901, 0.769],
+    "brightness": 0.988,
+    "nebula": {
+      "style": "ring",
+      "radius": 43900,
+      "inner_radius": 2470,
+      "density": 1.25,
+      "haze": 0.33,
+      "turbulence": 0.32,
+      "structure_scale": 0.63,
+      "colors": [
+        [0.887, 0.218, 0.809],
+        [0.868, 0.174, 0.207],
+        [0.931, 0.784, 0.239]
+      ],
+      "glow": 0.52,
+      "shadow_strength": 0.69,
+      "inclination": 47,
+      "tilt_direction": 355,
+      "seed": 522272
+    }
+  }
+}

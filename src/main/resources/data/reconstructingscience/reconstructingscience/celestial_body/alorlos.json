@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:maelstra",
+  "kind": "planet",
+  "mass": 2461062,
+  "radius": 548,
+  "position": [3309, -677, -18509],
+  "appearance": {
+    "color": [0.532, 0.513, 0.438],
+    "texture": "reconstructingscience:textures/planet/volcanic6.png",
+    "atmosphere": {
+      "height": 61,
+      "density": 1.648,
+      "color": [0.878, 0.775, 0.337]
+    }
+  }
+}

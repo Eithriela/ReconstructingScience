@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:drusilla",
+  "kind": "planet",
+  "mass": 3208340,
+  "radius": 620,
+  "position": [-52560, 18410, -489822],
+  "appearance": {
+    "color": [0.405, 0.462, 0.56],
+    "texture": "reconstructingscience:textures/planet/snowyocean1.png",
+    "atmosphere": {
+      "height": 98,
+      "density": 1.028,
+      "color": [0.299, 0.547, 1]
+    },
+    "clouds": {
+      "altitude": 19,
+      "thickness": 39,
+      "coverage": 0.712,
+      "scale": 0.605,
+      "speed": 3.02
+    }
+  }
+}

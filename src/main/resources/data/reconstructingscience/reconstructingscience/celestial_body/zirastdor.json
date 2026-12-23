@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:olwynn",
+  "kind": "planet",
+  "mass": 4352884,
+  "radius": 737,
+  "position": [-183456, 3293, -43232],
+  "appearance": {
+    "color": [0.794, 0.907, 0.95],
+    "texture": "reconstructingscience:textures/planet/icy3.png",
+    "atmosphere": {
+      "height": 59,
+      "density": 0.148,
+      "color": [0.63, 0.806, 0.951]
+    }
+  }
+}

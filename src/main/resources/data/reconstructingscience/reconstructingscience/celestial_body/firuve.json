@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:uradel",
+  "kind": "planet",
+  "mass": 9258072,
+  "radius": 902,
+  "position": [1860, -123, 24705],
+  "appearance": {
+    "color": [0.227, 0.287, 0.237],
+    "texture": "reconstructingscience:textures/planet/swamp2.png",
+    "atmosphere": {
+      "height": 134,
+      "density": 0.972,
+      "color": [0.465, 0.688, 0.942]
+    },
+    "clouds": {
+      "altitude": 34,
+      "thickness": 21,
+      "coverage": 1.296,
+      "scale": 0.842,
+      "speed": 7.304
+    }
+  }
+}

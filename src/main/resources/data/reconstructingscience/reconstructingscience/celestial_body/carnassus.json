@@ -1,0 +1,32 @@
+{
+  "dimension": "reconstructingscience:carnassus",
+  "kind": "star",
+  "mass": 259810586,
+  "radius": 1342,
+  "position": [0, 0, 0],
+  "luminosity": 1.79,
+  "appearance": {
+    "color": [1, 0.946, 0.877],
+    "brightness": 1.042,
+    "nebula": {
+      "style": "veil",
+      "radius": 92800,
+      "inner_radius": 6470,
+      "density": 0.74,
+      "haze": 0.24,
+      "turbulence": 0.38,
+      "structure_scale": 1.17,
+      "colors": [
+        [0.398, 0.449, 0.893],
+        [0.734, 0.354, 0.937],
+        [0.986, 0.458, 0.773],
+        [0.752, 0.452, 0.396]
+      ],
+      "glow": 0.04,
+      "shadow_strength": 0.74,
+      "inclination": -15,
+      "tilt_direction": 72,
+      "seed": 149670
+    }
+  }
+}

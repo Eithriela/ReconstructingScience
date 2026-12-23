@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:xanthe",
+  "kind": "planet",
+  "mass": 3433685,
+  "radius": 635,
+  "position": [-188841, -1503, -5952],
+  "appearance": {
+    "color": [0.261, 0.309, 0.298],
+    "texture": "reconstructingscience:textures/planet/alpine.png",
+    "atmosphere": {
+      "height": 102,
+      "density": 1.347,
+      "color": [0.332, 0.537, 1]
+    },
+    "clouds": {
+      "altitude": 26,
+      "thickness": 22,
+      "coverage": 0.742,
+      "scale": 0.468,
+      "speed": 8.195
+    }
+  }
+}

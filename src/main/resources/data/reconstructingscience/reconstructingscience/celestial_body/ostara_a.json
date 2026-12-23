@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:ostara",
+  "kind": "star",
+  "mass": 264671575,
+  "radius": 1387,
+  "position": [0, 0, 0],
+  "luminosity": 1.91,
+  "appearance": {
+    "color": [1, 0.949, 0.886],
+    "brightness": 1.047
+  }
+}

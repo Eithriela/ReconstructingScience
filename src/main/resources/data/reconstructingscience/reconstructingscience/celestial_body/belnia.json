@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:nerisa",
+  "kind": "planet",
+  "mass": 3786555,
+  "radius": 691,
+  "position": [-15107, -1175, -23912],
+  "appearance": {
+    "color": [0.261, 0.309, 0.298],
+    "texture": "reconstructingscience:textures/planet/alpine.png",
+    "atmosphere": {
+      "height": 112,
+      "density": 1.03,
+      "color": [0.326, 0.566, 0.991]
+    },
+    "clouds": {
+      "altitude": 23,
+      "thickness": 40,
+      "coverage": 0.978,
+      "scale": 0.454,
+      "speed": 9.591
+    }
+  }
+}

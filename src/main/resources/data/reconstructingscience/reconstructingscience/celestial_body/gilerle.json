@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:calyptra",
+  "kind": "planet",
+  "mass": 2097499,
+  "radius": 536,
+  "position": [-26550, 1140, 6043],
+  "appearance": {
+    "color": [0.326, 0.322, 0.389],
+    "texture": "reconstructingscience:textures/planet/rocky3.png",
+    "atmosphere": {
+      "height": 52,
+      "density": 0.333,
+      "color": [0.671, 0.633, 0.773]
+    }
+  }
+}

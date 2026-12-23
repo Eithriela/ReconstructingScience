@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:tavaris",
+  "kind": "star",
+  "mass": 186679888,
+  "radius": 933,
+  "position": [0, 0, 0],
+  "luminosity": 0.562,
+  "appearance": {
+    "color": [1, 0.862, 0.708],
+    "brightness": 0.96
+  }
+}

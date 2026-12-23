@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:zarethis",
+  "kind": "planet",
+  "mass": 2382378,
+  "radius": 570,
+  "position": [-7258, -91, -5056],
+  "appearance": {
+    "color": [0.343, 0.328, 0.312],
+    "texture": "reconstructingscience:textures/planet/rocky18.png",
+    "atmosphere": {
+      "height": 50,
+      "density": 0.291,
+      "color": [0.778, 0.754, 0.709]
+    }
+  }
+}

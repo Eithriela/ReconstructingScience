@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:wendara",
+  "kind": "planet",
+  "mass": 4353730,
+  "radius": 723,
+  "position": [41657, -3024, 91618],
+  "appearance": {
+    "color": [0.847, 0.656, 0.807],
+    "texture": "reconstructingscience:textures/planet/rocky9.png",
+    "atmosphere": {
+      "height": 59,
+      "density": 0.301,
+      "color": [0.788, 0.593, 0.72]
+    }
+  }
+}

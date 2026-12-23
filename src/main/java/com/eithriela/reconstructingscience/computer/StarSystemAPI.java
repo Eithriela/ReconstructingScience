@@ -25,7 +25,6 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 /**
  * The {@code starsystem} Lua API, available on every computer, turtle and pocket computer.
@@ -61,17 +60,18 @@ public final class StarSystemAPI implements ILuaAPI {
      */
     @LuaFunction(mainThread = true)
     public final List<Map<String, Object>> getBodies() {
-        List<Map<String, Object>> result = new ArrayList<>();
         ServerLevel level = computer.getLevel();
-        if (level == null) return result;
+        if (level == null) return List.of();
+        return ModSpace.starSystemOf(level).map(system -> bodiesOf(level, system)).orElse(List.of());
+    }
 
+    /** The celestial bodies of a star system as Lua tables: each body's JSON file, plus an {@code id} key. */
+    public static List<Map<String, Object>> bodiesOf(ServerLevel level, ResourceKey<Level> system) {
+        List<Map<String, Object>> result = new ArrayList<>();
         Registry<CelestialBody> bodies = level.registryAccess().registryOrThrow(ModSpace.CELESTIAL_BODY);
-        Optional<ResourceKey<Level>> system = starSystemOf(level, bodies);
-        if (system.isEmpty()) return result;
-
         for (var entry : bodies.entrySet()) {
             CelestialBody body = entry.getValue();
-            if (!body.dimension().equals(system.get())) continue;
+            if (!body.dimension().equals(system)) continue;
 
             ResourceLocation id = entry.getKey().location();
             JsonObject json = readJson(level, id, body);
@@ -81,14 +81,6 @@ public final class StarSystemAPI implements ILuaAPI {
             result.add(table);
         }
         return result;
-    }
-
-    private static Optional<ResourceKey<Level>> starSystemOf(ServerLevel level, Registry<CelestialBody> bodies) {
-        if (ModSpace.isSpace(level)) return Optional.of(level.dimension());
-        return bodies.stream()
-                .filter(body -> body.surface().map(s -> s.dimension().equals(level.dimension())).orElse(false))
-                .map(CelestialBody::dimension)
-                .findFirst();
     }
 
     /**

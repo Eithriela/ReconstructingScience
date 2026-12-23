@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:valdris",
+  "kind": "planet",
+  "mass": 4910212,
+  "radius": 732,
+  "position": [23044, 375, 49378],
+  "appearance": {
+    "color": [0.554, 0.645, 0.512],
+    "texture": "reconstructingscience:textures/planet/terrestrial9.png",
+    "atmosphere": {
+      "height": 116,
+      "density": 1.166,
+      "color": [0.258, 0.484, 0.982]
+    },
+    "clouds": {
+      "altitude": 26,
+      "thickness": 34,
+      "coverage": 0.997,
+      "scale": 0.806,
+      "speed": 5.699
+    }
+  }
+}

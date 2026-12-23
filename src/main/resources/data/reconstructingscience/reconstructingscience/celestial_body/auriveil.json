@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:auriveil",
+  "kind": "star",
+  "mass": 215562564,
+  "radius": 991,
+  "position": [0, 0, 0],
+  "luminosity": 0.931,
+  "appearance": {
+    "color": [1, 0.911, 0.785],
+    "brightness": 0.995
+  }
+}

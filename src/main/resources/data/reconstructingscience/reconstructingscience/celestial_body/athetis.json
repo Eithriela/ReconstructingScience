@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:xanthe",
+  "kind": "planet",
+  "mass": 4539112,
+  "radius": 691,
+  "position": [-21878, -435, 29930],
+  "appearance": {
+    "color": [0.762, 0.428, 0.267],
+    "texture": "reconstructingscience:textures/planet/volcanic4.png",
+    "atmosphere": {
+      "height": 78,
+      "density": 2.095,
+      "color": [0.88, 0.388, 0.142]
+    }
+  }
+}

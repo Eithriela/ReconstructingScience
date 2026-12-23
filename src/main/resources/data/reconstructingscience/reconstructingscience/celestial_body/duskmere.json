@@ -1,0 +1,32 @@
+{
+  "dimension": "reconstructingscience:duskmere",
+  "kind": "star",
+  "mass": 73354777,
+  "radius": 630,
+  "position": [0, 0, 0],
+  "luminosity": 0.0212,
+  "appearance": {
+    "color": [1, 0.68, 0.42],
+    "brightness": 0.762,
+    "nebula": {
+      "style": "bipolar",
+      "radius": 18000,
+      "inner_radius": 1450,
+      "density": 0.52,
+      "haze": 0.31,
+      "turbulence": 0.44,
+      "structure_scale": 1.45,
+      "colors": [
+        [0.221, 0.678, 0.907],
+        [0.323, 0.942, 0.777],
+        [0.3, 0.878, 0.378]
+      ],
+      "glow": 0.31,
+      "shadow_strength": 0.39,
+      "inclination": 58,
+      "tilt_direction": 269,
+      "rotation_speed": -0.37,
+      "seed": 734542
+    }
+  }
+}

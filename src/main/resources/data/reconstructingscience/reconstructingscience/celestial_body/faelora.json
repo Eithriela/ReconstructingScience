@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:faelora",
+  "kind": "star",
+  "mass": 300535036,
+  "radius": 1736,
+  "position": [0, 0, 0],
+  "luminosity": 2.98,
+  "appearance": {
+    "color": [0.98, 0.96, 0.951],
+    "brightness": 1.08
+  }
+}

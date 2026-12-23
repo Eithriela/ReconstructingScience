@@ -1,0 +1,35 @@
+{
+  "dimension": "reconstructingscience:ashkelon",
+  "kind": "planet",
+  "mass": 19442320,
+  "radius": 1520,
+  "position": [29750, 1947, -76099],
+  "appearance": {
+    "color": [0.214, 0.342, 0.439],
+    "texture": "reconstructingscience:textures/planet/gas_giant_19.png",
+    "atmosphere": {
+      "height": 129,
+      "density": 2.075,
+      "color": [0.329, 0.647, 0.916]
+    },
+    "rings": {
+      "inner_radius": 2584,
+      "outer_radius": 4630,
+      "inclination": 60,
+      "tilt_direction": 84,
+      "style": "banded",
+      "color": [0.702, 0.655, 0.824],
+      "outer_color": [0.71, 0.604, 0.562],
+      "color_variation": 0.22,
+      "opacity": 0.83,
+      "bands": 31,
+      "divisions": 2,
+      "gaps": [
+        { "radius": 3496, "width": 89 },
+        { "radius": 4043, "width": 97 }
+      ],
+      "dust": 0.02,
+      "seed": 92815
+    }
+  }
+}

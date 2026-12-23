@@ -1,6 +1,7 @@
 package com.eithriela.reconstructingscience.network;
 
 import com.eithriela.reconstructingscience.ReconstructingScience;
+import com.eithriela.reconstructingscience.block.control.ControlTerminalBlockEntity;
 import com.eithriela.reconstructingscience.block.warp.WarpCoreBlockEntity;
 import com.eithriela.reconstructingscience.control.ThrusterDriver;
 import com.eithriela.reconstructingscience.space.ModSpace;
@@ -25,7 +26,7 @@ public record WarpCoreSelectPayload(BlockPos pos, ResourceLocation system) imple
             ResourceLocation.STREAM_CODEC, WarpCoreSelectPayload::system,
             WarpCoreSelectPayload::new);
 
-    /** How far from the Warp Core the GUI keeps working, in blocks. */
+    /** How far from the Warp Core the GUI keeps working, in blocks, when it was not opened from the Control Seat. */
     private static final double MAX_DISTANCE = 10;
 
     @Override
@@ -33,14 +34,20 @@ public record WarpCoreSelectPayload(BlockPos pos, ResourceLocation system) imple
         return TYPE;
     }
 
+    /** Whether the player is close enough to the Warp Core, or sits in the Control Seat linked to it. */
+    private static boolean canUse(ServerPlayer player, WarpCoreBlockEntity core) {
+        ControlTerminalBlockEntity terminal = PilotTogglePayload.seatedTerminal(player);
+        if (terminal != null && terminal.getWarpCore() == core) return true;
+        // The core may be on a ship, whose blocks are stored far from where the ship really is.
+        BlockPos pos = core.getBlockPos();
+        return Sable.HELPER.distanceSquaredWithSubLevels(player.level(), player.getEyePosition(),
+                pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= MAX_DISTANCE * MAX_DISTANCE;
+    }
+
     static void handle(WarpCoreSelectPayload payload, IPayloadContext context) {
         if (!(context.player() instanceof ServerPlayer player)) return;
-        BlockPos pos = payload.pos();
-        // The core may be on a ship, whose blocks are stored far from where the ship really is.
-        double distanceSquared = Sable.HELPER.distanceSquaredWithSubLevels(player.level(), player.getEyePosition(),
-                pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5);
-        if (distanceSquared > MAX_DISTANCE * MAX_DISTANCE) return;
-        if (!(ThrusterDriver.blockEntityAt(player.level(), pos) instanceof WarpCoreBlockEntity core)) return;
+        if (!(ThrusterDriver.blockEntityAt(player.level(), payload.pos()) instanceof WarpCoreBlockEntity core)) return;
+        if (!canUse(player, core)) return;
         ResourceKey<Level> system = ResourceKey.create(Registries.DIMENSION, payload.system());
         ServerLevel target = player.server.getLevel(system);
         if (target == null || !ModSpace.isSpace(target)) return;

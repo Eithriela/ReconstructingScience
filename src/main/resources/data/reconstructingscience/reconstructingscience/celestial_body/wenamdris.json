@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:seraphel",
+  "kind": "planet",
+  "mass": 17425587,
+  "radius": 1672,
+  "position": [15600, -903, 9843],
+  "appearance": {
+    "color": [0.124, 0.642, 0.694],
+    "texture": "reconstructingscience:textures/planet/gas_giant_37.png",
+    "atmosphere": {
+      "height": 144,
+      "density": 2.123,
+      "color": [0.169, 0.839, 0.924]
+    }
+  }
+}

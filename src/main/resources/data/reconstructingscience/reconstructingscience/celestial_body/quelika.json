@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:kestrane",
+  "kind": "planet",
+  "mass": 3481482,
+  "radius": 631,
+  "position": [-7312, 1031, -92996],
+  "appearance": {
+    "color": [0.514, 0.47, 0.411],
+    "texture": "reconstructingscience:textures/planet/rocky19.png",
+    "atmosphere": {
+      "height": 58,
+      "density": 0.213,
+      "color": [0.775, 0.695, 0.605]
+    }
+  }
+}

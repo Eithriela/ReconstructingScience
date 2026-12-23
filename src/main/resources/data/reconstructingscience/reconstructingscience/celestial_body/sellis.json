@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:istria",
+  "kind": "planet",
+  "mass": 2801350,
+  "radius": 596,
+  "position": [4521, -344, -5078],
+  "appearance": {
+    "color": [0.44, 0.37, 0.293],
+    "texture": "reconstructingscience:textures/planet/rocky16.png",
+    "atmosphere": {
+      "height": 50,
+      "density": 0.268,
+      "color": [0.794, 0.665, 0.468]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:ondara",
+  "kind": "planet",
+  "mass": 9983767,
+  "radius": 989,
+  "position": [14896, -81, -9967],
+  "appearance": {
+    "color": [0.114, 0.092, 0.12],
+    "texture": "reconstructingscience:textures/planet/rocky2.png",
+    "atmosphere": {
+      "height": 80,
+      "density": 0.123,
+      "color": [0.744, 0.601, 0.736]
+    }
+  }
+}

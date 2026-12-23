@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:cynareth",
+  "kind": "planet",
+  "mass": 26020027,
+  "radius": 1613,
+  "position": [-34485, 579, 5255],
+  "appearance": {
+    "color": [0.549, 0.558, 0.606],
+    "texture": "reconstructingscience:textures/planet/gas_giant_5.png",
+    "atmosphere": {
+      "height": 119,
+      "density": 1.693,
+      "color": [0.808, 0.801, 0.903]
+    },
+    "rings": {
+      "inner_radius": 2663,
+      "outer_radius": 5242,
+      "inclination": 48,
+      "tilt_direction": 163,
+      "style": "diffuse",
+      "color": [0.716, 0.667, 0.8],
+      "outer_color": [0.498, 0.504, 0.53],
+      "color_variation": 0.53,
+      "opacity": 0.35,
+      "bands": 5,
+      "divisions": 0,
+      "dust": 0.65,
+      "seed": 635117
+    }
+  }
+}

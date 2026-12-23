@@ -1,0 +1,94 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "tag": "c:storage_blocks/titanium"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "reconstructingscience:upgrade_casing"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_upgrade_casing"
+        },
+        {
+          "item": "reconstructingscience:compressed_stabilised_metallic_hydrogen"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_upgrade_casing"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_upgrade_casing"
+        },
+        {
+          "item": "reconstructingscience:flight_data_processing_unit"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_upgrade_casing"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_upgrade_casing"
+        },
+        {
+          "item": "reconstructingscience:solar_panel"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_upgrade_casing"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_upgrade_casing"
+        },
+        {
+          "item": "create:smart_fluid_pipe"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_upgrade_casing"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_upgrade_casing"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_upgrade_casing"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "reconstructingscience:unfinished_upgrade_casing"
+  }
+}

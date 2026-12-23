@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:calyptra",
+  "kind": "planet",
+  "mass": 1581061,
+  "radius": 492,
+  "position": [17680, -233, 1601],
+  "appearance": {
+    "color": [0.469, 0.317, 0.266],
+    "texture": "reconstructingscience:textures/planet/volcanic3.png",
+    "atmosphere": {
+      "height": 62,
+      "density": 2.003,
+      "color": [0.87, 0.495, 0.295]
+    }
+  }
+}

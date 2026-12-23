@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:carnassus",
+  "kind": "planet",
+  "mass": 3828140,
+  "radius": 690,
+  "position": [-26688, -31, 2440],
+  "appearance": {
+    "color": [0.507, 0.252, 0.075],
+    "texture": "reconstructingscience:textures/planet/venusian1.png",
+    "atmosphere": {
+      "height": 89,
+      "density": 2.798,
+      "color": [0.71, 0.348, 0.13]
+    }
+  }
+}

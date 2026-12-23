@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:skarholm",
+  "kind": "planet",
+  "mass": 1084723,
+  "radius": 409,
+  "position": [11688, -511, -5590],
+  "appearance": {
+    "color": [0.507, 0.252, 0.075],
+    "texture": "reconstructingscience:textures/planet/venusian1.png",
+    "atmosphere": {
+      "height": 53,
+      "density": 3.81,
+      "color": [0.691, 0.331, 0.157]
+    }
+  }
+}

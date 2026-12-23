@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:tarkhan",
+  "kind": "star",
+  "mass": 142708307,
+  "radius": 833,
+  "position": [0, 0, 0],
+  "luminosity": 0.219,
+  "appearance": {
+    "color": [1, 0.771, 0.564],
+    "brightness": 0.899,
+    "nebula": {
+      "style": "bubble",
+      "radius": 53300,
+      "inner_radius": 8510,
+      "density": 0.57,
+      "haze": 0.12,
+      "turbulence": 0.67,
+      "structure_scale": 1.11,
+      "colors": [
+        [0.331, 0.205, 0.899],
+        [0.704, 0.256, 0.892],
+        [0.876, 0.287, 0.741]
+      ],
+      "glow": 0.19,
+      "shadow_strength": 0.55,
+      "inclination": 5,
+      "tilt_direction": 342,
+      "seed": 818146
+    }
+  }
+}

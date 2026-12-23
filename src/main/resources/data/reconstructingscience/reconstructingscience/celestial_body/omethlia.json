@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:auriveil",
+  "kind": "planet",
+  "mass": 4536505,
+  "radius": 754,
+  "position": [7704, -1031, -38345],
+  "appearance": {
+    "color": [0.173, 0.392, 0.421],
+    "texture": "reconstructingscience:textures/planet/terrestrial3.png",
+    "atmosphere": {
+      "height": 110,
+      "density": 1.276,
+      "color": [0.182, 0.459, 0.977]
+    },
+    "clouds": {
+      "altitude": 23,
+      "thickness": 23,
+      "coverage": 0.981,
+      "scale": 0.854,
+      "speed": 6.617
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:sablemar",
+  "kind": "planet",
+  "mass": 11594413,
+  "radius": 1000,
+  "position": [224341, 7465, 32303],
+  "appearance": {
+    "color": [0.343, 0.4, 0.237],
+    "texture": "reconstructingscience:textures/planet/savannah.png",
+    "atmosphere": {
+      "height": 150,
+      "density": 1.231,
+      "color": [0.292, 0.535, 0.916]
+    },
+    "clouds": {
+      "altitude": 31,
+      "thickness": 23,
+      "coverage": 0.668,
+      "scale": 0.873,
+      "speed": -9.125
+    }
+  }
+}

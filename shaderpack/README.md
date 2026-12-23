@@ -1,7 +1,7 @@
 # Space shader for Complementary Unbound + Euphoria Patches
 
 `rs-space.patch` turns a copy of **Complementary Unbound r5.10.1 + Euphoria Patches 1.11.7** into a pack that draws
-the `reconstructingscience:space` dimension properly, and gives the Overworld a Karman line:
+the space dimensions (star systems such as `reconstructingscience:sol`) properly, and gives the Overworld a Karman line:
 
 - One black night sky all around, with no horizon. Two skybox styles, set by **Atmosphere > Space Skybox Style**
   (`RS_SKYBOX_STYLE`): **Complementary** (default), Unbound's stars and Milky Way (night nebula), or **Solas**, the stars
@@ -54,7 +54,7 @@ Edited files:
 
 | File | Change |
 | --- | --- |
-| `shaders/dimension.properties` | `dimension.world_rs_space = reconstructingscience:space reconstructingscience:proximacentauri`: every star system dimension. The r5.9.3 patch also lists `reconstructingscience:terunus`. A new star system has to be added here too, or Iris draws it with the Overworld (`world0`) shaders |
+| `shaders/dimension.properties` | `dimension.world_rs_space = ...`: every star system dimension. The r5.9.3 patch lists all 100 systems in `star_map.json`. The r5.10.1 patch still lists only `space` and `proximacentauri`, which no longer exist, so it draws no current system. A new star system has to be added here too, or Iris draws it with the Overworld (`world0`) shaders |
 | `shaders/shaders.properties` | `customTexture.rsCelestialData` and `customTexture.rsPlanetAtlas` (the mod's dynamic textures), `customTexture.rsMilkyWay` (the Solas Milky Way), `RS_SKYBOX_STYLE` in the Atmosphere screen, and `program.world_rs_space/...enabled=false` next to every `program.world_space/...` toggle |
 | `shaders/lib/util/commonFunctions.glsl` | In `RS_SPACE`: includes `celestialData.glsl`, makes `GetSunVector()` point at the star, and defines `RS_SDOTU` |
 | `shaders/program/*.glsl`, `photonics/shader_interface.glsl`, `lib/voxelization/lightVoxelization.glsl` | `SdotU = RS_SDOTU(dot(sunVec, upVec))`, so in space it's always noon and the star never dims to a sunset near the horizon |

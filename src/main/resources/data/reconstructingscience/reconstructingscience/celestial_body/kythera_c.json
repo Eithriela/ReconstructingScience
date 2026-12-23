@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:kythera",
+  "kind": "star",
+  "mass": 119937106,
+  "radius": 775,
+  "position": [296097, 13520, -68544],
+  "luminosity": 0.119,
+  "appearance": {
+    "color": [1, 0.736, 0.509],
+    "brightness": 0.861
+  }
+}

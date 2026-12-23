@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:hythara",
+  "kind": "planet",
+  "mass": 1066431,
+  "radius": 404,
+  "position": [8801, 519, -5158],
+  "appearance": {
+    "color": [0.426, 0.176, 0.132],
+    "texture": "reconstructingscience:textures/planet/volcanic5.png",
+    "atmosphere": {
+      "height": 54,
+      "density": 1.112,
+      "color": [0.839, 0.268, 0.092]
+    }
+  }
+}

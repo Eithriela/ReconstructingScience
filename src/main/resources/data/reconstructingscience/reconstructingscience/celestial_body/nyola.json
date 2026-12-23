@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:voltane",
+  "kind": "planet",
+  "mass": 389619,
+  "radius": 300,
+  "position": [-7849, -101, -5183],
+  "appearance": {
+    "color": [0.343, 0.328, 0.312],
+    "texture": "reconstructingscience:textures/planet/rocky18.png",
+    "atmosphere": {
+      "height": 23,
+      "density": 0.176,
+      "color": [0.763, 0.721, 0.684]
+    }
+  }
+}

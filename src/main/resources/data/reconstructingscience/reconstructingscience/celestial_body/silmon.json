@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:thessaly",
+  "kind": "planet",
+  "mass": 16139787,
+  "radius": 1557,
+  "position": [-760492, 7344, -528135],
+  "appearance": {
+    "color": [0.439, 0.407, 0.53],
+    "texture": "reconstructingscience:textures/planet/gas_giant_23.png",
+    "atmosphere": {
+      "height": 121,
+      "density": 1.812,
+      "color": [0.722, 0.632, 0.901]
+    },
+    "rings": {
+      "inner_radius": 2004,
+      "outer_radius": 3730,
+      "inclination": 32,
+      "tilt_direction": 98,
+      "style": "banded",
+      "color": [0.584, 0.529, 0.634],
+      "outer_color": [0.85, 0.829, 0.812],
+      "color_variation": 0.4,
+      "opacity": 0.7,
+      "bands": 24,
+      "divisions": 2,
+      "dust": 0.09,
+      "seed": 550232
+    }
+  }
+}

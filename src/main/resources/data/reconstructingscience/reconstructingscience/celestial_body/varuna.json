@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:varuna",
+  "kind": "star",
+  "mass": 73057427,
+  "radius": 629,
+  "position": [0, 0, 0],
+  "luminosity": 0.0209,
+  "appearance": {
+    "color": [1, 0.679, 0.418],
+    "brightness": 0.762
+  }
+}

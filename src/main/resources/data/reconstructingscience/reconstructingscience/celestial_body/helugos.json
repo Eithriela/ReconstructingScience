@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:naeron",
+  "kind": "planet",
+  "mass": 1461489,
+  "radius": 489,
+  "position": [-52260, -252, -8201],
+  "appearance": {
+    "color": [0.356, 0.372, 0.381],
+    "texture": "reconstructingscience:textures/planet/rocky6.png",
+    "atmosphere": {
+      "height": 45,
+      "density": 0.124,
+      "color": [0.742, 0.766, 0.771]
+    }
+  }
+}

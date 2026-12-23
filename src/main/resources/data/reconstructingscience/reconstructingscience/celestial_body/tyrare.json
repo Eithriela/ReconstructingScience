@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:phaedra",
+  "kind": "planet",
+  "mass": 14810836,
+  "radius": 1764,
+  "position": [-19986, -605, 21535],
+  "appearance": {
+    "color": [0.531, 0.641, 0.695],
+    "texture": "reconstructingscience:textures/planet/gas_giant_17.png",
+    "atmosphere": {
+      "height": 147,
+      "density": 1.781,
+      "color": [0.666, 0.815, 0.896]
+    }
+  }
+}

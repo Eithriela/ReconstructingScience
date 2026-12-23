@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:maelstra",
+  "kind": "planet",
+  "mass": 7641850,
+  "radius": 883,
+  "position": [67678, 825, 48989],
+  "appearance": {
+    "color": [0.509, 0.476, 0.342],
+    "texture": "reconstructingscience:textures/planet/arid1.png",
+    "atmosphere": {
+      "height": 93,
+      "density": 0.732,
+      "color": [0.857, 0.725, 0.44]
+    }
+  }
+}

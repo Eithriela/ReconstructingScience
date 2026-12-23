@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:ashkelon",
+  "kind": "planet",
+  "mass": 8466171,
+  "radius": 903,
+  "position": [-39193, 353, 10564],
+  "appearance": {
+    "color": [0.532, 0.513, 0.438],
+    "texture": "reconstructingscience:textures/planet/volcanic6.png",
+    "atmosphere": {
+      "height": 115,
+      "density": 1.062,
+      "color": [0.87, 0.745, 0.348]
+    }
+  }
+}

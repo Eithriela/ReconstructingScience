@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:nihalis",
+  "kind": "planet",
+  "mass": 682593,
+  "radius": 363,
+  "position": [-11741, -554, 1320],
+  "appearance": {
+    "color": [0.532, 0.513, 0.438],
+    "texture": "reconstructingscience:textures/planet/volcanic6.png",
+    "atmosphere": {
+      "height": 43,
+      "density": 0.941,
+      "color": [0.882, 0.74, 0.326]
+    }
+  }
+}

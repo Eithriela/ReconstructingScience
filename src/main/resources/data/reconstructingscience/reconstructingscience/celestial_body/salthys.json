@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:wendara",
+  "kind": "planet",
+  "mass": 4360928,
+  "radius": 694,
+  "position": [-119979, 3188, -69956],
+  "appearance": {
+    "color": [0.19, 0.39, 0.397],
+    "texture": "reconstructingscience:textures/planet/terrestrial4.png",
+    "atmosphere": {
+      "height": 111,
+      "density": 1.224,
+      "color": [0.19, 0.473, 0.986]
+    },
+    "clouds": {
+      "altitude": 25,
+      "thickness": 46,
+      "coverage": 1.048,
+      "scale": 0.809,
+      "speed": 3.381
+    }
+  }
+}

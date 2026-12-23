@@ -1,0 +1,30 @@
+{
+  "dimension": "reconstructingscience:yvaine",
+  "kind": "planet",
+  "mass": 22166308,
+  "radius": 1555,
+  "position": [-13292, 568, -14882],
+  "appearance": {
+    "color": [0.581, 0.571, 0.578],
+    "texture": "reconstructingscience:textures/planet/gas_giant_4.png",
+    "atmosphere": {
+      "height": 122,
+      "density": 1.748,
+      "color": [0.902, 0.901, 0.919]
+    },
+    "rings": {
+      "inner_radius": 2423,
+      "outer_radius": 3668,
+      "inclination": 81,
+      "tilt_direction": 157,
+      "style": "ringlets",
+      "color": [0.659, 0.67, 0.538],
+      "color_variation": 0.38,
+      "opacity": 0.58,
+      "bands": 4,
+      "divisions": 0,
+      "dust": 0.18,
+      "seed": 587083
+    }
+  }
+}

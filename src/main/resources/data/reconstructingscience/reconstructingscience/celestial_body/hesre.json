@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:istria",
+  "kind": "planet",
+  "mass": 3244063,
+  "radius": 675,
+  "position": [-18664, 970, 6956],
+  "appearance": {
+    "color": [0.682, 0.653, 0.642],
+    "texture": "reconstructingscience:textures/planet/icy6.png",
+    "atmosphere": {
+      "height": 56,
+      "density": 0.25,
+      "color": [0.691, 0.82, 0.905]
+    }
+  }
+}

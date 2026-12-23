@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:gethsane",
+  "kind": "planet",
+  "mass": 1889003,
+  "radius": 532,
+  "position": [75991, 2616, -65397],
+  "appearance": {
+    "color": [0.364, 0.672, 0.984],
+    "texture": "reconstructingscience:textures/planet/ocean1.png",
+    "atmosphere": {
+      "height": 81,
+      "density": 1.22,
+      "color": [0.215, 0.452, 1]
+    },
+    "clouds": {
+      "altitude": 17,
+      "thickness": 18,
+      "coverage": 1.301,
+      "scale": 0.883,
+      "speed": 3.401
+    }
+  }
+}

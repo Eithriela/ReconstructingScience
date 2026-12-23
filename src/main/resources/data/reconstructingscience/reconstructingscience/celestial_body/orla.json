@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:hythara",
+  "kind": "planet",
+  "mass": 3553697,
+  "radius": 652,
+  "position": [3562, -449, 13105],
+  "appearance": {
+    "color": [0.654, 0.518, 0.407],
+    "texture": "reconstructingscience:textures/planet/venusian2.png",
+    "atmosphere": {
+      "height": 88,
+      "density": 3.744,
+      "color": [0.718, 0.556, 0.35]
+    }
+  }
+}

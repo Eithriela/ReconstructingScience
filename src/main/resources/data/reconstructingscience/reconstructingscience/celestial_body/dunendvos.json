@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:xanthe",
+  "kind": "planet",
+  "mass": 4846154,
+  "radius": 714,
+  "position": [-49420, 2428, 3425],
+  "appearance": {
+    "color": [0.648, 0.583, 0.497],
+    "texture": "reconstructingscience:textures/planet/rocky14.png",
+    "atmosphere": {
+      "height": 57,
+      "density": 0.214,
+      "color": [0.793, 0.682, 0.579]
+    }
+  }
+}

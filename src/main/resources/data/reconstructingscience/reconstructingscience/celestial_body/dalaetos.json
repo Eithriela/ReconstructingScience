@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:harrowmont",
+  "kind": "planet",
+  "mass": 34932253,
+  "radius": 2374,
+  "position": [16424, 1951, 58807],
+  "appearance": {
+    "color": [0.48, 0.439, 0.534],
+    "texture": "reconstructingscience:textures/planet/gas_giant_30.png",
+    "atmosphere": {
+      "height": 193,
+      "density": 1.729,
+      "color": [0.817, 0.704, 0.93]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:balarion",
+  "kind": "planet",
+  "mass": 3622284,
+  "radius": 675,
+  "position": [28849, 501, -6156],
+  "appearance": {
+    "color": [0.405, 0.462, 0.56],
+    "texture": "reconstructingscience:textures/planet/snowyocean1.png",
+    "atmosphere": {
+      "height": 102,
+      "density": 1.154,
+      "color": [0.317, 0.547, 1]
+    },
+    "clouds": {
+      "altitude": 21,
+      "thickness": 27,
+      "coverage": 0.97,
+      "scale": 0.507,
+      "speed": 8.359
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:khoranth",
+  "kind": "star",
+  "mass": 150352298,
+  "radius": 852,
+  "position": [-7227, 195, -2603],
+  "luminosity": 0.263,
+  "appearance": {
+    "color": [1, 0.784, 0.584],
+    "brightness": 0.91
+  }
+}

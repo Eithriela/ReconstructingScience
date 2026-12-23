@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:orsinia",
+  "kind": "planet",
+  "mass": 6891951,
+  "radius": 856,
+  "position": [27293, -1276, -23511],
+  "appearance": {
+    "color": [0.407, 0.478, 0.49],
+    "texture": "reconstructingscience:textures/planet/terrestrial5.png",
+    "atmosphere": {
+      "height": 141,
+      "density": 0.911,
+      "color": [0.267, 0.493, 1]
+    },
+    "clouds": {
+      "altitude": 27,
+      "thickness": 23,
+      "coverage": 0.908,
+      "scale": 0.752,
+      "speed": 8.428
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:emberis",
+  "kind": "planet",
+  "mass": 4206313,
+  "radius": 723,
+  "position": [-46712, 2680, -33396],
+  "appearance": {
+    "color": [0.507, 0.252, 0.075],
+    "texture": "reconstructingscience:textures/planet/venusian1.png",
+    "atmosphere": {
+      "height": 91,
+      "density": 3.246,
+      "color": [0.698, 0.369, 0.14]
+    }
+  }
+}

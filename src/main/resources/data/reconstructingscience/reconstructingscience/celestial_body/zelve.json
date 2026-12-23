@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:jorvane",
+  "kind": "planet",
+  "mass": 12202849,
+  "radius": 997,
+  "position": [-27995, 694, -6402],
+  "appearance": {
+    "color": [0.261, 0.309, 0.298],
+    "texture": "reconstructingscience:textures/planet/alpine.png",
+    "atmosphere": {
+      "height": 152,
+      "density": 1.018,
+      "color": [0.329, 0.533, 0.997]
+    },
+    "clouds": {
+      "altitude": 37,
+      "thickness": 20,
+      "coverage": 0.923,
+      "scale": 0.886,
+      "speed": 6.972
+    }
+  }
+}

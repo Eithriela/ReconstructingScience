@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:perenor",
+  "kind": "planet",
+  "mass": 1834596,
+  "radius": 527,
+  "position": [-17969, -1278, -17151],
+  "appearance": {
+    "color": [0.532, 0.513, 0.438],
+    "texture": "reconstructingscience:textures/planet/volcanic6.png",
+    "atmosphere": {
+      "height": 56,
+      "density": 1.759,
+      "color": [0.855, 0.778, 0.351]
+    }
+  }
+}

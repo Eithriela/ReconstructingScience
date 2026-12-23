@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:estheria",
+  "kind": "star",
+  "mass": 349410925,
+  "radius": 2266,
+  "position": [0, 0, 0],
+  "luminosity": 5.05,
+  "appearance": {
+    "color": [0.888, 0.919, 1],
+    "brightness": 1.121
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:balarion",
+  "kind": "planet",
+  "mass": 2057994,
+  "radius": 522,
+  "position": [8087, -798, 14464],
+  "appearance": {
+    "color": [0.343, 0.4, 0.237],
+    "texture": "reconstructingscience:textures/planet/savannah.png",
+    "atmosphere": {
+      "height": 83,
+      "density": 0.948,
+      "color": [0.328, 0.52, 0.939]
+    },
+    "clouds": {
+      "altitude": 19,
+      "thickness": 18,
+      "coverage": 0.664,
+      "scale": 0.763,
+      "speed": 5.5
+    }
+  }
+}

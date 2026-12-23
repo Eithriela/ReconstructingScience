@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:dalmora",
+  "kind": "star",
+  "mass": 206811415,
+  "radius": 974,
+  "position": [0, 0, 0],
+  "luminosity": 0.805,
+  "appearance": {
+    "color": [1, 0.899, 0.767],
+    "brightness": 0.985,
+    "nebula": {
+      "style": "bipolar",
+      "radius": 129200,
+      "inner_radius": 10630,
+      "density": 1.11,
+      "haze": 0.21,
+      "turbulence": 0.5,
+      "structure_scale": 0.67,
+      "colors": [
+        [0.999, 0.209, 0.369],
+        [0.339, 0.443, 0.987],
+        [0.321, 0.945, 0.238]
+      ],
+      "glow": 0.64,
+      "shadow_strength": 0.56,
+      "inclination": -60,
+      "tilt_direction": 256,
+      "seed": 5640
+    }
+  }
+}

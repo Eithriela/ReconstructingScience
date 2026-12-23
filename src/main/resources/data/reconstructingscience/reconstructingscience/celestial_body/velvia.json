@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:duskmere",
+  "kind": "planet",
+  "mass": 2265273,
+  "radius": 571,
+  "position": [-8547, 464, -1014],
+  "appearance": {
+    "color": [0.261, 0.309, 0.298],
+    "texture": "reconstructingscience:textures/planet/alpine.png",
+    "atmosphere": {
+      "height": 90,
+      "density": 1.073,
+      "color": [0.308, 0.549, 0.989]
+    },
+    "clouds": {
+      "altitude": 22,
+      "thickness": 24,
+      "coverage": 0.874,
+      "scale": 0.496,
+      "speed": 7.382
+    }
+  }
+}

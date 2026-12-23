@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:ashkelon",
+  "kind": "planet",
+  "mass": 2326116,
+  "radius": 583,
+  "position": [-94150, -12889, 334387],
+  "appearance": {
+    "color": [0.576, 0.539, 0.527],
+    "texture": "reconstructingscience:textures/planet/rocky12.png",
+    "atmosphere": {
+      "height": 57,
+      "density": 0.346,
+      "color": [0.8, 0.737, 0.701]
+    }
+  }
+}

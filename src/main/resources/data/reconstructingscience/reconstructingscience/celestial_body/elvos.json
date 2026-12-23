@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:seraphel",
+  "kind": "planet",
+  "mass": 1946234,
+  "radius": 536,
+  "position": [2700, -9, -7058],
+  "appearance": {
+    "color": [0.492, 0.526, 0.589],
+    "texture": "reconstructingscience:textures/planet/rocky13.png",
+    "atmosphere": {
+      "height": 43,
+      "density": 0.191,
+      "color": [0.638, 0.707, 0.77]
+    }
+  }
+}

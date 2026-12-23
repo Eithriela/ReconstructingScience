@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:karsis",
+  "kind": "planet",
+  "mass": 6565432,
+  "radius": 794,
+  "position": [5250, 806, -17252],
+  "appearance": {
+    "color": [0.507, 0.252, 0.075],
+    "texture": "reconstructingscience:textures/planet/venusian1.png",
+    "atmosphere": {
+      "height": 107,
+      "density": 3.666,
+      "color": [0.701, 0.372, 0.144]
+    }
+  }
+}

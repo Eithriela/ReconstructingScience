@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:mythra",
+  "kind": "planet",
+  "mass": 27583193,
+  "radius": 1752,
+  "position": [-29288, -188, -19400],
+  "appearance": {
+    "color": [0.687, 0.625, 0.554],
+    "texture": "reconstructingscience:textures/planet/gas_giant_11.png",
+    "atmosphere": {
+      "height": 134,
+      "density": 1.972,
+      "color": [0.921, 0.799, 0.682]
+    },
+    "rings": {
+      "inner_radius": 3038,
+      "outer_radius": 4107,
+      "inclination": 57,
+      "tilt_direction": 233,
+      "style": "uniform",
+      "color": [0.737, 0.784, 0.824],
+      "outer_color": [0.764, 0.792, 0.687],
+      "color_variation": 0.58,
+      "opacity": 0.54,
+      "bands": 16,
+      "divisions": 0,
+      "dust": 0.28,
+      "seed": 386497
+    }
+  }
+}

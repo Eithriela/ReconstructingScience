@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:umbriel",
+  "kind": "planet",
+  "mass": 2521154,
+  "radius": 602,
+  "position": [-58841, -2906, -97306],
+  "appearance": {
+    "color": [0.436, 0.26, 0.204],
+    "texture": "reconstructingscience:textures/planet/martian1.png",
+    "atmosphere": {
+      "height": 55,
+      "density": 0.337,
+      "color": [0.842, 0.468, 0.293]
+    }
+  }
+}

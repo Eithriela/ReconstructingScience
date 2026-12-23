@@ -1,0 +1,32 @@
+{
+  "dimension": "reconstructingscience:jorvane",
+  "kind": "star",
+  "mass": 162039211,
+  "radius": 879,
+  "position": [0, 0, 0],
+  "luminosity": 0.342,
+  "appearance": {
+    "color": [1, 0.808, 0.622],
+    "brightness": 0.927,
+    "nebula": {
+      "style": "pillars",
+      "radius": 54100,
+      "inner_radius": 19030,
+      "density": 0.7,
+      "haze": 0.26,
+      "turbulence": 0.69,
+      "structure_scale": 1.32,
+      "colors": [
+        [0.425, 0.228, 0.961],
+        [0.217, 0.446, 0.902],
+        [0.189, 0.922, 0.971],
+        [0.163, 0.738, 0.428]
+      ],
+      "glow": 0.23,
+      "shadow_strength": 0.56,
+      "inclination": -35,
+      "tilt_direction": 158,
+      "seed": 928713
+    }
+  }
+}

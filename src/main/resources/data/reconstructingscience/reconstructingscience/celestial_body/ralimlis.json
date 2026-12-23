@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:vesperine",
+  "kind": "planet",
+  "mass": 10269914,
+  "radius": 959,
+  "position": [-5982, 480, 7983],
+  "appearance": {
+    "color": [0.326, 0.186, 0.164],
+    "texture": "reconstructingscience:textures/planet/volcanic2.png",
+    "atmosphere": {
+      "height": 104,
+      "density": 1.995,
+      "color": [0.859, 0.406, 0.234]
+    }
+  }
+}

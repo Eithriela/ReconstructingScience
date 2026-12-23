@@ -1,0 +1,30 @@
+{
+  "dimension": "reconstructingscience:vindar",
+  "kind": "planet",
+  "mass": 35264970,
+  "radius": 2463,
+  "position": [-57603, 1759, 25175],
+  "appearance": {
+    "color": [0.196, 0.168, 0.129],
+    "texture": "reconstructingscience:textures/planet/gas_giant_14.png",
+    "atmosphere": {
+      "height": 203,
+      "density": 1.96,
+      "color": [0.905, 0.73, 0.549]
+    },
+    "rings": {
+      "inner_radius": 3749,
+      "outer_radius": 6558,
+      "inclination": 74,
+      "tilt_direction": 187,
+      "style": "banded",
+      "color": [0.56, 0.539, 0.435],
+      "color_variation": 0.25,
+      "opacity": 0.92,
+      "bands": 91,
+      "divisions": 3,
+      "dust": 0.13,
+      "seed": 878447
+    }
+  }
+}

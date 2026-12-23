@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:talasea",
+  "kind": "planet",
+  "mass": 8803393,
+  "radius": 885,
+  "position": [-12072, -17, 70163],
+  "appearance": {
+    "color": [0.469, 0.317, 0.266],
+    "texture": "reconstructingscience:textures/planet/volcanic3.png",
+    "atmosphere": {
+      "height": 110,
+      "density": 1.379,
+      "color": [0.855, 0.486, 0.292]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:pellucis",
+  "kind": "planet",
+  "mass": 2852588,
+  "radius": 596,
+  "position": [526149, -29267, 329530],
+  "appearance": {
+    "color": [0.847, 0.656, 0.807],
+    "texture": "reconstructingscience:textures/planet/rocky9.png",
+    "atmosphere": {
+      "height": 59,
+      "density": 0.203,
+      "color": [0.788, 0.587, 0.714]
+    }
+  }
+}

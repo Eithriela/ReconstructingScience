@@ -1,0 +1,32 @@
+{
+  "dimension": "reconstructingscience:quorath",
+  "kind": "star",
+  "mass": 86104811,
+  "radius": 674,
+  "position": [0, 0, 0],
+  "luminosity": 0.0372,
+  "appearance": {
+    "color": [1, 0.693, 0.441],
+    "brightness": 0.793,
+    "nebula": {
+      "style": "bubble",
+      "radius": 43900,
+      "inner_radius": 6390,
+      "density": 1.26,
+      "haze": 0.17,
+      "turbulence": 0.49,
+      "structure_scale": 1.42,
+      "colors": [
+        [0.267, 0.593, 0.948],
+        [0.234, 0.955, 0.679],
+        [0.468, 0.916, 0.288],
+        [0.778, 0.698, 0.355]
+      ],
+      "glow": 0.31,
+      "shadow_strength": 0.56,
+      "inclination": -34,
+      "tilt_direction": 139,
+      "seed": 977793
+    }
+  }
+}

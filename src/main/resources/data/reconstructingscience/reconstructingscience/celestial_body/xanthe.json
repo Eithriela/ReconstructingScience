@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:xanthe",
+  "kind": "star",
+  "mass": 440433394,
+  "radius": 3101,
+  "position": [0, 0, 0],
+  "luminosity": 9.72,
+  "appearance": {
+    "color": [0.802, 0.864, 1],
+    "brightness": 1.174,
+    "nebula": {
+      "style": "bubble",
+      "radius": 304600,
+      "inner_radius": 29780,
+      "density": 1.05,
+      "haze": 0.25,
+      "turbulence": 0.64,
+      "structure_scale": 1.35,
+      "colors": [
+        [0.938, 0.527, 0.984],
+        [0.246, 0.333, 0.928],
+        [0.245, 0.733, 0.657]
+      ],
+      "glow": 0.17,
+      "shadow_strength": 0.38,
+      "inclination": 16,
+      "tilt_direction": 248,
+      "seed": 461768
+    }
+  }
+}

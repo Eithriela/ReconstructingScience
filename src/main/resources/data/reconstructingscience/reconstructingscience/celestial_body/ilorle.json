@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:solmara",
+  "kind": "planet",
+  "mass": 22953753,
+  "radius": 2418,
+  "position": [-16968, 510, -6250],
+  "appearance": {
+    "color": [0.519, 0.391, 0.226],
+    "texture": "reconstructingscience:textures/planet/gas_giant_1.png",
+    "atmosphere": {
+      "height": 181,
+      "density": 2.023,
+      "color": [0.912, 0.65, 0.312]
+    }
+  }
+}

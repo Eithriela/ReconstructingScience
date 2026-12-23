@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:hesperion",
+  "kind": "planet",
+  "mass": 734459,
+  "radius": 353,
+  "position": [2318, -382, -7286],
+  "appearance": {
+    "color": [0.762, 0.428, 0.267],
+    "texture": "reconstructingscience:textures/planet/volcanic4.png",
+    "atmosphere": {
+      "height": 39,
+      "density": 1.808,
+      "color": [0.86, 0.411, 0.133]
+    }
+  }
+}

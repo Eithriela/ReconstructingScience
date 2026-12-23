@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:pellucis",
+  "kind": "planet",
+  "mass": 3524565,
+  "radius": 645,
+  "position": [-602987, 40401, -744123],
+  "appearance": {
+    "color": [0.111, 0.586, 0.696],
+    "texture": "reconstructingscience:textures/planet/tropical.png",
+    "atmosphere": {
+      "height": 97,
+      "density": 0.899,
+      "color": [0.182, 0.537, 1]
+    },
+    "clouds": {
+      "altitude": 22,
+      "thickness": 40,
+      "coverage": 0.972,
+      "scale": 0.7,
+      "speed": 5.62
+    }
+  }
+}

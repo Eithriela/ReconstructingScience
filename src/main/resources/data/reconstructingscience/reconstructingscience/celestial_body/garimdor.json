@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:torvald",
+  "kind": "planet",
+  "mass": 1458217,
+  "radius": 470,
+  "position": [46258, 1758, 32406],
+  "appearance": {
+    "color": [0.436, 0.26, 0.204],
+    "texture": "reconstructingscience:textures/planet/martian1.png",
+    "atmosphere": {
+      "height": 44,
+      "density": 0.245,
+      "color": [0.87, 0.452, 0.312]
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "dimension": "reconstructingscience:zarethis",
+  "kind": "star",
+  "mass": 54386085,
+  "radius": 555,
+  "position": [0, 0, 0],
+  "luminosity": 0.00742,
+  "appearance": {
+    "color": [1, 0.603, 0.338],
+    "brightness": 0.708,
+    "nebula": {
+      "style": "bubble",
+      "radius": 19000,
+      "inner_radius": 2970,
+      "density": 1.03,
+      "haze": 0.26,
+      "turbulence": 0.47,
+      "structure_scale": 1.47,
+      "colors": [
+        [0.476, 0.995, 0.778],
+        [0.865, 0.236, 0.902],
+        [0.721, 0.876, 0.372],
+        [0.171, 0.411, 0.903]
+      ],
+      "glow": 0.24,
+      "shadow_strength": 0.51,
+      "inclination": 25,
+      "tilt_direction": 324,
+      "rotation_speed": 0.36,
+      "seed": 952781
+    }
+  }
+}

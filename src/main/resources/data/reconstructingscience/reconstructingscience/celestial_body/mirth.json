@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:kythera",
+  "kind": "planet",
+  "mass": 11213630,
+  "radius": 981,
+  "position": [5431, -109, -9029],
+  "appearance": {
+    "color": [0.467, 0.402, 0.351],
+    "texture": "reconstructingscience:textures/planet/rocky5.png",
+    "atmosphere": {
+      "height": 78,
+      "density": 0.205,
+      "color": [0.766, 0.655, 0.561]
+    }
+  }
+}

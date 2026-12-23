@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:tavaris",
+  "kind": "planet",
+  "mass": 8953208,
+  "radius": 958,
+  "position": [17346, 730, -10294],
+  "appearance": {
+    "color": [0.701, 0.628, 0.529],
+    "texture": "reconstructingscience:textures/planet/rocky15.png",
+    "atmosphere": {
+      "height": 79,
+      "density": 0.116,
+      "color": [0.795, 0.688, 0.56]
+    }
+  }
+}

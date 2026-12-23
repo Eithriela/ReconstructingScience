@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:uradel",
+  "kind": "planet",
+  "mass": 25721092,
+  "radius": 1825,
+  "position": [43023, -1400, -26880],
+  "appearance": {
+    "color": [0.687, 0.625, 0.554],
+    "texture": "reconstructingscience:textures/planet/gas_giant_11.png",
+    "atmosphere": {
+      "height": 145,
+      "density": 1.424,
+      "color": [0.928, 0.815, 0.677]
+    },
+    "rings": {
+      "inner_radius": 3477,
+      "outer_radius": 4710,
+      "inclination": 61,
+      "tilt_direction": 218,
+      "style": "diffuse",
+      "color": [0.619, 0.634, 0.673],
+      "outer_color": [0.697, 0.678, 0.587],
+      "color_variation": 0.08,
+      "opacity": 0.38,
+      "bands": 7,
+      "divisions": 1,
+      "dust": 0.87,
+      "seed": 635398
+    }
+  }
+}

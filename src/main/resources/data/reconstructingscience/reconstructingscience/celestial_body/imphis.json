@@ -1,0 +1,30 @@
+{
+  "dimension": "reconstructingscience:icarion",
+  "kind": "planet",
+  "mass": 40966072,
+  "radius": 2395,
+  "position": [-5296, -5, 21124],
+  "appearance": {
+    "color": [0.299, 0.302, 0.285],
+    "texture": "reconstructingscience:textures/planet/gas_giant_20.png",
+    "atmosphere": {
+      "height": 152,
+      "density": 1.627,
+      "color": [0.88, 0.887, 0.829]
+    },
+    "rings": {
+      "inner_radius": 3535,
+      "outer_radius": 4292,
+      "inclination": 48,
+      "tilt_direction": 345,
+      "style": "ringlets",
+      "color": [0.57, 0.502, 0.49],
+      "color_variation": 0.46,
+      "opacity": 0.77,
+      "bands": 13,
+      "divisions": 0,
+      "dust": 0.09,
+      "seed": 99715
+    }
+  }
+}

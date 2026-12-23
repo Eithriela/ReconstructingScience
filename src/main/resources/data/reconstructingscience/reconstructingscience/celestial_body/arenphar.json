@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:torvald",
+  "kind": "planet",
+  "mass": 2202521,
+  "radius": 531,
+  "position": [-6558, -419, -19954],
+  "appearance": {
+    "color": [0.176, 0.194, 0.242],
+    "texture": "reconstructingscience:textures/planet/rocky17.png",
+    "atmosphere": {
+      "height": 42,
+      "density": 0.244,
+      "color": [0.544, 0.604, 0.743]
+    }
+  }
+}

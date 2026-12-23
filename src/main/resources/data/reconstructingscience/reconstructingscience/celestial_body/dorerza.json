@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:carnassus",
+  "kind": "planet",
+  "mass": 3370639,
+  "radius": 661,
+  "position": [-13852, 258, 3108],
+  "appearance": {
+    "color": [0.469, 0.317, 0.266],
+    "texture": "reconstructingscience:textures/planet/volcanic3.png",
+    "atmosphere": {
+      "height": 83,
+      "density": 0.888,
+      "color": [0.856, 0.486, 0.319]
+    }
+  }
+}

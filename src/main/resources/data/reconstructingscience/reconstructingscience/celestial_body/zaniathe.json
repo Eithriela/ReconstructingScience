@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:ysolde",
+  "kind": "planet",
+  "mass": 4543055,
+  "radius": 679,
+  "position": [-449749, -18737, -173251],
+  "appearance": {
+    "color": [0.762, 0.428, 0.267],
+    "texture": "reconstructingscience:textures/planet/volcanic4.png",
+    "atmosphere": {
+      "height": 75,
+      "density": 1.269,
+      "color": [0.863, 0.376, 0.145]
+    }
+  }
+}

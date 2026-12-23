@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:quillon",
+  "kind": "planet",
+  "mass": 2248526,
+  "radius": 571,
+  "position": [-8039, 604, 24212],
+  "appearance": {
+    "color": [0.509, 0.476, 0.342],
+    "texture": "reconstructingscience:textures/planet/arid1.png",
+    "atmosphere": {
+      "height": 59,
+      "density": 0.775,
+      "color": [0.867, 0.738, 0.443]
+    }
+  }
+}

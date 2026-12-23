@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:auriveil",
+  "kind": "planet",
+  "mass": 26327567,
+  "radius": 1657,
+  "position": [-26064, -2754, -56111],
+  "appearance": {
+    "color": [0.792, 0.33, 0.378],
+    "texture": "reconstructingscience:textures/planet/gas_giant_35.png",
+    "atmosphere": {
+      "height": 123,
+      "density": 2.241,
+      "color": [0.925, 0.258, 0.35]
+    },
+    "rings": {
+      "inner_radius": 2623,
+      "outer_radius": 4083,
+      "inclination": 83,
+      "tilt_direction": 223,
+      "style": "ringlets",
+      "color": [0.755, 0.578, 0.645],
+      "outer_color": [0.65, 0.461, 0.376],
+      "color_variation": 0.09,
+      "opacity": 0.68,
+      "bands": 8,
+      "divisions": 0,
+      "dust": 0.12,
+      "seed": 167008
+    }
+  }
+}

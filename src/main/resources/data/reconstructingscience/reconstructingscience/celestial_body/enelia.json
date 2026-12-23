@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:voltane",
+  "kind": "planet",
+  "mass": 3355681,
+  "radius": 635,
+  "position": [-4265, 939, -19411],
+  "appearance": {
+    "color": [0.261, 0.309, 0.298],
+    "texture": "reconstructingscience:textures/planet/alpine.png",
+    "atmosphere": {
+      "height": 94,
+      "density": 0.922,
+      "color": [0.308, 0.557, 1]
+    },
+    "clouds": {
+      "altitude": 26,
+      "thickness": 43,
+      "coverage": 0.943,
+      "scale": 0.633,
+      "speed": 4.837
+    }
+  }
+}

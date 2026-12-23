@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:sol",
+  "kind": "planet",
+  "mass": 707569,
+  "radius": 377,
+  "position": [34441, -285, -7010],
+  "appearance": {
+    "color": [0.492, 0.526, 0.589],
+    "texture": "reconstructingscience:textures/planet/rocky13.png",
+    "atmosphere": {
+      "height": 33,
+      "density": 0.131,
+      "color": [0.646, 0.7, 0.753]
+    }
+  }
+}

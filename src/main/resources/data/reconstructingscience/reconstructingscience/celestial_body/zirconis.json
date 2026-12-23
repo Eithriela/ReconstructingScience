@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:zirconis",
+  "kind": "star",
+  "mass": 231762357,
+  "radius": 1096,
+  "position": [0, 0, 0],
+  "luminosity": 1.2,
+  "appearance": {
+    "color": [1, 0.928, 0.825],
+    "brightness": 1.013
+  }
+}

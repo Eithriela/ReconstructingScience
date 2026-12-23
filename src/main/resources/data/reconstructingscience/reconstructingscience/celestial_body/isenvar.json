@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:isenvar",
+  "kind": "star",
+  "mass": 367918645,
+  "radius": 2482,
+  "position": [0, 0, 0],
+  "luminosity": 6.05,
+  "appearance": {
+    "color": [0.856, 0.898, 1],
+    "brightness": 1.135
+  }
+}

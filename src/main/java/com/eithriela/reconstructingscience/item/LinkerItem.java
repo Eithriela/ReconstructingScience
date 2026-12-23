@@ -1,7 +1,7 @@
 package com.eithriela.reconstructingscience.item;
 
-import com.eithriela.reconstructingscience.block.control.ControlSeatBlockEntity;
 import com.eithriela.reconstructingscience.block.control.ControlTerminalBlockEntity;
+import com.eithriela.reconstructingscience.block.control.TerminalDeviceBlockEntity;
 import com.eithriela.reconstructingscience.control.ThrusterDriver;
 import dev.ryanhcode.sable.Sable;
 import net.minecraft.ChatFormatting;
@@ -26,9 +26,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Binds devices to a Control Terminal. Right-click thrusters and a Control Seat to select them (again to deselect),
- * then right-click the terminal to bind them all. Selecting a device that is already bound to that terminal unbinds
- * it instead. Sneak-right-click the air to clear the selection.
+ * Binds devices to a Control Terminal. Right-click thrusters, a Control Seat and a Warp Core to select them (again to
+ * deselect), then right-click the terminal to bind them all. Selecting a device that is already bound to
+ * that terminal unbinds it instead. Sneak-right-click the air to clear the selection.
  * <p>
  * The selection is kept in the stack's custom data: the selected positions and the dimension they are in.
  */
@@ -41,7 +41,7 @@ public class LinkerItem extends Item {
     }
 
     private static boolean isDevice(BlockEntity be) {
-        return ThrusterDriver.isThruster(be) || be instanceof ControlSeatBlockEntity;
+        return ThrusterDriver.isThruster(be) || be instanceof TerminalDeviceBlockEntity;
     }
 
     private static CompoundTag data(ItemStack stack) {
@@ -98,19 +98,20 @@ public class LinkerItem extends Item {
 
     private static void toggleSelected(ItemStack stack, Level level, BlockPos pos, BlockEntity be, Player player) {
         List<BlockPos> selected = selection(stack, level);
-        boolean seat = be instanceof ControlSeatBlockEntity;
         if (selected.remove(pos)) {
             setSelection(stack, level, selected);
             message(player, Component.translatable("message.reconstructingscience.linker.deselected",
-                    deviceName(seat), selected.size()));
+                    deviceName(be), selected.size()));
             return;
         }
-        // Only one seat per terminal: a newly selected seat replaces any other selected seat.
-        if (seat) selected.removeIf(other -> ThrusterDriver.blockEntityAt(level, other) instanceof ControlSeatBlockEntity);
+        // Only one seat and one Warp Core per terminal: a newly selected one replaces any other selected one.
+        if (be instanceof TerminalDeviceBlockEntity) {
+            selected.removeIf(other -> be.getClass().isInstance(ThrusterDriver.blockEntityAt(level, other)));
+        }
         selected.add(pos);
         setSelection(stack, level, selected);
         message(player, Component.translatable("message.reconstructingscience.linker.selected",
-                deviceName(seat), selected.size()));
+                deviceName(be), selected.size()));
     }
 
     private static void bind(ItemStack stack, Level level, ControlTerminalBlockEntity terminal, Player player) {
@@ -129,14 +130,12 @@ public class LinkerItem extends Item {
                 skipped++;
                 continue;
             }
-            if (be instanceof ControlSeatBlockEntity seat) {
-                if (pos.equals(terminal.getSeatPos()) && terminalPos.equals(seat.getTerminalPos())) {
-                    terminal.unbindSeat();
-                    seat.setTerminalPos(null);
+            if (be instanceof TerminalDeviceBlockEntity device) {
+                if (terminal.isDeviceBound(device)) {
+                    terminal.unbindDevice(device);
                     unbound++;
                 } else {
-                    terminal.bindSeat(pos);
-                    seat.setTerminalPos(terminalPos);
+                    terminal.bindDevice(device);
                     bound++;
                 }
             } else if (terminal.isThrusterBound(pos)) {
@@ -155,9 +154,9 @@ public class LinkerItem extends Item {
         }
     }
 
-    private static Component deviceName(boolean seat) {
-        return Component.translatable(seat ? "block.reconstructingscience.control_seat"
-                : "message.reconstructingscience.linker.thruster");
+    private static Component deviceName(BlockEntity be) {
+        return be instanceof TerminalDeviceBlockEntity ? be.getBlockState().getBlock().getName()
+                : Component.translatable("message.reconstructingscience.linker.thruster");
     }
 
     private static void message(Player player, Component text) {

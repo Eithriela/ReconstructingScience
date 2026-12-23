@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:mirabel",
+  "kind": "star",
+  "mass": 54552561,
+  "radius": 556,
+  "position": [0, 0, 0],
+  "luminosity": 0.0075,
+  "appearance": {
+    "color": [1, 0.597, 0.332],
+    "brightness": 0.709
+  }
+}

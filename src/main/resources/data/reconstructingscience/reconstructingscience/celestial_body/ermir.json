@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:zirconis",
+  "kind": "planet",
+  "mass": 31568339,
+  "radius": 1609,
+  "position": [-109291, 2008, 21942],
+  "appearance": {
+    "color": [0.792, 0.33, 0.378],
+    "texture": "reconstructingscience:textures/planet/gas_giant_35.png",
+    "atmosphere": {
+      "height": 123,
+      "density": 1.403,
+      "color": [0.912, 0.287, 0.342]
+    },
+    "rings": {
+      "inner_radius": 2687,
+      "outer_radius": 3753,
+      "inclination": -28,
+      "tilt_direction": 27,
+      "style": "uniform",
+      "color": [0.681, 0.559, 0.561],
+      "outer_color": [0.812, 0.699, 0.48],
+      "color_variation": 0.4,
+      "opacity": 0.41,
+      "bands": 7,
+      "divisions": 2,
+      "dust": 0.42,
+      "seed": 493662
+    }
+  }
+}

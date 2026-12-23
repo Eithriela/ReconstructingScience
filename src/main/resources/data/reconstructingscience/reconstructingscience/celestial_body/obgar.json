@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:ysolde",
+  "kind": "planet",
+  "mass": 2688771,
+  "radius": 610,
+  "position": [60864, 30030, 852609],
+  "appearance": {
+    "color": [0.261, 0.309, 0.298],
+    "texture": "reconstructingscience:textures/planet/alpine.png",
+    "atmosphere": {
+      "height": 97,
+      "density": 1.157,
+      "color": [0.287, 0.533, 1]
+    },
+    "clouds": {
+      "altitude": 23,
+      "thickness": 26,
+      "coverage": 0.918,
+      "scale": 0.463,
+      "speed": 6.526
+    }
+  }
+}

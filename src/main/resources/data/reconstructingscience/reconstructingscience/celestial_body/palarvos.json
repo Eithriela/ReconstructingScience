@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:ostara",
+  "kind": "planet",
+  "mass": 20547498,
+  "radius": 1646,
+  "position": [-146167, 6483, -360869],
+  "appearance": {
+    "color": [0.439, 0.407, 0.53],
+    "texture": "reconstructingscience:textures/planet/gas_giant_23.png",
+    "atmosphere": {
+      "height": 134,
+      "density": 2.275,
+      "color": [0.707, 0.664, 0.898]
+    }
+  }
+}

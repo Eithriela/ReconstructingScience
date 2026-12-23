@@ -1,0 +1,32 @@
+{
+  "dimension": "reconstructingscience:ulmaris",
+  "kind": "star",
+  "mass": 183190783,
+  "radius": 926,
+  "position": [0, 0, 0],
+  "luminosity": 0.526,
+  "appearance": {
+    "color": [1, 0.855, 0.696],
+    "brightness": 0.956,
+    "nebula": {
+      "style": "veil",
+      "radius": 121600,
+      "inner_radius": 4540,
+      "density": 0.52,
+      "haze": 0.39,
+      "turbulence": 0.44,
+      "structure_scale": 0.94,
+      "colors": [
+        [0.977, 0.526, 0.617],
+        [0.799, 0.502, 0.976],
+        [0.363, 0.692, 0.97],
+        [0.352, 0.737, 0.463]
+      ],
+      "glow": 0.03,
+      "shadow_strength": 0.7,
+      "inclination": 22,
+      "tilt_direction": 148,
+      "seed": 104322
+    }
+  }
+}

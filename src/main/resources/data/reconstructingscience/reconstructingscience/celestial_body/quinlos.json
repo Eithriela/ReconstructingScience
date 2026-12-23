@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:karsis",
+  "kind": "planet",
+  "mass": 2460427,
+  "radius": 588,
+  "position": [32053, 269, 24072],
+  "appearance": {
+    "color": [0.549, 0.559, 0.58],
+    "texture": "reconstructingscience:textures/planet/snowy1.png",
+    "atmosphere": {
+      "height": 75,
+      "density": 0.702,
+      "color": [0.576, 0.776, 1]
+    }
+  }
+}

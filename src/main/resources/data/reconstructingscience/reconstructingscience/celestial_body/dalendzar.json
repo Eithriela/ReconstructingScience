@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:vindar",
+  "kind": "planet",
+  "mass": 36990242,
+  "radius": 1729,
+  "position": [13263, -1658, 37351],
+  "appearance": {
+    "color": [0.299, 0.302, 0.285],
+    "texture": "reconstructingscience:textures/planet/gas_giant_20.png",
+    "atmosphere": {
+      "height": 127,
+      "density": 1.912,
+      "color": [0.917, 0.893, 0.861]
+    }
+  }
+}

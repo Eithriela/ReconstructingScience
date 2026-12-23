@@ -1,0 +1,34 @@
+{
+  "dimension": "reconstructingscience:voltane",
+  "kind": "star",
+  "mass": 119359132,
+  "radius": 773,
+  "position": [0, 0, 0],
+  "luminosity": 0.117,
+  "appearance": {
+    "color": [1, 0.732, 0.502],
+    "brightness": 0.86,
+    "nebula": {
+      "style": "accretion_disc",
+      "radius": 41000,
+      "inner_radius": 4030,
+      "density": 0.77,
+      "haze": 0.27,
+      "turbulence": 0.35,
+      "structure_scale": 1.01,
+      "colors": [
+        [0.204, 0.439, 0.953],
+        [0.978, 0.273, 0.771],
+        [0.792, 0.734, 0.203]
+      ],
+      "glow": 0.16,
+      "shadow_strength": 0.09,
+      "inclination": 4,
+      "tilt_direction": 87,
+      "rotation_speed": 1.14,
+      "arms": 3,
+      "planet_gaps": 0.9,
+      "seed": 656135
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:glasmyr",
+  "kind": "star",
+  "mass": 47250963,
+  "radius": 523,
+  "position": [0, 0, 0],
+  "luminosity": 0.00453,
+  "appearance": {
+    "color": [1, 0.534, 0.265],
+    "brightness": 0.684
+  }
+}

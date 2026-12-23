@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:norvane",
+  "kind": "planet",
+  "mass": 1741263,
+  "radius": 547,
+  "position": [20, 66, -8104],
+  "appearance": {
+    "color": [0.538, 0.551, 0.554],
+    "texture": "reconstructingscience:textures/planet/icy2.png",
+    "atmosphere": {
+      "height": 52,
+      "density": 0.122,
+      "color": [0.701, 0.848, 0.94]
+    }
+  }
+}

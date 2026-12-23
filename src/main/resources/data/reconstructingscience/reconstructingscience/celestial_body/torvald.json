@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:torvald",
+  "kind": "star",
+  "mass": 156543064,
+  "radius": 867,
+  "position": [0, 0, 0],
+  "luminosity": 0.303,
+  "appearance": {
+    "color": [1, 0.798, 0.606],
+    "brightness": 0.919
+  }
+}

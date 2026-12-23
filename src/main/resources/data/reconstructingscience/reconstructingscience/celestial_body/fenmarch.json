@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:fenmarch",
+  "kind": "star",
+  "mass": 339582430,
+  "radius": 2154,
+  "position": [0, 0, 0],
+  "luminosity": 4.57,
+  "appearance": {
+    "color": [0.907, 0.931, 1],
+    "brightness": 1.113
+  }
+}

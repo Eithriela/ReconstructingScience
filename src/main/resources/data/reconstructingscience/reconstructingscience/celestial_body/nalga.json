@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:icarion",
+  "kind": "planet",
+  "mass": 3855697,
+  "radius": 670,
+  "position": [79165, 7243, -136656],
+  "appearance": {
+    "color": [0.706, 0.592, 0.438],
+    "texture": "reconstructingscience:textures/planet/rocky4.png",
+    "atmosphere": {
+      "height": 53,
+      "density": 0.157,
+      "color": [0.779, 0.632, 0.453]
+    }
+  }
+}

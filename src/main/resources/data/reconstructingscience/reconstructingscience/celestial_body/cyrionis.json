@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:pyrrhus",
+  "kind": "planet",
+  "mass": 4206669,
+  "radius": 673,
+  "position": [-56678, -3803, -40668],
+  "appearance": {
+    "color": [0.641, 0.421, 0.266],
+    "texture": "reconstructingscience:textures/planet/martian2.png",
+    "atmosphere": {
+      "height": 58,
+      "density": 0.24,
+      "color": [0.877, 0.514, 0.232]
+    }
+  }
+}

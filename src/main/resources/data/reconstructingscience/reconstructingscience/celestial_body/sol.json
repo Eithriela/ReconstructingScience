@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:sol",
+  "kind": "star",
+  "mass": 220000000,
+  "radius": 1000,
+  "position": [40000, 0, 0],
+  "luminosity": 1,
+  "appearance": {
+    "color": [1, 0.92, 0.8],
+    "brightness": 1
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "dimension": "reconstructingscience:sidonia",
+  "kind": "star",
+  "mass": 112882749,
+  "radius": 755,
+  "position": [0, 0, 0],
+  "luminosity": 0.0962,
+  "appearance": {
+    "color": [1, 0.722, 0.487],
+    "brightness": 0.848,
+    "nebula": {
+      "style": "remnant",
+      "radius": 47000,
+      "inner_radius": 5840,
+      "density": 0.57,
+      "haze": 0.19,
+      "turbulence": 0.59,
+      "structure_scale": 1.58,
+      "colors": [
+        [0.527, 0.922, 0.14],
+        [0.365, 0.523, 0.75]
+      ],
+      "glow": 0.85,
+      "shadow_strength": 0.4,
+      "inclination": -41,
+      "tilt_direction": 334,
+      "seed": 465467
+    }
+  }
+}

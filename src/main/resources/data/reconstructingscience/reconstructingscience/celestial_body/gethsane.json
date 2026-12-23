@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:gethsane",
+  "kind": "star",
+  "mass": 355029221,
+  "radius": 2331,
+  "position": [0, 0, 0],
+  "luminosity": 5.34,
+  "appearance": {
+    "color": [0.866, 0.904, 1],
+    "brightness": 1.125
+  }
+}

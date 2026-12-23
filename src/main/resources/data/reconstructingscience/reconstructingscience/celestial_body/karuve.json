@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:dalmora",
+  "kind": "planet",
+  "mass": 1593390,
+  "radius": 518,
+  "position": [-43709, -943, 28608],
+  "appearance": {
+    "color": [0.549, 0.559, 0.58],
+    "texture": "reconstructingscience:textures/planet/snowy1.png",
+    "atmosphere": {
+      "height": 54,
+      "density": 0.646,
+      "color": [0.594, 0.755, 1]
+    }
+  }
+}

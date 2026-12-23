@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:halcyra",
+  "kind": "planet",
+  "mass": 433751,
+  "radius": 317,
+  "position": [2912, 135, -11927],
+  "appearance": {
+    "color": [0.741, 0.764, 0.829],
+    "texture": "reconstructingscience:textures/planet/icy4.png",
+    "atmosphere": {
+      "height": 24,
+      "density": 0.273,
+      "color": [0.645, 0.764, 0.931]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "dimension": "reconstructingscience:sablemar",
+  "kind": "star",
+  "mass": 1303741272,
+  "radius": 5645,
+  "position": [0, 0, 0],
+  "luminosity": 50.4,
+  "appearance": {
+    "color": [0.707, 0.804, 1],
+    "brightness": 1.318,
+    "nebula": {
+      "style": "remnant",
+      "radius": 784500,
+      "inner_radius": 71060,
+      "density": 0.72,
+      "haze": 0.1,
+      "turbulence": 0.94,
+      "structure_scale": 0.91,
+      "colors": [
+        [0.927, 0.279, 0.67],
+        [0.926, 0.496, 0.361],
+        [0.685, 0.717, 0.315]
+      ],
+      "glow": 0.71,
+      "shadow_strength": 0.6,
+      "inclination": -1,
+      "tilt_direction": 156,
+      "rotation_speed": 0.11,
+      "seed": 348999
+    }
+  }
+}

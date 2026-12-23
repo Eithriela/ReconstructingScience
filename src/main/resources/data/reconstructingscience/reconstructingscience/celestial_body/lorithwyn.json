@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:hesperion",
+  "kind": "planet",
+  "mass": 1207457,
+  "radius": 493,
+  "position": [-802, 1084, -33721],
+  "appearance": {
+    "color": [0.682, 0.653, 0.642],
+    "texture": "reconstructingscience:textures/planet/icy6.png",
+    "atmosphere": {
+      "height": 43,
+      "density": 0.106,
+      "color": [0.73, 0.777, 0.895]
+    }
+  }
+}

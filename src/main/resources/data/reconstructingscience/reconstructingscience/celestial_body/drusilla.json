@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:drusilla",
+  "kind": "star",
+  "mass": 1635801551,
+  "radius": 6398,
+  "position": [0, 0, 0],
+  "luminosity": 71.1,
+  "appearance": {
+    "color": [0.696, 0.797, 1],
+    "brightness": 1.35,
+    "nebula": {
+      "style": "ring",
+      "radius": 614800,
+      "inner_radius": 28730,
+      "density": 0.59,
+      "haze": 0.26,
+      "turbulence": 0.41,
+      "structure_scale": 1.14,
+      "colors": [
+        [0.934, 0.159, 0.482],
+        [0.866, 0.35, 0.161],
+        [0.754, 0.728, 0.193]
+      ],
+      "glow": 0.86,
+      "shadow_strength": 0.43,
+      "inclination": 0,
+      "tilt_direction": 351,
+      "seed": 159668
+    }
+  }
+}

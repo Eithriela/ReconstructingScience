@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:ulmaris",
+  "kind": "planet",
+  "mass": 847124,
+  "radius": 407,
+  "position": [-38296, -3343, 53354],
+  "appearance": {
+    "color": [0.542, 0.581, 0.586],
+    "texture": "reconstructingscience:textures/planet/icy1.png",
+    "atmosphere": {
+      "height": 37,
+      "density": 0.243,
+      "color": [0.651, 0.8, 0.972]
+    }
+  }
+}

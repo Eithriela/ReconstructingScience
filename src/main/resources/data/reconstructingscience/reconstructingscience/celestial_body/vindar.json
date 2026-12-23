@@ -1,0 +1,34 @@
+{
+  "dimension": "reconstructingscience:vindar",
+  "kind": "star",
+  "mass": 204132281,
+  "radius": 969,
+  "position": [0, 0, 0],
+  "luminosity": 0.769,
+  "appearance": {
+    "color": [1, 0.895, 0.76],
+    "brightness": 0.982,
+    "nebula": {
+      "style": "accretion_disc",
+      "radius": 130500,
+      "inner_radius": 16050,
+      "density": 0.54,
+      "haze": 0.29,
+      "turbulence": 0.45,
+      "structure_scale": 1.05,
+      "colors": [
+        [0.481, 0.433, 0.911],
+        [0.714, 0.344, 0.971],
+        [0.943, 0.433, 0.903]
+      ],
+      "glow": 0.24,
+      "shadow_strength": 0.13,
+      "inclination": 6,
+      "tilt_direction": 89,
+      "rotation_speed": 1.99,
+      "arms": 2,
+      "planet_gaps": 2.7,
+      "seed": 833216
+    }
+  }
+}

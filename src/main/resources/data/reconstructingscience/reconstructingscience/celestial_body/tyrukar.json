@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:nihalis",
+  "kind": "planet",
+  "mass": 1038945,
+  "radius": 412,
+  "position": [-5753, 362, 3171],
+  "appearance": {
+    "color": [0.509, 0.476, 0.342],
+    "texture": "reconstructingscience:textures/planet/arid1.png",
+    "atmosphere": {
+      "height": 40,
+      "density": 0.704,
+      "color": [0.868, 0.72, 0.454]
+    }
+  }
+}

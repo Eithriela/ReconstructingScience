@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:fyrnath",
+  "kind": "star",
+  "mass": 216088858,
+  "radius": 992,
+  "position": [0, 0, 0],
+  "luminosity": 0.939,
+  "appearance": {
+    "color": [1, 0.914, 0.79],
+    "brightness": 0.996,
+    "nebula": {
+      "style": "pillars",
+      "radius": 58900,
+      "inner_radius": 22740,
+      "density": 0.53,
+      "haze": 0.2,
+      "turbulence": 0.37,
+      "structure_scale": 1.43,
+      "colors": [
+        [0.814, 0.283, 0.86],
+        [0.987, 0.535, 0.734],
+        [0.722, 0.349, 0.255]
+      ],
+      "glow": 0.33,
+      "shadow_strength": 0.68,
+      "inclination": 12,
+      "tilt_direction": 291,
+      "seed": 161710
+    }
+  }
+}

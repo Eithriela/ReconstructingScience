@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:belisar",
+  "kind": "planet",
+  "mass": 1510391,
+  "radius": 470,
+  "position": [2760, -3405, 61898],
+  "appearance": {
+    "color": [0.173, 0.387, 0.411],
+    "texture": "reconstructingscience:textures/planet/terrestrial1.png",
+    "atmosphere": {
+      "height": 75,
+      "density": 1.075,
+      "color": [0.198, 0.459, 0.992]
+    },
+    "clouds": {
+      "altitude": 19,
+      "thickness": 30,
+      "coverage": 0.754,
+      "scale": 0.695,
+      "speed": 3.858
+    }
+  }
+}

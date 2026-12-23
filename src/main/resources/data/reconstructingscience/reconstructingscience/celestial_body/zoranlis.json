@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:sylvaris",
+  "kind": "planet",
+  "mass": 74347853,
+  "radius": 2452,
+  "position": [164971, -7073, -595499],
+  "appearance": {
+    "color": [0.531, 0.46, 0.584],
+    "texture": "reconstructingscience:textures/planet/gas_giant_31.png",
+    "atmosphere": {
+      "height": 168,
+      "density": 1.647,
+      "color": [0.805, 0.691, 0.898]
+    }
+  }
+}

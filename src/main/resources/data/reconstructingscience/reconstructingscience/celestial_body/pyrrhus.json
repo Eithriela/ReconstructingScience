@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:pyrrhus",
+  "kind": "star",
+  "mass": 190012651,
+  "radius": 940,
+  "position": [0, 0, 0],
+  "luminosity": 0.598,
+  "appearance": {
+    "color": [1, 0.87, 0.72],
+    "brightness": 0.964
+  }
+}

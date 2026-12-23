@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:iridane",
+  "kind": "planet",
+  "mass": 1084759,
+  "radius": 431,
+  "position": [-25020, 1436, 35641],
+  "appearance": {
+    "color": [0.706, 0.592, 0.438],
+    "texture": "reconstructingscience:textures/planet/rocky4.png",
+    "atmosphere": {
+      "height": 36,
+      "density": 0.106,
+      "color": [0.791, 0.659, 0.445]
+    }
+  }
+}

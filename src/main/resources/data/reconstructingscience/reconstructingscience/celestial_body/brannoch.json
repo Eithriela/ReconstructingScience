@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:brannoch",
+  "kind": "star",
+  "mass": 135376420,
+  "radius": 815,
+  "position": [0, 0, 0],
+  "luminosity": 0.182,
+  "appearance": {
+    "color": [1, 0.757, 0.541],
+    "brightness": 0.887
+  }
+}

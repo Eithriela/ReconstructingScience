@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:zarethis",
+  "kind": "planet",
+  "mass": 2724489,
+  "radius": 578,
+  "position": [4283, 132, 4007],
+  "appearance": {
+    "color": [0.436, 0.26, 0.204],
+    "texture": "reconstructingscience:textures/planet/martian1.png",
+    "atmosphere": {
+      "height": 49,
+      "density": 0.287,
+      "color": [0.881, 0.447, 0.282]
+    }
+  }
+}

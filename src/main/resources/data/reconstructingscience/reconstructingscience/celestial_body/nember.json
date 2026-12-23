@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:balarion",
+  "kind": "planet",
+  "mass": 3661793,
+  "radius": 671,
+  "position": [39117, -363, 36363],
+  "appearance": {
+    "color": [0.648, 0.583, 0.497],
+    "texture": "reconstructingscience:textures/planet/rocky14.png",
+    "atmosphere": {
+      "height": 54,
+      "density": 0.126,
+      "color": [0.799, 0.718, 0.576]
+    }
+  }
+}

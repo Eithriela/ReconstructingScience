@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:solmara",
+  "kind": "star",
+  "mass": 173309245,
+  "radius": 904,
+  "position": [0, 0, 0],
+  "luminosity": 0.433,
+  "appearance": {
+    "color": [1, 0.832, 0.66],
+    "brightness": 0.943
+  }
+}

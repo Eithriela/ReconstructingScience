@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:sylvaris",
+  "kind": "star",
+  "mass": 10831849608,
+  "radius": 18160,
+  "position": [0, 0, 0],
+  "luminosity": 1250,
+  "appearance": {
+    "color": [0.618, 0.744, 1],
+    "brightness": 1.652
+  }
+}

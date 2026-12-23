@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:jorvane",
+  "kind": "planet",
+  "mass": 23453014,
+  "radius": 1523,
+  "position": [-10108, 503, 6299],
+  "appearance": {
+    "color": [0.262, 0.183, 0.199],
+    "texture": "reconstructingscience:textures/planet/gas_giant_16.png",
+    "atmosphere": {
+      "height": 112,
+      "density": 1.483,
+      "color": [0.903, 0.594, 0.629]
+    },
+    "rings": {
+      "inner_radius": 2438,
+      "outer_radius": 3093,
+      "inclination": 47,
+      "tilt_direction": 319,
+      "style": "ringlets",
+      "color": [0.795, 0.764, 0.803],
+      "outer_color": [0.618, 0.437, 0.444],
+      "color_variation": 0.42,
+      "opacity": 0.69,
+      "bands": 15,
+      "divisions": 0,
+      "dust": 0.13,
+      "seed": 350730
+    }
+  }
+}

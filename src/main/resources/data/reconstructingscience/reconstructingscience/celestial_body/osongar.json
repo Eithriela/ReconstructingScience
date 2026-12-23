@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:dalmora",
+  "kind": "planet",
+  "mass": 1332950,
+  "radius": 466,
+  "position": [-30945, 1136, 9331],
+  "appearance": {
+    "color": [0.3, 0.36, 0.174],
+    "texture": "reconstructingscience:textures/planet/swamp4.png",
+    "atmosphere": {
+      "height": 73,
+      "density": 1.298,
+      "color": [0.45, 0.689, 0.776]
+    },
+    "clouds": {
+      "altitude": 18,
+      "thickness": 23,
+      "coverage": 1.044,
+      "scale": 0.474,
+      "speed": -4.798
+    }
+  }
+}

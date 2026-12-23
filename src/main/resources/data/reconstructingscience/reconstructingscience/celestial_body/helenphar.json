@@ -1,0 +1,33 @@
+{
+  "dimension": "reconstructingscience:isenvar",
+  "kind": "planet",
+  "mass": 39460572,
+  "radius": 1719,
+  "position": [-57241, -6618, 222075],
+  "appearance": {
+    "color": [0.214, 0.342, 0.439],
+    "texture": "reconstructingscience:textures/planet/gas_giant_19.png",
+    "atmosphere": {
+      "height": 145,
+      "density": 2.042,
+      "color": [0.33, 0.651, 0.888]
+    },
+    "rings": {
+      "inner_radius": 2536,
+      "outer_radius": 3147,
+      "inclination": 32,
+      "tilt_direction": 149,
+      "style": "uniform",
+      "color": [0.63, 0.726, 0.813],
+      "color_variation": 0.56,
+      "opacity": 0.4,
+      "bands": 25,
+      "divisions": 1,
+      "gaps": [
+        { "radius": 2893, "width": 22 }
+      ],
+      "dust": 0.21,
+      "seed": 162772
+    }
+  }
+}

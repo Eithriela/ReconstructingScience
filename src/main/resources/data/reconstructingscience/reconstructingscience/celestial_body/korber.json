@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:belisar",
+  "kind": "planet",
+  "mass": 6010537,
+  "radius": 832,
+  "position": [-19591, -99, 34678],
+  "appearance": {
+    "color": [0.467, 0.402, 0.351],
+    "texture": "reconstructingscience:textures/planet/rocky5.png",
+    "atmosphere": {
+      "height": 63,
+      "density": 0.253,
+      "color": [0.794, 0.681, 0.543]
+    }
+  }
+}

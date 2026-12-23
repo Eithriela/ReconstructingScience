@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:erevane",
+  "kind": "planet",
+  "mass": 2388177,
+  "radius": 581,
+  "position": [9321, -285, -8677],
+  "appearance": {
+    "color": [0.204, 0.394, 0.319],
+    "texture": "reconstructingscience:textures/planet/terrestrial7.png",
+    "atmosphere": {
+      "height": 93,
+      "density": 1.002,
+      "color": [0.317, 0.694, 0.896]
+    },
+    "clouds": {
+      "altitude": 20,
+      "thickness": 19,
+      "coverage": 1.048,
+      "scale": 0.869,
+      "speed": 9.136
+    }
+  }
+}

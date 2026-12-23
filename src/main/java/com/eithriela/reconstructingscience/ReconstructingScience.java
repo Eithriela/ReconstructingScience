@@ -11,6 +11,7 @@ import com.eithriela.reconstructingscience.network.ModNetwork;
 import dan200.computercraft.api.peripheral.PeripheralCapability;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import com.eithriela.reconstructingscience.item.LinkerItem;
+import com.eithriela.reconstructingscience.item.ModDataComponents;
 import com.eithriela.reconstructingscience.item.ModItems;
 import com.eithriela.reconstructingscience.space.ModSpace;
 import net.minecraft.resources.ResourceLocation;
@@ -63,6 +64,7 @@ public class ReconstructingScience {
         // Note that this is necessary if and only if we want *this* class (ExampleMod) to respond directly to events.
         // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
         NeoForge.EVENT_BUS.register(this);
+        ModDataComponents.register(modEventBus);
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
         ModBlockEntities.register(modEventBus);
@@ -83,12 +85,17 @@ public class ReconstructingScience {
     private void commonSetup(FMLCommonSetupEvent event) {
     }
 
-    // Expose the flatscreen monitor and the holo-projector to CC: Tweaked computers as peripherals, on every side.
+    // Expose the flatscreen monitor, the holo-projector and the Warp Core to CC: Tweaked computers as peripherals, on every side.
     private void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(PeripheralCapability.get(), ModBlockEntities.FLATSCREEN_MONITOR.get(),
                 (monitor, side) -> monitor.getPeripheral());
         event.registerBlockEntity(PeripheralCapability.get(), ModBlockEntities.HOLOPROJECTOR.get(),
                 (holo, side) -> holo.getPeripheral());
+        event.registerBlockEntity(PeripheralCapability.get(), ModBlockEntities.WARP_CORE.get(),
+                (core, side) -> core.getPeripheral());
+        // The Warp Core takes Stabilised Metallic Hydrogen, also compressed, as fuel on every side.
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.WARP_CORE.get(),
+                (core, side) -> core.getItemHandler());
         // The Solar Panel gives out FE on every side.
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ModBlockEntities.SOLAR_PANEL.get(),
                 (panel, side) -> panel.getEnergyStorage());
@@ -127,6 +134,8 @@ public class ReconstructingScience {
             event.accept(ModBlocks.TITANIUM_ORE);
             event.accept(ModBlocks.RAW_TITANIUM_BLOCK);
             event.accept(ModBlocks.TITANIUM_BLOCK);
+            event.accept(ModBlocks.COMPRESSED_STABILISED_METALLIC_HYDROGEN);
+            event.accept(ModBlocks.UPGRADE_CASING);
             event.accept(ModItems.RAW_TITANIUM);
             event.accept(ModItems.TITANIUM_INGOT);
             event.accept(ModItems.METALLIC_HYDROGEN);
@@ -137,6 +146,7 @@ public class ReconstructingScience {
             event.accept(ModItems.ELECTROMAGNETIC_CORE);
             event.accept(ModItems.FLIGHT_DATA_PROCESSING_UNIT);
             event.accept(ModItems.SOLAR_SAIL);
+            event.accept(ModItems.FUEL_TANK_UPGRADE);
 //            event.accept(ModItems.ELECTROMAGNETIC_TURBINE);
 //            event.accept(ModItems.ELECTROMAGNETIC_CRYSTAL);
 //            event.accept(ModItems.MAGNESIUM_OXIDE);

@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:corvane",
+  "kind": "planet",
+  "mass": 6768117,
+  "radius": 942,
+  "position": [-44135, -3171, -46890],
+  "appearance": {
+    "color": [0.538, 0.551, 0.554],
+    "texture": "reconstructingscience:textures/planet/icy2.png",
+    "atmosphere": {
+      "height": 73,
+      "density": 0.131,
+      "color": [0.687, 0.806, 0.925]
+    }
+  }
+}

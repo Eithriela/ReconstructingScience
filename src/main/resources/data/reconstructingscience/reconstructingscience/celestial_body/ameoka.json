@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:tavaris",
+  "kind": "planet",
+  "mass": 8254021,
+  "radius": 877,
+  "position": [2557, 1034, -28080],
+  "appearance": {
+    "color": [0.343, 0.4, 0.237],
+    "texture": "reconstructingscience:textures/planet/savannah.png",
+    "atmosphere": {
+      "height": 136,
+      "density": 1.141,
+      "color": [0.308, 0.541, 0.9]
+    },
+    "clouds": {
+      "altitude": 29,
+      "thickness": 36,
+      "coverage": 0.627,
+      "scale": 0.79,
+      "speed": -4.062
+    }
+  }
+}

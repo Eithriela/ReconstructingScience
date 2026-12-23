@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:vesperine",
+  "kind": "star",
+  "mass": 137659603,
+  "radius": 821,
+  "position": [0, 0, 0],
+  "luminosity": 0.193,
+  "appearance": {
+    "color": [1, 0.759, 0.544],
+    "brightness": 0.891,
+    "nebula": {
+      "style": "ring",
+      "radius": 68500,
+      "inner_radius": 2920,
+      "density": 0.79,
+      "haze": 0.3,
+      "turbulence": 0.49,
+      "structure_scale": 1.4,
+      "colors": [
+        [0.501, 0.952, 0.719],
+        [0.521, 0.863, 0.313],
+        [0.888, 0.778, 0.428]
+      ],
+      "glow": 0.59,
+      "shadow_strength": 0.37,
+      "inclination": -59,
+      "tilt_direction": 210,
+      "seed": 700046
+    }
+  }
+}

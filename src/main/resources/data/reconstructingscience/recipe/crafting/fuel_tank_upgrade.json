@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "TPT",
+    "PCP",
+    "TPT"
+  ],
+  "key": {
+    "T": {
+      "tag": "c:plates/titanium"
+    },
+    "P": {
+      "item": "createpropulsion:platinum_fluid_tank"
+    },
+    "C": {
+      "item": "reconstructingscience:upgrade_casing"
+    }
+  },
+  "result": {
+    "id": "reconstructingscience:fuel_tank_upgrade",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:garonne",
+  "kind": "planet",
+  "mass": 3422892,
+  "radius": 718,
+  "position": [4888, 116, 6606],
+  "appearance": {
+    "color": [0.542, 0.581, 0.586],
+    "texture": "reconstructingscience:textures/planet/icy1.png",
+    "atmosphere": {
+      "height": 55,
+      "density": 0.146,
+      "color": [0.651, 0.846, 0.95]
+    }
+  }
+}

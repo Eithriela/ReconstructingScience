@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:calyptra",
+  "kind": "planet",
+  "mass": 4221087,
+  "radius": 702,
+  "position": [-6684, -1748, -69530],
+  "appearance": {
+    "color": [0.292, 0.219, 0.246],
+    "texture": "reconstructingscience:textures/planet/terrestrial8.png",
+    "atmosphere": {
+      "height": 111,
+      "density": 1.07,
+      "color": [0.26, 0.435, 0.993]
+    },
+    "clouds": {
+      "altitude": 27,
+      "thickness": 37,
+      "coverage": 1.095,
+      "scale": 0.797,
+      "speed": 9.277
+    }
+  }
+}

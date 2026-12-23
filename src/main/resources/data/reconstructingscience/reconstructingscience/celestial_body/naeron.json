@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:naeron",
+  "kind": "star",
+  "mass": 328525784,
+  "radius": 2032,
+  "position": [0, 0, 0],
+  "luminosity": 4.07,
+  "appearance": {
+    "color": [0.937, 0.952, 1],
+    "brightness": 1.104,
+    "nebula": {
+      "style": "pillars",
+      "radius": 122600,
+      "inner_radius": 46600,
+      "density": 0.64,
+      "haze": 0.34,
+      "turbulence": 0.64,
+      "structure_scale": 1.32,
+      "colors": [
+        [0.923, 0.435, 0.697],
+        [0.878, 0.308, 0.316],
+        [0.832, 0.615, 0.39]
+      ],
+      "glow": 0.32,
+      "shadow_strength": 0.65,
+      "inclination": -32,
+      "tilt_direction": 254,
+      "seed": 722703
+    }
+  }
+}

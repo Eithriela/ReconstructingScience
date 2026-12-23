@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:rhoswyn",
+  "kind": "planet",
+  "mass": 37334251,
+  "radius": 1739,
+  "position": [39189, -234, 8904],
+  "appearance": {
+    "color": [0.071, 0.238, 0.37],
+    "texture": "reconstructingscience:textures/planet/gas_giant_22.png",
+    "atmosphere": {
+      "height": 131,
+      "density": 2.078,
+      "color": [0.172, 0.534, 0.93]
+    },
+    "rings": {
+      "inner_radius": 2509,
+      "outer_radius": 4289,
+      "inclination": 74,
+      "tilt_direction": 55,
+      "style": "banded",
+      "color": [0.613, 0.634, 0.663],
+      "outer_color": [0.576, 0.717, 0.889],
+      "color_variation": 0.51,
+      "opacity": 0.78,
+      "bands": 87,
+      "divisions": 5,
+      "dust": 0.12,
+      "seed": 738542
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:halcyra",
+  "kind": "star",
+  "mass": 46981494,
+  "radius": 522,
+  "position": [0, 0, 0],
+  "luminosity": 0.00444,
+  "appearance": {
+    "color": [1, 0.531, 0.262],
+    "brightness": 0.683
+  }
+}

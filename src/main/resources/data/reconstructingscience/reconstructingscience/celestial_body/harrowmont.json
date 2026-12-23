@@ -1,0 +1,32 @@
+{
+  "dimension": "reconstructingscience:harrowmont",
+  "kind": "star",
+  "mass": 211715882,
+  "radius": 984,
+  "position": [0, 0, 0],
+  "luminosity": 0.874,
+  "appearance": {
+    "color": [1, 0.902, 0.771],
+    "brightness": 0.991,
+    "nebula": {
+      "style": "bubble",
+      "radius": 114500,
+      "inner_radius": 13330,
+      "density": 1.13,
+      "haze": 0.23,
+      "turbulence": 0.77,
+      "structure_scale": 1.05,
+      "colors": [
+        [0.975, 0.751, 0.48],
+        [0.142, 0.915, 0.233],
+        [0.481, 0.62, 0.927]
+      ],
+      "glow": 0.37,
+      "shadow_strength": 0.41,
+      "inclination": -14,
+      "tilt_direction": 37,
+      "rotation_speed": 0.37,
+      "seed": 46016
+    }
+  }
+}

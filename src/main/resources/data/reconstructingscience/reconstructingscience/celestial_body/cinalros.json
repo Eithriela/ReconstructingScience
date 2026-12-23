@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:aldemar",
+  "kind": "planet",
+  "mass": 625986,
+  "radius": 350,
+  "position": [-6892, 869, 24065],
+  "appearance": {
+    "color": [0.443, 0.311, 0.264],
+    "texture": "reconstructingscience:textures/planet/volcanic1.png",
+    "atmosphere": {
+      "height": 47,
+      "density": 1.913,
+      "color": [0.878, 0.507, 0.328]
+    }
+  }
+}

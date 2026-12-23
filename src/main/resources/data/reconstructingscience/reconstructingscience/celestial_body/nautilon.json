@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:nautilon",
+  "kind": "star",
+  "mass": 217648748,
+  "radius": 995,
+  "position": [0, 0, 0],
+  "luminosity": 0.963,
+  "appearance": {
+    "color": [1, 0.914, 0.791],
+    "brightness": 0.997
+  }
+}

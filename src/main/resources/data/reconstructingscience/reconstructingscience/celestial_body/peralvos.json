@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:seraphel",
+  "kind": "planet",
+  "mass": 3060227,
+  "radius": 619,
+  "position": [-12579, 132, -5229],
+  "appearance": {
+    "color": [0.261, 0.309, 0.298],
+    "texture": "reconstructingscience:textures/planet/alpine.png",
+    "atmosphere": {
+      "height": 91,
+      "density": 0.927,
+      "color": [0.322, 0.531, 1]
+    },
+    "clouds": {
+      "altitude": 20,
+      "thickness": 36,
+      "coverage": 0.713,
+      "scale": 0.547,
+      "speed": 8.939
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:farrowgate",
+  "kind": "planet",
+  "mass": 7955534,
+  "radius": 922,
+  "position": [535, -236, -10985],
+  "appearance": {
+    "color": [0.319, 0.442, 0.271],
+    "texture": "reconstructingscience:textures/planet/rocky1.png",
+    "atmosphere": {
+      "height": 80,
+      "density": 0.199,
+      "color": [0.549, 0.785, 0.441]
+    }
+  }
+}

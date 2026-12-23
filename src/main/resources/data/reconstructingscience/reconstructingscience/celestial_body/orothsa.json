@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:rigantis",
+  "kind": "planet",
+  "mass": 1667912,
+  "radius": 488,
+  "position": [-5148, -268, 2794],
+  "appearance": {
+    "color": [0.261, 0.309, 0.298],
+    "texture": "reconstructingscience:textures/planet/alpine.png",
+    "atmosphere": {
+      "height": 72,
+      "density": 1.048,
+      "color": [0.284, 0.557, 1]
+    },
+    "clouds": {
+      "altitude": 20,
+      "thickness": 40,
+      "coverage": 0.968,
+      "scale": 0.544,
+      "speed": 7.037
+    }
+  }
+}

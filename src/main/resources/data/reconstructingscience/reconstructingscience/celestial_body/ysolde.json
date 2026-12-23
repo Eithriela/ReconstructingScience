@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:ysolde",
+  "kind": "star",
+  "mass": 4474005582,
+  "radius": 11148,
+  "position": [0, 0, 0],
+  "luminosity": 327,
+  "appearance": {
+    "color": [0.67, 0.779, 1],
+    "brightness": 1.503
+  }
+}

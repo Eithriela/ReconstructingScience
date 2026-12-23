@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:corvane",
+  "kind": "star",
+  "mass": 204358926,
+  "radius": 969,
+  "position": [0, 0, 0],
+  "luminosity": 0.772,
+  "appearance": {
+    "color": [1, 0.894, 0.759],
+    "brightness": 0.982
+  }
+}

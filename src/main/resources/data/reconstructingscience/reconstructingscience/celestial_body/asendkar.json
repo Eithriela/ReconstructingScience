@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:marivel",
+  "kind": "planet",
+  "mass": 9781090,
+  "radius": 926,
+  "position": [36, 3056, 55415],
+  "appearance": {
+    "color": [0.227, 0.287, 0.237],
+    "texture": "reconstructingscience:textures/planet/swamp2.png",
+    "atmosphere": {
+      "height": 135,
+      "density": 1.094,
+      "color": [0.468, 0.662, 0.94]
+    },
+    "clouds": {
+      "altitude": 31,
+      "thickness": 46,
+      "coverage": 1.176,
+      "scale": 0.535,
+      "speed": 6.365
+    }
+  }
+}

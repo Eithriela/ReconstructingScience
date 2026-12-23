@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:aldemar",
+  "kind": "star",
+  "mass": 142148408,
+  "radius": 832,
+  "position": [0, 0, 0],
+  "luminosity": 0.216,
+  "appearance": {
+    "color": [1, 0.772, 0.565],
+    "brightness": 0.898
+  }
+}

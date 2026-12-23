@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:hesperion",
+  "kind": "planet",
+  "mass": 1796819,
+  "radius": 515,
+  "position": [-4678, 128, -16832],
+  "appearance": {
+    "color": [0.261, 0.309, 0.298],
+    "texture": "reconstructingscience:textures/planet/alpine.png",
+    "atmosphere": {
+      "height": 80,
+      "density": 1.16,
+      "color": [0.332, 0.534, 0.989]
+    },
+    "clouds": {
+      "altitude": 21,
+      "thickness": 17,
+      "coverage": 0.916,
+      "scale": 0.693,
+      "speed": 4.489
+    }
+  }
+}

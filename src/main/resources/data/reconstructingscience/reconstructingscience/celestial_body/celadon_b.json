@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:celadon",
+  "kind": "star",
+  "mass": 135798746,
+  "radius": 816,
+  "position": [-67223, 3962, -90245],
+  "luminosity": 0.184,
+  "appearance": {
+    "color": [1, 0.759, 0.544],
+    "brightness": 0.888
+  }
+}

@@ -20,8 +20,8 @@ Power cable - simple FE transfer.
 
 Control Terminal - essentially acts as a flight control computer that has two modes - anti-gravity and pilot mode. Press R to enable Pilot mode and steer a ship. Anti-gravity just keeps a ship steady in the air. Any thruster from Create: Propulsion Simulated can be linked to the Control Terminal.
 Control Seat - can be linked to the Control Terminal. Pilot mode is only active while seated in a linked Control Seat.
-Linker - right click thrusters or a seat and then the Control Terminal to link them together
-Warp Core - warps the sublevel to other star systems. No fuel usage (for now)
+Linker - right click thrusters, a seat or a Warp Core and then the Control Terminal to link them together
+Warp Core - warps the sublevel to other star systems. A jump uses as much fuel as its distance on the star map, squared: 4 for 2 units, 9 for 3 units. The star map shows the cost of each jump. One Stabilised Metallic Hydrogen inserted with a hopper, funnel or chute is 1 fuel and a Compressed Stabilised Metallic Hydrogen block is 9, up to 100. Right click it with a Fuel Tank Upgrade to raise that by 1, or sneak and right click to use the whole stack, up to 100,000. The core keeps its upgrades when you break it. Right click it to pick a star on the star map, or link it to the Control Terminal and press M in the linked Control Seat. It's also a CC: Tweaked peripheral (warp_core) with getFuelLevel(), getDestination() and setDestination(name), and a wired modem fits on any side.
 
 And a few building blocks.
 Space travel:
@@ -36,6 +36,7 @@ Optional nebulae also rendered by the shader with an option to be turned off in 
 Objects in space are static (for now). 
 Asteroids made of blocks, 10 to 50 blocks wide, generate close together in one or two flat belts around each star, with a few scattered in between. Stone, deepslate and blackstone asteroids are full of ore. Ice asteroids have a Metallic Hydrogen vein (with Create: Ore Excavation). Which types are common depends on the distance from the star, scaled by its luminosity. The server log lists where the belts are. They only generate in new chunks.
 Different star systems are also defined in the datapack as separate dimensions, but tagged as reconstructingscience:space
+Their positions on the Warp Core's star map are in data/reconstructingscience/reconstructingscience/star_map.json. A star system that isn't in it doesn't show up on the map.
 Currently the mod doesn't add any other planet as a separate dimension so if you travel to another planet besides the overworld and enter the atmosphere nothing will happen and you'll fall through the planet. Dimensions for each planet are also defined in the datapack so feel free to do whatever you want.
 
 Complementary Unbound patch - works on top of the EuphoriaPatches patched version and needs Solas v3.3 to get a Milky Way texture.

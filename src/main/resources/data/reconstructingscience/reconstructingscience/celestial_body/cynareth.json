@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:cynareth",
+  "kind": "star",
+  "mass": 172851443,
+  "radius": 903,
+  "position": [0, 0, 0],
+  "luminosity": 0.429,
+  "appearance": {
+    "color": [1, 0.829, 0.656],
+    "brightness": 0.942,
+    "nebula": {
+      "style": "veil",
+      "radius": 29900,
+      "inner_radius": 1820,
+      "density": 0.85,
+      "haze": 0.31,
+      "turbulence": 0.26,
+      "structure_scale": 1.78,
+      "colors": [
+        [0.555, 0.86, 0.445],
+        [0.382, 0.926, 0.874],
+        [0.288, 0.243, 0.863]
+      ],
+      "glow": 0.07,
+      "shadow_strength": 0.52,
+      "inclination": -3,
+      "tilt_direction": 180,
+      "seed": 324718
+    }
+  }
+}

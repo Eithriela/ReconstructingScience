@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:ondara",
+  "kind": "star",
+  "mass": 99872602,
+  "radius": 717,
+  "position": [-1942, 178, -4804],
+  "luminosity": 0.0626,
+  "appearance": {
+    "color": [1, 0.715, 0.474],
+    "brightness": 0.823
+  }
+}

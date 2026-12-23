@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:norvane",
+  "kind": "planet",
+  "mass": 3797772,
+  "radius": 647,
+  "position": [-5821, -98, -648],
+  "appearance": {
+    "color": [0.405, 0.462, 0.56],
+    "texture": "reconstructingscience:textures/planet/snowyocean1.png",
+    "atmosphere": {
+      "height": 102,
+      "density": 1.319,
+      "color": [0.324, 0.511, 0.998]
+    },
+    "clouds": {
+      "altitude": 27,
+      "thickness": 47,
+      "coverage": 0.723,
+      "scale": 0.793,
+      "speed": 9.972
+    }
+  }
+}

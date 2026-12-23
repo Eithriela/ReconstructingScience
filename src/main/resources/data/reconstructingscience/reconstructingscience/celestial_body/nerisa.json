@@ -1,0 +1,32 @@
+{
+  "dimension": "reconstructingscience:nerisa",
+  "kind": "star",
+  "mass": 162977604,
+  "radius": 881,
+  "position": [0, 0, 0],
+  "luminosity": 0.349,
+  "appearance": {
+    "color": [1, 0.81, 0.626],
+    "brightness": 0.929,
+    "nebula": {
+      "style": "bubble",
+      "radius": 95100,
+      "inner_radius": 9990,
+      "density": 0.64,
+      "haze": 0.24,
+      "turbulence": 0.81,
+      "structure_scale": 1.03,
+      "colors": [
+        [0.867, 0.324, 0.565],
+        [0.484, 0.957, 0.253],
+        [0.155, 0.327, 0.965],
+        [0.844, 0.4, 0.443]
+      ],
+      "glow": 0.19,
+      "shadow_strength": 0.54,
+      "inclination": 26,
+      "tilt_direction": 273,
+      "seed": 511782
+    }
+  }
+}

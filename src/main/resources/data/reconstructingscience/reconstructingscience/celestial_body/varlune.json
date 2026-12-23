@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:uradel",
+  "kind": "planet",
+  "mass": 2019788,
+  "radius": 517,
+  "position": [-12976, -440, 4924],
+  "appearance": {
+    "color": [0.654, 0.518, 0.407],
+    "texture": "reconstructingscience:textures/planet/venusian2.png",
+    "atmosphere": {
+      "height": 73,
+      "density": 3.808,
+      "color": [0.709, 0.518, 0.314]
+    }
+  }
+}

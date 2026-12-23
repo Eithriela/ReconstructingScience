@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:cynareth",
+  "kind": "planet",
+  "mass": 5980711,
+  "radius": 783,
+  "position": [-1486, -533, 9693],
+  "appearance": {
+    "color": [0.326, 0.322, 0.389],
+    "texture": "reconstructingscience:textures/planet/rocky3.png",
+    "atmosphere": {
+      "height": 69,
+      "density": 0.179,
+      "color": [0.665, 0.645, 0.738]
+    }
+  }
+}

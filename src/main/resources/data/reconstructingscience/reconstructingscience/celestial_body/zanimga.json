@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:sidonia",
+  "kind": "planet",
+  "mass": 17165876,
+  "radius": 1509,
+  "position": [9679, 346, -29202],
+  "appearance": {
+    "color": [0.415, 0.307, 0.08],
+    "texture": "reconstructingscience:textures/planet/gas_giant_24.png",
+    "atmosphere": {
+      "height": 104,
+      "density": 1.571,
+      "color": [0.928, 0.617, 0.173]
+    },
+    "rings": {
+      "inner_radius": 1982,
+      "outer_radius": 3298,
+      "inclination": 26,
+      "tilt_direction": 99,
+      "style": "banded",
+      "color": [0.799, 0.733, 0.641],
+      "outer_color": [0.829, 0.737, 0.503],
+      "color_variation": 0.33,
+      "opacity": 0.85,
+      "bands": 42,
+      "divisions": 5,
+      "dust": 0.06,
+      "seed": 503512
+    }
+  }
+}

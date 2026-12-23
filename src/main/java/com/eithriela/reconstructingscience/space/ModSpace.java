@@ -17,6 +17,8 @@ import net.neoforged.neoforge.registries.DataPackRegistryEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import java.util.Optional;
+
 /** Registers the space dimension's pieces: the celestial body registry, the chunk generator and the event handlers. */
 public final class ModSpace {
     /** Datapack registry of celestial bodies. Synced to clients, which need it to apply gravity to the local player. */
@@ -38,8 +40,8 @@ public final class ModSpace {
     public static final TagKey<Biome> SPACE_ORE_VEINS =
             TagKey.create(Registries.BIOME, ReconstructingScience.id("space_ore_veins"));
 
-    /** The space dimension shipped with the mod. */
-    public static final ResourceKey<Level> SPACE = ResourceKey.create(Registries.DIMENSION, ReconstructingScience.id("space"));
+    /** The star system of the overworld's planet, Sol. */
+    public static final ResourceKey<Level> SPACE = ResourceKey.create(Registries.DIMENSION, ReconstructingScience.id("sol"));
 
     private static final DeferredRegister<MapCodec<? extends ChunkGenerator>> CHUNK_GENERATORS =
             DeferredRegister.create(Registries.CHUNK_GENERATOR, ReconstructingScience.MODID);
@@ -70,5 +72,17 @@ public final class ModSpace {
     /** Whether {@code level} is a space dimension (its dimension type is in {@link #SPACE_TAG}). */
     public static boolean isSpace(Level level) {
         return level.dimensionTypeRegistration().is(SPACE_TAG);
+    }
+
+    /**
+     * The star system {@code level} is in: its own dimension if that is space, otherwise the space dimension of the body
+     * whose surface it is. Empty anywhere else (the Nether, for example).
+     */
+    public static Optional<ResourceKey<Level>> starSystemOf(Level level) {
+        if (isSpace(level)) return Optional.of(level.dimension());
+        return level.registryAccess().registryOrThrow(CELESTIAL_BODY).stream()
+                .filter(body -> body.surface().map(s -> s.dimension().equals(level.dimension())).orElse(false))
+                .map(CelestialBody::dimension)
+                .findFirst();
     }
 }

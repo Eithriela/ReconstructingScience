@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:iridane",
+  "kind": "planet",
+  "mass": 3392578,
+  "radius": 663,
+  "position": [9718, -333, 6577],
+  "appearance": {
+    "color": [0.413, 0.303, 0.245],
+    "texture": "reconstructingscience:textures/planet/volcanic7.png",
+    "atmosphere": {
+      "height": 82,
+      "density": 0.928,
+      "color": [0.872, 0.49, 0.296]
+    }
+  }
+}

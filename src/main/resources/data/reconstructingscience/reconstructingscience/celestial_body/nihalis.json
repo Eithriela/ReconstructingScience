@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:nihalis",
+  "kind": "star",
+  "mass": 100949225,
+  "radius": 720,
+  "position": [0, 0, 0],
+  "luminosity": 0.065,
+  "appearance": {
+    "color": [1, 0.715, 0.476],
+    "brightness": 0.825
+  }
+}

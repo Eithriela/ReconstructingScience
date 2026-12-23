@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:fyrnath",
+  "kind": "planet",
+  "mass": 3192793,
+  "radius": 619,
+  "position": [18307, 1013, 3527],
+  "appearance": {
+    "color": [0.443, 0.311, 0.264],
+    "texture": "reconstructingscience:textures/planet/volcanic1.png",
+    "atmosphere": {
+      "height": 72,
+      "density": 1.604,
+      "color": [0.867, 0.516, 0.318]
+    }
+  }
+}

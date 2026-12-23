@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:morwenna",
+  "kind": "planet",
+  "mass": 3921551,
+  "radius": 728,
+  "position": [-68602, 3457, 54041],
+  "appearance": {
+    "color": [0.794, 0.907, 0.95],
+    "texture": "reconstructingscience:textures/planet/icy3.png",
+    "atmosphere": {
+      "height": 70,
+      "density": 0.128,
+      "color": [0.601, 0.784, 0.926]
+    }
+  }
+}

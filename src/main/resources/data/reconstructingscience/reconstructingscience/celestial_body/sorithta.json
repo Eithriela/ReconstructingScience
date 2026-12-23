@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:varuna",
+  "kind": "planet",
+  "mass": 2929623,
+  "radius": 622,
+  "position": [-4219, -191, 5080],
+  "appearance": {
+    "color": [0.173, 0.4, 0.434],
+    "texture": "reconstructingscience:textures/planet/terrestrial2.png",
+    "atmosphere": {
+      "height": 94,
+      "density": 1.174,
+      "color": [0.213, 0.48, 0.988]
+    },
+    "clouds": {
+      "altitude": 26,
+      "thickness": 35,
+      "coverage": 1.154,
+      "scale": 0.779,
+      "speed": 9.285
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:icarion",
+  "kind": "star",
+  "mass": 318461196,
+  "radius": 1923,
+  "position": [0, 0, 0],
+  "luminosity": 3.65,
+  "appearance": {
+    "color": [0.957, 0.96, 0.988],
+    "brightness": 1.095
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:nerisa",
+  "kind": "planet",
+  "mass": 500864,
+  "radius": 336,
+  "position": [-55089, 150, 4354],
+  "appearance": {
+    "color": [0.682, 0.653, 0.642],
+    "texture": "reconstructingscience:textures/planet/icy6.png",
+    "atmosphere": {
+      "height": 32,
+      "density": 0.33,
+      "color": [0.737, 0.809, 0.898]
+    }
+  }
+}

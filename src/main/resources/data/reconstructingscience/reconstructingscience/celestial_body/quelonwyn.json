@@ -1,0 +1,30 @@
+{
+  "dimension": "reconstructingscience:estheria",
+  "kind": "planet",
+  "mass": 30159780,
+  "radius": 1710,
+  "position": [-9137, 468, 16504],
+  "appearance": {
+    "color": [0.755, 0.625, 0.527],
+    "texture": "reconstructingscience:textures/planet/gas_giant_12.png",
+    "atmosphere": {
+      "height": 144,
+      "density": 2.152,
+      "color": [0.922, 0.724, 0.573]
+    },
+    "rings": {
+      "inner_radius": 2931,
+      "outer_radius": 3973,
+      "inclination": 31,
+      "tilt_direction": 168,
+      "style": "diffuse",
+      "color": [0.851, 0.717, 0.476],
+      "color_variation": 0.23,
+      "opacity": 0.21,
+      "bands": 6,
+      "divisions": 0,
+      "dust": 0.91,
+      "seed": 843482
+    }
+  }
+}

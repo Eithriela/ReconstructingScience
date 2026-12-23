@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:nautilon",
+  "kind": "planet",
+  "mass": 1389773,
+  "radius": 470,
+  "position": [19231, 2679, -45323],
+  "appearance": {
+    "color": [0.173, 0.4, 0.434],
+    "texture": "reconstructingscience:textures/planet/terrestrial2.png",
+    "atmosphere": {
+      "height": 73,
+      "density": 0.919,
+      "color": [0.207, 0.488, 1]
+    },
+    "clouds": {
+      "altitude": 17,
+      "thickness": 18,
+      "coverage": 1.164,
+      "scale": 0.64,
+      "speed": 8.735
+    }
+  }
+}

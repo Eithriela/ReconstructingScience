@@ -45,11 +45,16 @@ public class ModItems {
             () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> SOLAR_SAIL = ITEMS.register("solar_sail",
             () -> new Item(new Item.Properties()));
+    // Right-clicking a Warp Core with it raises the core's fuel capacity by one.
+    public static final DeferredItem<FuelTankUpgradeItem> FUEL_TANK_UPGRADE = ITEMS.register("fuel_tank_upgrade",
+            () -> new FuelTankUpgradeItem(new Item.Properties()));
     // The transitional items of the Create sequenced assemblies above (shown with an assembly progress bar).
     public static final DeferredItem<SequencedAssemblyItem> UNFINISHED_FLIGHT_DATA_PROCESSING_UNIT =
             ITEMS.register("unfinished_flight_data_processing_unit",
                     () -> new SequencedAssemblyItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<SequencedAssemblyItem> UNFINISHED_SOLAR_SAIL = ITEMS.register("unfinished_solar_sail",
+            () -> new SequencedAssemblyItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<SequencedAssemblyItem> UNFINISHED_UPGRADE_CASING = ITEMS.register("unfinished_upgrade_casing",
             () -> new SequencedAssemblyItem(new Item.Properties().stacksTo(1)));
 
     public static final DeferredItem<LinkerItem> LINKER = ITEMS.register("linker",

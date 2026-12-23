@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:eldraxis",
+  "kind": "star",
+  "mass": 22194349208,
+  "radius": 26980,
+  "position": [0, 0, 0],
+  "luminosity": 3710,
+  "appearance": {
+    "color": [0.59, 0.724, 1],
+    "brightness": 1.784
+  }
+}

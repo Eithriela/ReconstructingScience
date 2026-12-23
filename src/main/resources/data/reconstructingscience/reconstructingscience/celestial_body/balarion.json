@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:balarion",
+  "kind": "star",
+  "mass": 132323149,
+  "radius": 807,
+  "position": [0, 0, 0],
+  "luminosity": 0.168,
+  "appearance": {
+    "color": [1, 0.752, 0.534],
+    "brightness": 0.882,
+    "nebula": {
+      "style": "bipolar",
+      "radius": 76600,
+      "inner_radius": 5250,
+      "density": 0.59,
+      "haze": 0.17,
+      "turbulence": 0.55,
+      "structure_scale": 1.76,
+      "colors": [
+        [0.345, 0.896, 0.294],
+        [0.361, 0.809, 0.532]
+      ],
+      "glow": 0.46,
+      "shadow_strength": 0.35,
+      "inclination": 47,
+      "tilt_direction": 141,
+      "rotation_speed": -0.42,
+      "seed": 899329
+    }
+  }
+}

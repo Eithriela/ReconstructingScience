@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:nautilon",
+  "kind": "planet",
+  "mass": 38981810,
+  "radius": 2101,
+  "position": [24962, -906, 21226],
+  "appearance": {
+    "color": [0.687, 0.625, 0.554],
+    "texture": "reconstructingscience:textures/planet/gas_giant_11.png",
+    "atmosphere": {
+      "height": 139,
+      "density": 1.873,
+      "color": [0.895, 0.806, 0.698]
+    },
+    "rings": {
+      "inner_radius": 3865,
+      "outer_radius": 4356,
+      "inclination": 53,
+      "tilt_direction": 263,
+      "style": "uniform",
+      "color": [0.641, 0.71, 0.653],
+      "outer_color": [0.87, 0.901, 0.782],
+      "color_variation": 0.26,
+      "opacity": 0.7,
+      "bands": 18,
+      "divisions": 1,
+      "dust": 0.23,
+      "seed": 699212
+    }
+  }
+}

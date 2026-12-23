@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:celadon",
+  "kind": "planet",
+  "mass": 17981081,
+  "radius": 1567,
+  "position": [-68978, 3829, -78985],
+  "appearance": {
+    "color": [0.606, 0.711, 0.735],
+    "texture": "reconstructingscience:textures/planet/gas_giant_10.png",
+    "atmosphere": {
+      "height": 99,
+      "density": 2.226,
+      "color": [0.735, 0.867, 0.933]
+    }
+  }
+}

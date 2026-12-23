@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:zirconis",
+  "kind": "planet",
+  "mass": 3574798,
+  "radius": 653,
+  "position": [-8026, 357, 12186],
+  "appearance": {
+    "color": [0.461, 0.341, 0.369],
+    "texture": "reconstructingscience:textures/planet/rocky11.png",
+    "atmosphere": {
+      "height": 63,
+      "density": 0.317,
+      "color": [0.801, 0.577, 0.607]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:morwenna",
+  "kind": "planet",
+  "mass": 2855161,
+  "radius": 597,
+  "position": [6515, 41, 8181],
+  "appearance": {
+    "color": [0.492, 0.526, 0.589],
+    "texture": "reconstructingscience:textures/planet/rocky13.png",
+    "atmosphere": {
+      "height": 47,
+      "density": 0.237,
+      "color": [0.65, 0.685, 0.773]
+    }
+  }
+}

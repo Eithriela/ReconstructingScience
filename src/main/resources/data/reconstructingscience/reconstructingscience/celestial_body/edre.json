@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:yvaine",
+  "kind": "planet",
+  "mass": 7206420,
+  "radius": 842,
+  "position": [13742, 1342, -33919],
+  "appearance": {
+    "color": [0.405, 0.462, 0.56],
+    "texture": "reconstructingscience:textures/planet/snowyocean1.png",
+    "atmosphere": {
+      "height": 137,
+      "density": 1.251,
+      "color": [0.281, 0.525, 1]
+    },
+    "clouds": {
+      "altitude": 29,
+      "thickness": 46,
+      "coverage": 1.134,
+      "scale": 0.818,
+      "speed": 2.638
+    }
+  }
+}

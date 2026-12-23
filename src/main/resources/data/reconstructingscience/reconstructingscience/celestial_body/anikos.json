@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:ondara",
+  "kind": "planet",
+  "mass": 25301426,
+  "radius": 1691,
+  "position": [-54836, -1912, -610],
+  "appearance": {
+    "color": [0.191, 0.288, 0.383],
+    "texture": "reconstructingscience:textures/planet/gas_giant_21.png",
+    "atmosphere": {
+      "height": 132,
+      "density": 1.611,
+      "color": [0.341, 0.634, 0.931]
+    },
+    "rings": {
+      "inner_radius": 2598,
+      "outer_radius": 4920,
+      "inclination": -43,
+      "tilt_direction": 330,
+      "style": "diffuse",
+      "color": [0.452, 0.575, 0.619],
+      "outer_color": [0.729, 0.735, 0.592],
+      "color_variation": 0.11,
+      "opacity": 0.2,
+      "bands": 4,
+      "divisions": 0,
+      "dust": 0.89,
+      "seed": 867090
+    }
+  }
+}

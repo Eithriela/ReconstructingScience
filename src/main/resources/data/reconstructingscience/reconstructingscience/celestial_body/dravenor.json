@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:dravenor",
+  "kind": "star",
+  "mass": 196353478,
+  "radius": 953,
+  "position": [0, 0, 0],
+  "luminosity": 0.671,
+  "appearance": {
+    "color": [1, 0.883, 0.74],
+    "brightness": 0.972,
+    "nebula": {
+      "style": "remnant",
+      "radius": 131800,
+      "inner_radius": 15110,
+      "density": 1.25,
+      "haze": 0.24,
+      "turbulence": 0.94,
+      "structure_scale": 1.76,
+      "colors": [
+        [0.753, 0.538, 0.986],
+        [0.875, 0.454, 0.88],
+        [0.728, 0.173, 0.451]
+      ],
+      "glow": 1.31,
+      "shadow_strength": 0.65,
+      "inclination": -38,
+      "tilt_direction": 97,
+      "seed": 897670
+    }
+  }
+}

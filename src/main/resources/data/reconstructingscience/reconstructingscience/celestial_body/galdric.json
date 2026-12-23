@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:galdric",
+  "kind": "star",
+  "mass": 374875490,
+  "radius": 2566,
+  "position": [0, 0, 0],
+  "luminosity": 6.46,
+  "appearance": {
+    "color": [0.84, 0.887, 1],
+    "brightness": 1.14
+  }
+}

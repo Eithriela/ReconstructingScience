@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:farrowgate",
+  "kind": "planet",
+  "mass": 1242541,
+  "radius": 459,
+  "position": [34527, 1894, 5843],
+  "appearance": {
+    "color": [0.549, 0.559, 0.58],
+    "texture": "reconstructingscience:textures/planet/snowy1.png",
+    "atmosphere": {
+      "height": 48,
+      "density": 0.734,
+      "color": [0.585, 0.731, 0.982]
+    }
+  }
+}

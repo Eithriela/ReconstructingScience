@@ -1,0 +1,35 @@
+{
+  "dimension": "reconstructingscience:vesperine",
+  "kind": "planet",
+  "mass": 18197466,
+  "radius": 1510,
+  "position": [-32569, -1314, 38435],
+  "appearance": {
+    "color": [0.415, 0.307, 0.08],
+    "texture": "reconstructingscience:textures/planet/gas_giant_24.png",
+    "atmosphere": {
+      "height": 102,
+      "density": 2.213,
+      "color": [0.912, 0.646, 0.144]
+    },
+    "rings": {
+      "inner_radius": 2554,
+      "outer_radius": 4097,
+      "inclination": 25,
+      "tilt_direction": 79,
+      "style": "banded",
+      "color": [0.879, 0.707, 0.473],
+      "outer_color": [0.603, 0.604, 0.437],
+      "color_variation": 0.33,
+      "opacity": 0.64,
+      "bands": 61,
+      "divisions": 5,
+      "gaps": [
+        { "radius": 3095, "width": 35 },
+        { "radius": 3905, "width": 39 }
+      ],
+      "dust": 0.08,
+      "seed": 46992
+    }
+  }
+}

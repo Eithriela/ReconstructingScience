@@ -1,0 +1,30 @@
+{
+  "dimension": "reconstructingscience:lanthir",
+  "kind": "star",
+  "mass": 322388304,
+  "radius": 1965,
+  "position": [0, 0, 0],
+  "luminosity": 3.81,
+  "appearance": {
+    "color": [0.956, 0.96, 0.991],
+    "brightness": 1.099,
+    "nebula": {
+      "style": "bubble",
+      "radius": 237100,
+      "inner_radius": 24810,
+      "density": 1.06,
+      "haze": 0.1,
+      "turbulence": 0.66,
+      "structure_scale": 0.83,
+      "colors": [
+        [0.793, 0.281, 0.934],
+        [0.395, 0.287, 0.71]
+      ],
+      "glow": 0.2,
+      "shadow_strength": 0.41,
+      "inclination": 54,
+      "tilt_direction": 8,
+      "seed": 326853
+    }
+  }
+}

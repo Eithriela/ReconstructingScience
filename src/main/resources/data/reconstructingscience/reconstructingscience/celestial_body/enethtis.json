@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:calyptra",
+  "kind": "planet",
+  "mass": 55921750,
+  "radius": 2413,
+  "position": [5914, -834, 107013],
+  "appearance": {
+    "color": [0.386, 0.373, 0.336],
+    "texture": "reconstructingscience:textures/planet/gas_giant_32.png",
+    "atmosphere": {
+      "height": 210,
+      "density": 1.896,
+      "color": [0.909, 0.884, 0.788]
+    },
+    "rings": {
+      "inner_radius": 4223,
+      "outer_radius": 7524,
+      "inclination": 65,
+      "tilt_direction": 197,
+      "style": "diffuse",
+      "color": [0.906, 0.919, 0.823],
+      "outer_color": [0.792, 0.659, 0.468],
+      "color_variation": 0.18,
+      "opacity": 0.37,
+      "bands": 6,
+      "divisions": 1,
+      "dust": 0.72,
+      "seed": 228726
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:valdris",
+  "kind": "planet",
+  "mass": 1566945,
+  "radius": 488,
+  "position": [-4235, -1192, 30790],
+  "appearance": {
+    "color": [0.654, 0.518, 0.407],
+    "texture": "reconstructingscience:textures/planet/venusian2.png",
+    "atmosphere": {
+      "height": 69,
+      "density": 3.154,
+      "color": [0.723, 0.56, 0.357]
+    }
+  }
+}

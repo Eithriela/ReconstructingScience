@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:harrowmont",
+  "kind": "planet",
+  "mass": 6106751,
+  "radius": 818,
+  "position": [-3573, 414, 12136],
+  "appearance": {
+    "color": [0.576, 0.539, 0.527],
+    "texture": "reconstructingscience:textures/planet/rocky12.png",
+    "atmosphere": {
+      "height": 72,
+      "density": 0.251,
+      "color": [0.779, 0.713, 0.687]
+    }
+  }
+}

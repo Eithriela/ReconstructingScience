@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:ysolde",
+  "kind": "planet",
+  "mass": 35234005,
+  "radius": 1943,
+  "position": [-203233, 6821, -282317],
+  "appearance": {
+    "color": [0.386, 0.373, 0.336],
+    "texture": "reconstructingscience:textures/planet/gas_giant_32.png",
+    "atmosphere": {
+      "height": 158,
+      "density": 1.406,
+      "color": [0.909, 0.857, 0.785]
+    },
+    "rings": {
+      "inner_radius": 3399,
+      "outer_radius": 4999,
+      "inclination": -30,
+      "tilt_direction": 63,
+      "style": "ringlets",
+      "color": [0.8, 0.752, 0.647],
+      "outer_color": [0.797, 0.785, 0.704],
+      "color_variation": 0.55,
+      "opacity": 0.73,
+      "bands": 13,
+      "divisions": 0,
+      "dust": 0.17,
+      "seed": 836407
+    }
+  }
+}

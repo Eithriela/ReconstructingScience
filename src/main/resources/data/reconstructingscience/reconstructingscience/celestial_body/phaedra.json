@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:phaedra",
+  "kind": "star",
+  "mass": 99690309,
+  "radius": 717,
+  "position": [0, 0, 0],
+  "luminosity": 0.0622,
+  "appearance": {
+    "color": [1, 0.713, 0.472],
+    "brightness": 0.822,
+    "nebula": {
+      "style": "veil",
+      "radius": 47900,
+      "inner_radius": 3030,
+      "density": 1.09,
+      "haze": 0.33,
+      "turbulence": 0.38,
+      "structure_scale": 0.65,
+      "colors": [
+        [0.159, 0.891, 0.154],
+        [0.955, 0.34, 0.98],
+        [0.46, 0.916, 0.425]
+      ],
+      "glow": 0.04,
+      "shadow_strength": 0.36,
+      "inclination": -58,
+      "tilt_direction": 64,
+      "seed": 980595
+    }
+  }
+}

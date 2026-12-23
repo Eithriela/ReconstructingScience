@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:jorvane",
+  "kind": "planet",
+  "mass": 19938917,
+  "radius": 2289,
+  "position": [-3084, 656, 16031],
+  "appearance": {
+    "color": [0.211, 0.178, 0.173],
+    "texture": "reconstructingscience:textures/planet/gas_giant_15.png",
+    "atmosphere": {
+      "height": 161,
+      "density": 2.175,
+      "color": [0.896, 0.75, 0.721]
+    }
+  }
+}

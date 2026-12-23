@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:torvald",
+  "kind": "planet",
+  "mass": 3041963,
+  "radius": 628,
+  "position": [10750, 426, 9007],
+  "appearance": {
+    "color": [0.509, 0.476, 0.342],
+    "texture": "reconstructingscience:textures/planet/arid1.png",
+    "atmosphere": {
+      "height": 74,
+      "density": 0.531,
+      "color": [0.838, 0.74, 0.435]
+    }
+  }
+}

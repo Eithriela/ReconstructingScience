@@ -1,0 +1,30 @@
+{
+  "dimension": "reconstructingscience:elarion",
+  "kind": "star",
+  "mass": 215430485,
+  "radius": 991,
+  "position": [0, 0, 0],
+  "luminosity": 0.929,
+  "appearance": {
+    "color": [1, 0.912, 0.788],
+    "brightness": 0.995,
+    "nebula": {
+      "style": "remnant",
+      "radius": 79400,
+      "inner_radius": 9740,
+      "density": 0.75,
+      "haze": 0.17,
+      "turbulence": 0.61,
+      "structure_scale": 1.36,
+      "colors": [
+        [0.504, 0.728, 0.998],
+        [0.314, 0.842, 0.503]
+      ],
+      "glow": 0.61,
+      "shadow_strength": 0.67,
+      "inclination": 2,
+      "tilt_direction": 305,
+      "seed": 669949
+    }
+  }
+}

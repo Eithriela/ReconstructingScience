@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:rigantis",
+  "kind": "star",
+  "mass": 58908024,
+  "radius": 574,
+  "position": [0, 0, 0],
+  "luminosity": 0.00982,
+  "appearance": {
+    "color": [1, 0.635, 0.372],
+    "brightness": 0.722,
+    "nebula": {
+      "style": "pillars",
+      "radius": 15200,
+      "inner_radius": 4700,
+      "density": 1.03,
+      "haze": 0.23,
+      "turbulence": 0.54,
+      "structure_scale": 0.71,
+      "colors": [
+        [0.781, 0.927, 0.445],
+        [0.858, 0.602, 0.391],
+        [0.853, 0.152, 0.431]
+      ],
+      "glow": 0.52,
+      "shadow_strength": 0.38,
+      "inclination": -43,
+      "tilt_direction": 16,
+      "seed": 828537
+    }
+  }
+}

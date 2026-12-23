@@ -3,6 +3,7 @@ package com.eithriela.reconstructingscience.client;
 import com.eithriela.reconstructingscience.block.control.ControlSeatBlock;
 import com.eithriela.reconstructingscience.network.PilotTargetPayload;
 import com.eithriela.reconstructingscience.network.PilotTogglePayload;
+import com.eithriela.reconstructingscience.network.SeatWarpCorePayload;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.simibubi.create.content.contraptions.actors.seat.SeatEntity;
 import dev.ryanhcode.sable.Sable;
@@ -36,6 +37,9 @@ import org.joml.Vector3f;
 public final class PilotClient {
     public static final KeyMapping PILOT_KEY = new KeyMapping("key.reconstructingscience.pilot_mode",
             InputConstants.Type.KEYSYM, InputConstants.KEY_R, "key.categories.reconstructingscience");
+    /** Opens the star map of the Warp Core linked to the Control Seat's terminal. */
+    public static final KeyMapping STAR_MAP_KEY = new KeyMapping("key.reconstructingscience.star_map",
+            InputConstants.Type.KEYSYM, InputConstants.KEY_M, "key.categories.reconstructingscience");
 
     private static final int CIRCLE_RADIUS = 7;
     private static final int CIRCLE_COLOUR = 0xE055FFFF;
@@ -81,16 +85,21 @@ public final class PilotClient {
         return active && seatPos != null && player != null && player.getVehicle() instanceof SeatEntity;
     }
 
+    private static boolean isInControlSeat(@Nullable LocalPlayer player) {
+        return player != null && player.getVehicle() instanceof SeatEntity seat
+                && player.level().getBlockState(seat.blockPosition()).getBlock() instanceof ControlSeatBlock;
+    }
+
     // Input and syncing
 
     public static void tick() {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer player = mc.player;
         while (PILOT_KEY.consumeClick()) {
-            if (player != null && player.getVehicle() instanceof SeatEntity seat
-                    && mc.level.getBlockState(seat.blockPosition()).getBlock() instanceof ControlSeatBlock) {
-                PacketDistributor.sendToServer(PilotTogglePayload.INSTANCE);
-            }
+            if (isInControlSeat(player)) PacketDistributor.sendToServer(PilotTogglePayload.INSTANCE);
+        }
+        while (STAR_MAP_KEY.consumeClick()) {
+            if (isInControlSeat(player)) PacketDistributor.sendToServer(SeatWarpCorePayload.INSTANCE);
         }
         if (!isPiloting(player)) {
             target = null;

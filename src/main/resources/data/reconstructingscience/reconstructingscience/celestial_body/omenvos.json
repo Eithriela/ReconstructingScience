@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:celadon",
+  "kind": "planet",
+  "mass": 2599132,
+  "radius": 580,
+  "position": [3889, -1448, 34248],
+  "appearance": {
+    "color": [0.3, 0.36, 0.174],
+    "texture": "reconstructingscience:textures/planet/swamp4.png",
+    "atmosphere": {
+      "height": 95,
+      "density": 1.033,
+      "color": [0.479, 0.691, 0.779]
+    },
+    "clouds": {
+      "altitude": 19,
+      "thickness": 28,
+      "coverage": 1.246,
+      "scale": 0.635,
+      "speed": 2.684
+    }
+  }
+}

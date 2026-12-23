@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:belisar",
+  "kind": "star",
+  "mass": 288091821,
+  "radius": 1611,
+  "position": [0, 0, 0],
+  "luminosity": 2.57,
+  "appearance": {
+    "color": [0.991, 0.96, 0.935],
+    "brightness": 1.069,
+    "nebula": {
+      "style": "remnant",
+      "radius": 103600,
+      "inner_radius": 9300,
+      "density": 1.09,
+      "haze": 0.21,
+      "turbulence": 0.75,
+      "structure_scale": 0.66,
+      "colors": [
+        [0.892, 0.487, 0.934],
+        [0.898, 0.139, 0.628]
+      ],
+      "glow": 0.47,
+      "shadow_strength": 0.65,
+      "inclination": -19,
+      "tilt_direction": 235,
+      "rotation_speed": -0.11,
+      "seed": 66885
+    }
+  }
+}

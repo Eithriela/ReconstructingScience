@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:voltane",
+  "kind": "planet",
+  "mass": 1353205,
+  "radius": 479,
+  "position": [30268, 1463, 9095],
+  "appearance": {
+    "color": [0.542, 0.581, 0.586],
+    "texture": "reconstructingscience:textures/planet/icy1.png",
+    "atmosphere": {
+      "height": 46,
+      "density": 0.339,
+      "color": [0.663, 0.799, 0.971]
+    }
+  }
+}

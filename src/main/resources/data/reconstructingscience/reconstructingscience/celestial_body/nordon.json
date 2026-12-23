@@ -1,0 +1,30 @@
+{
+  "dimension": "reconstructingscience:umbriel",
+  "kind": "planet",
+  "mass": 29848255,
+  "radius": 1664,
+  "position": [52558, 154, 25684],
+  "appearance": {
+    "color": [0.699, 0.714, 0.754],
+    "texture": "reconstructingscience:textures/planet/gas_giant_3.png",
+    "atmosphere": {
+      "height": 106,
+      "density": 1.782,
+      "color": [0.828, 0.876, 0.934]
+    },
+    "rings": {
+      "inner_radius": 2804,
+      "outer_radius": 4465,
+      "inclination": -28,
+      "tilt_direction": 329,
+      "style": "banded",
+      "color": [0.731, 0.74, 0.791],
+      "color_variation": 0.57,
+      "opacity": 0.71,
+      "bands": 41,
+      "divisions": 1,
+      "dust": 0.12,
+      "seed": 4890
+    }
+  }
+}

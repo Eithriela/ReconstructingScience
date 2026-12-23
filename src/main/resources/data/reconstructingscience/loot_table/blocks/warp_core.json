@@ -6,7 +6,16 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "reconstructingscience:warp_core"
+          "name": "reconstructingscience:warp_core",
+          "functions": [
+            {
+              "function": "minecraft:copy_components",
+              "source": "block_entity",
+              "include": [
+                "reconstructingscience:fuel_capacity"
+              ]
+            }
+          ]
         }
       ],
       "conditions": [

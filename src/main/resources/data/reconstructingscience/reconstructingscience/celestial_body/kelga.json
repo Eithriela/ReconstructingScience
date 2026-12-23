@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:tarkhan",
+  "kind": "planet",
+  "mass": 5370626,
+  "radius": 791,
+  "position": [3891, 399, 12450],
+  "appearance": {
+    "color": [0.356, 0.372, 0.381],
+    "texture": "reconstructingscience:textures/planet/rocky6.png",
+    "atmosphere": {
+      "height": 74,
+      "density": 0.3,
+      "color": [0.723, 0.778, 0.742]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:phaedra",
+  "kind": "planet",
+  "mass": 2056266,
+  "radius": 521,
+  "position": [-9895, -346, -1186],
+  "appearance": {
+    "color": [0.095, 0.315, 0.418],
+    "texture": "reconstructingscience:textures/planet/terrestrial6.png",
+    "atmosphere": {
+      "height": 84,
+      "density": 0.872,
+      "color": [0.184, 0.475, 0.992]
+    },
+    "clouds": {
+      "altitude": 20,
+      "thickness": 22,
+      "coverage": 0.941,
+      "scale": 0.806,
+      "speed": -8.845
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "dimension": "reconstructingscience:ravenna",
+  "kind": "star",
+  "mass": 52211096,
+  "radius": 546,
+  "position": [0, 0, 0],
+  "luminosity": 0.00643,
+  "appearance": {
+    "color": [1, 0.575, 0.308],
+    "brightness": 0.701,
+    "nebula": {
+      "style": "accretion_disc",
+      "radius": 12000,
+      "inner_radius": 1340,
+      "density": 0.78,
+      "haze": 0.26,
+      "turbulence": 0.43,
+      "structure_scale": 1.78,
+      "colors": [
+        [0.516, 0.947, 0.421],
+        [0.308, 0.519, 0.998],
+        [0.77, 0.33, 0.521]
+      ],
+      "glow": 0.22,
+      "shadow_strength": 0.13,
+      "inclination": 3,
+      "tilt_direction": 44,
+      "rotation_speed": -1.22,
+      "arms": 4,
+      "planet_gaps": 2.1,
+      "seed": 224046
+    }
+  }
+}

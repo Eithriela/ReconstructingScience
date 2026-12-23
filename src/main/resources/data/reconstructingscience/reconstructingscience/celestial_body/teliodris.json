@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:talasea",
+  "kind": "planet",
+  "mass": 56343582,
+  "radius": 1807,
+  "position": [-45492, -12378, -217674],
+  "appearance": {
+    "color": [0.531, 0.609, 0.722],
+    "texture": "reconstructingscience:textures/planet/gas_giant_2.png",
+    "atmosphere": {
+      "height": 126,
+      "density": 1.413,
+      "color": [0.614, 0.716, 0.888]
+    }
+  }
+}

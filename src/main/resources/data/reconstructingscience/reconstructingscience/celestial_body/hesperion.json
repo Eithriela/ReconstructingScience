@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:hesperion",
+  "kind": "star",
+  "mass": 112916179,
+  "radius": 755,
+  "position": [0, 0, 0],
+  "luminosity": 0.0963,
+  "appearance": {
+    "color": [1, 0.724, 0.489],
+    "brightness": 0.848
+  }
+}

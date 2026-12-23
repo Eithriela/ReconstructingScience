@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:valdris",
+  "kind": "planet",
+  "mass": 7060585,
+  "radius": 904,
+  "position": [25521, 1930, -144663],
+  "appearance": {
+    "color": [0.542, 0.581, 0.586],
+    "texture": "reconstructingscience:textures/planet/icy1.png",
+    "atmosphere": {
+      "height": 74,
+      "density": 0.359,
+      "color": [0.683, 0.816, 0.942]
+    }
+  }
+}

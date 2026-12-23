@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:rhoswyn",
+  "kind": "planet",
+  "mass": 28708548,
+  "radius": 1599,
+  "position": [-10973, 35, -4510],
+  "appearance": {
+    "color": [0.697, 0.567, 0.534],
+    "texture": "reconstructingscience:textures/planet/gas_giant_33.png",
+    "atmosphere": {
+      "height": 124,
+      "density": 2.295,
+      "color": [0.923, 0.689, 0.661]
+    }
+  }
+}

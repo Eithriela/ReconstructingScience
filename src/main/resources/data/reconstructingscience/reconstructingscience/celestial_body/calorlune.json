@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:rhoswyn",
+  "kind": "planet",
+  "mass": 1249207,
+  "radius": 452,
+  "position": [-12059, 197, 13162],
+  "appearance": {
+    "color": [0.391, 0.576, 0.424],
+    "texture": "reconstructingscience:textures/planet/rocky7.png",
+    "atmosphere": {
+      "height": 41,
+      "density": 0.224,
+      "color": [0.513, 0.765, 0.57]
+    }
+  }
+}

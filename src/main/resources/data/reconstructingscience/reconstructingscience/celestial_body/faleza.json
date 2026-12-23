@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:nerisa",
+  "kind": "planet",
+  "mass": 3474529,
+  "radius": 620,
+  "position": [8466, -450, 387],
+  "appearance": {
+    "color": [0.413, 0.303, 0.245],
+    "texture": "reconstructingscience:textures/planet/volcanic7.png",
+    "atmosphere": {
+      "height": 73,
+      "density": 1.089,
+      "color": [0.853, 0.524, 0.315]
+    }
+  }
+}

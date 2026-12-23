@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:seraphel",
+  "kind": "star",
+  "mass": 99690309,
+  "radius": 717,
+  "position": [0, 0, 0],
+  "luminosity": 0.0622,
+  "appearance": {
+    "color": [1, 0.715, 0.475],
+    "brightness": 0.822
+  }
+}

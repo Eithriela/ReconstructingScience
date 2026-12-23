@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:elarion",
+  "kind": "planet",
+  "mass": 2378540,
+  "radius": 550,
+  "position": [-781, 179, -8625],
+  "appearance": {
+    "color": [0.514, 0.47, 0.411],
+    "texture": "reconstructingscience:textures/planet/rocky19.png",
+    "atmosphere": {
+      "height": 54,
+      "density": 0.239,
+      "color": [0.805, 0.727, 0.625]
+    }
+  }
+}

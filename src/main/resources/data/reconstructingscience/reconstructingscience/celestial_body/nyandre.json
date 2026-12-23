@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:dalmora",
+  "kind": "planet",
+  "mass": 6220761,
+  "radius": 782,
+  "position": [10624, -103, -8336],
+  "appearance": {
+    "color": [0.413, 0.303, 0.245],
+    "texture": "reconstructingscience:textures/planet/volcanic7.png",
+    "atmosphere": {
+      "height": 100,
+      "density": 0.803,
+      "color": [0.871, 0.533, 0.331]
+    }
+  }
+}

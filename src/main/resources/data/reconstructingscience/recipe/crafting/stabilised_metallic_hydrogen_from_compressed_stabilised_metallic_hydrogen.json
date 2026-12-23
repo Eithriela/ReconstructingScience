@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reconstructingscience:compressed_stabilised_metallic_hydrogen"
+    }
+  ],
+  "result": {
+    "id": "reconstructingscience:stabilised_metallic_hydrogen",
+    "count": 9
+  }
+}

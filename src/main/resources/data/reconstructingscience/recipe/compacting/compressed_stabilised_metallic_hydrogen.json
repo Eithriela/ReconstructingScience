@@ -1,0 +1,37 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "item": "reconstructingscience:stabilised_metallic_hydrogen"
+    },
+    {
+      "item": "reconstructingscience:stabilised_metallic_hydrogen"
+    },
+    {
+      "item": "reconstructingscience:stabilised_metallic_hydrogen"
+    },
+    {
+      "item": "reconstructingscience:stabilised_metallic_hydrogen"
+    },
+    {
+      "item": "reconstructingscience:stabilised_metallic_hydrogen"
+    },
+    {
+      "item": "reconstructingscience:stabilised_metallic_hydrogen"
+    },
+    {
+      "item": "reconstructingscience:stabilised_metallic_hydrogen"
+    },
+    {
+      "item": "reconstructingscience:stabilised_metallic_hydrogen"
+    },
+    {
+      "item": "reconstructingscience:stabilised_metallic_hydrogen"
+    }
+  ],
+  "results": [
+    {
+      "id": "reconstructingscience:compressed_stabilised_metallic_hydrogen"
+    }
+  ]
+}

@@ -1,13 +1,19 @@
 package com.eithriela.reconstructingscience.block.warp;
 
+import com.eithriela.reconstructingscience.item.ModDataComponents;
 import com.eithriela.reconstructingscience.network.WarpCoreOpenPayload;
 import com.eithriela.reconstructingscience.space.WarpDrive;
 import com.mojang.serialization.MapCodec;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -22,12 +28,14 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.network.PacketDistributor;
+
+import java.util.List;
 
 /**
- * The Warp Core: moves the ship it is on to another star system. Right-click opens a GUI listing the star systems
- * (every space dimension); a rising redstone signal then warps the ship, with everyone aboard, to the selected one.
- * See {@link WarpDrive}.
+ * The Warp Core: moves the ship it is on to another star system. Right-click opens a GUI with a map of the star systems
+ * (see {@link com.eithriela.reconstructingscience.space.StarMap}); a rising redstone signal then warps
+ * the ship, with everyone aboard, to the selected one, if the core has enough fuel. See {@link WarpDrive}.
+ * Fuel Tank Upgrades raise its fuel capacity (see {@link com.eithriela.reconstructingscience.item.FuelTankUpgradeItem}).
  */
 public class WarpCoreBlock extends Block implements EntityBlock {
     public static final MapCodec<WarpCoreBlock> CODEC = simpleCodec(WarpCoreBlock::new);
@@ -68,14 +76,32 @@ public class WarpCoreBlock extends Block implements EntityBlock {
         return SHAPE;
     }
 
+    /**
+     * Every face supports attachments as if the block were full. CC: Tweaked's wired modems need a face that is sturdy
+     * at its centre, which the open sides are not.
+     */
+    @Override
+    protected VoxelShape getBlockSupportShape(BlockState state, BlockGetter level, BlockPos pos) {
+        return Shapes.block();
+    }
+
+    /** The item of an upgraded core shows its capacity. */
+    @Override
+    public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        super.appendHoverText(stack, context, tooltip, flag);
+        Integer capacity = stack.get(ModDataComponents.FUEL_CAPACITY.get());
+        if (capacity != null) {
+            tooltip.add(Component.translatable("message.reconstructingscience.warp_core.fuel_capacity", capacity)
+                    .withStyle(ChatFormatting.GRAY));
+        }
+    }
+
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
                                                BlockHitResult hitResult) {
-        if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer
+        if (player instanceof ServerPlayer serverPlayer
                 && level.getBlockEntity(pos) instanceof WarpCoreBlockEntity core) {
-            // The server knows every dimension and its type; the client only knows the one it is in.
-            PacketDistributor.sendToPlayer(serverPlayer, new WarpCoreOpenPayload(pos,
-                    WarpDrive.starSystems(serverLevel.getServer()), core.getDestinationId()));
+            WarpCoreOpenPayload.send(serverPlayer, core, false);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
@@ -90,6 +116,14 @@ public class WarpCoreBlock extends Block implements EntityBlock {
         if (powered && level instanceof ServerLevel serverLevel) {
             WarpDrive.request(serverLevel, pos);
         }
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof WarpCoreBlockEntity core) {
+            core.dropFuel();
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
     @Override

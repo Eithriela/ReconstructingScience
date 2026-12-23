@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:tavaris",
+  "kind": "planet",
+  "mass": 3304307,
+  "radius": 604,
+  "position": [9728, 115, -4547],
+  "appearance": {
+    "color": [0.326, 0.186, 0.164],
+    "texture": "reconstructingscience:textures/planet/volcanic2.png",
+    "atmosphere": {
+      "height": 78,
+      "density": 1.714,
+      "color": [0.881, 0.392, 0.234]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:isenvar",
+  "kind": "planet",
+  "mass": 6308897,
+  "radius": 779,
+  "position": [-16062, -2192, -37588],
+  "appearance": {
+    "color": [0.426, 0.176, 0.132],
+    "texture": "reconstructingscience:textures/planet/volcanic5.png",
+    "atmosphere": {
+      "height": 100,
+      "density": 1.339,
+      "color": [0.85, 0.27, 0.108]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:talasea",
+  "kind": "planet",
+  "mass": 2929047,
+  "radius": 623,
+  "position": [47938, -1951, -6871],
+  "appearance": {
+    "color": [0.847, 0.656, 0.807],
+    "texture": "reconstructingscience:textures/planet/rocky9.png",
+    "atmosphere": {
+      "height": 54,
+      "density": 0.251,
+      "color": [0.776, 0.611, 0.7]
+    }
+  }
+}

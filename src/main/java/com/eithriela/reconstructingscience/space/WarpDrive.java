@@ -44,8 +44,11 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.UnaryOperator;
 
 /**
  * Warps ships between star systems. A star system is a space dimension: every dimension whose type is tagged
@@ -59,6 +62,9 @@ import java.util.UUID;
  * ticked, never during physics, the same way {@link SpaceTransfers} moves ships. The ship's centre of mass arrives
  * {@link #ARRIVAL_DISTANCE} blocks above the surface of the destination's star, on the star's +x side. Orientation,
  * velocity and spin are unchanged.
+ *
+ * <p>A jump needs fuel in the Warp Core for its distance on the star map, squared ({@link #fuelCost}), so the core's
+ * capacity limits how far it can go. The fuel is used up as the ship arrives, so a warp that is called off costs nothing.
  *
  * <p>The jump points the way the ship's Control Seat faced when the warp began ({@link #warpAxis}), the same for
  * everyone aboard and fixed in space, so players can look around it.
@@ -100,12 +106,64 @@ public final class WarpDrive {
         return systems;
     }
 
+    /**
+     * Finds a star system by its name in the datapack: its dimension's, as in the star map, or that of one of its stars,
+     * each with or without the namespace. If nothing matches exactly, case, underscores, spaces and hyphens are ignored,
+     * so {@code proxima_centauri} finds {@code proximacentauri}.
+     */
+    public static Optional<ResourceLocation> findSystem(MinecraftServer server, String name) {
+        Map<ResourceLocation, ResourceLocation> systemsByName = new LinkedHashMap<>();
+        List<ResourceLocation> systems = starSystems(server);
+        for (ResourceLocation system : systems) systemsByName.put(system, system);
+        for (var entry : server.registryAccess().registryOrThrow(ModSpace.CELESTIAL_BODY).entrySet()) {
+            ResourceLocation system = entry.getValue().dimension().location();
+            if (entry.getValue().kind() == CelestialBody.Kind.STAR && systems.contains(system)) {
+                systemsByName.putIfAbsent(entry.getKey().location(), system);
+            }
+        }
+        List<UnaryOperator<String>> comparisons = List.of(UnaryOperator.identity(),
+                text -> text.toLowerCase(Locale.ROOT).replaceAll("[_\\s-]", ""));
+        for (UnaryOperator<String> form : comparisons) {
+            String wanted = form.apply(name);
+            for (var entry : systemsByName.entrySet()) {
+                ResourceLocation id = entry.getKey();
+                if (wanted.equals(form.apply(id.toString())) || wanted.equals(form.apply(id.getPath()))) {
+                    return Optional.of(entry.getValue());
+                }
+            }
+        }
+        return Optional.empty();
+    }
+
     /** The display name of a star system: {@code dimension.<namespace>.<path>} in the language file, if present. */
     public static Component systemName(ResourceLocation id) {
         String path = id.getPath();
         String fallback = path.isEmpty() ? id.toString()
                 : path.substring(0, 1).toUpperCase(Locale.ROOT) + path.substring(1).replace('_', ' ');
         return Component.translatableWithFallback(id.toLanguageKey("dimension"), fallback);
+    }
+
+    /**
+     * The fuel a jump between two star systems needs: the square of the distance between them on the star map, rounded up.
+     * 2 units cost 4 fuel, 3 units cost 9. A jump is never free: one from a planet's surface to its own system costs 1.
+     */
+    public static int fuelCost(StarMap.Star from, StarMap.Star to) {
+        double x = to.x() - from.x();
+        double y = to.y() - from.y();
+        // Slightly less, so that a rounding error in a whole number does not cost another point.
+        return Math.max((int) Math.ceil(x * x + y * y - 1.0e-6), 1);
+    }
+
+    /** The fuel a jump from {@code level} needs, or empty if it or the destination is not in a star system on the map. */
+    private static OptionalInt fuelCost(ServerLevel level, ResourceKey<Level> destination) {
+        ResourceLocation current = ModSpace.starSystemOf(level).map(ResourceKey::location).orElse(null);
+        StarMap.Star from = null;
+        StarMap.Star to = null;
+        for (StarMap.Star star : StarMap.stars(level.getServer())) {
+            if (star.system().equals(current)) from = star;
+            if (star.system().equals(destination.location())) to = star;
+        }
+        return from == null || to == null ? OptionalInt.empty() : OptionalInt.of(fuelCost(from, to));
     }
 
     /** Asks the Warp Core at {@code pos} to start a warp of its ship at the end of this tick. */
@@ -165,9 +223,23 @@ public final class WarpDrive {
             tell(level, pos, Component.translatable("message.reconstructingscience.warp_core.unavailable", name));
             return;
         }
+        OptionalInt cost = fuelCost(level, destination);
+        if (cost.isEmpty()) {
+            tell(level, pos, Component.translatable("message.reconstructingscience.warp_core.unavailable", name));
+            return;
+        }
+        if (cost.getAsInt() > core.getFuelCapacity()) {
+            tell(level, pos, Component.translatable("message.reconstructingscience.warp_core.out_of_range", name,
+                    cost.getAsInt(), core.getFuelCapacity()));
+            return;
+        }
+        if (core.getFuel() < cost.getAsInt()) {
+            tell(level, pos, notEnoughFuel(core, cost.getAsInt()));
+            return;
+        }
 
         Warp warp = new Warp(level.dimension(), pos.immutable(), ship.getUniqueId(), destination,
-                warpAxis(level, ship, pos));
+                cost.getAsInt(), warpAxis(level, ship, pos));
         warps.put(warp.ship, warp);
         warp.updateAudience(ship);
         ReconstructingScience.LOGGER.info("Ship {} is warping from {} to {}", ship.getUniqueId(),
@@ -183,7 +255,7 @@ public final class WarpDrive {
             warp.abort(server);
             return true;
         }
-        if (!(ThrusterDriver.blockEntityAt(level, warp.core) instanceof WarpCoreBlockEntity)) {
+        if (!(ThrusterDriver.blockEntityAt(level, warp.core) instanceof WarpCoreBlockEntity core)) {
             // Its Warp Core was removed.
             tellNear(level, warp.core, ship, Component.translatable("message.reconstructingscience.warp_core.interrupted"));
             warp.abort(server);
@@ -196,12 +268,17 @@ public final class WarpDrive {
         if (warp.age == ENTER_TICKS && target != null) preloadArrival(target, ship);
         if (warp.age < ENTER_TICKS + HYPERSPACE_TICKS) return false;
 
-        arrive(level, ship, warp, target);
+        arrive(level, ship, core, warp, target);
         return true;
     }
 
-    /** The end of a warp: the ship moves to its destination. */
-    private static void arrive(ServerLevel level, ServerSubLevel ship, Warp warp, @Nullable ServerLevel target) {
+    private static Component notEnoughFuel(WarpCoreBlockEntity core, int cost) {
+        return Component.translatable("message.reconstructingscience.warp_core.no_fuel", core.getFuel(), cost);
+    }
+
+    /** The end of a warp: the ship moves to its destination. Only a jump that gets this far uses fuel. */
+    private static void arrive(ServerLevel level, ServerSubLevel ship, WarpCoreBlockEntity core, Warp warp,
+                               @Nullable ServerLevel target) {
         Component name = systemName(warp.destination.location());
         List<ServerPlayer> listeners = listeners(level, warp.core);
         if (target == null || !ModSpace.isSpace(target)) {
@@ -210,16 +287,25 @@ public final class WarpDrive {
             warp.abort(level.getServer());
             return;
         }
+        if (core.getFuel() < warp.fuelCost) {
+            // Only if the core was replaced during the jump: nothing else takes fuel out.
+            tellNear(level, warp.core, ship, notEnoughFuel(core, warp.fuelCost));
+            warp.abort(level.getServer());
+            return;
+        }
 
         // Find who goes and who is told before the ship leaves, and tell them after they arrived with it.
         List<ServerPlayer> aboard = SubLevelTransfer.playersAboard(ship);
         List<UUID> shipIds = shipIds(ship);
+        // Before the transfer, which saves the ship's blocks and loads them again at the destination.
+        core.addFuel(-warp.fuelCost);
         List<ServerSubLevel> moved = SubLevelTransfer.transfer(ship, target, arrivalPoint(target), null);
         Component message = Component.translatable(moved.isEmpty()
                 ? "message.reconstructingscience.warp_core.failed"
                 : "message.reconstructingscience.warp_core.arrived", name);
         listeners.forEach(player -> player.displayClientMessage(message, true));
         if (moved.isEmpty()) {
+            core.addFuel(warp.fuelCost);
             warp.abort(level.getServer());
             return;
         }
@@ -370,6 +456,8 @@ public final class WarpDrive {
         private final BlockPos core;
         private final UUID ship;
         private final ResourceKey<Level> destination;
+        /** Set when the warp begins, and taken from the Warp Core as the ship arrives. */
+        private final int fuelCost;
         /** The direction the jump heads in the world: see {@link #warpAxis}. */
         private final Vector3f axis;
         /** Players who are being shown the jump. */
@@ -378,11 +466,12 @@ public final class WarpDrive {
         private int age;
 
         private Warp(ResourceKey<Level> dimension, BlockPos core, UUID ship, ResourceKey<Level> destination,
-                     Vector3f axis) {
+                     int fuelCost, Vector3f axis) {
             this.dimension = dimension;
             this.core = core;
             this.ship = ship;
             this.destination = destination;
+            this.fuelCost = fuelCost;
             this.axis = axis;
         }
 

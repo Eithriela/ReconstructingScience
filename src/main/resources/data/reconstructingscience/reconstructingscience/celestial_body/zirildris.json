@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:phaedra",
+  "kind": "planet",
+  "mass": 1623653,
+  "radius": 474,
+  "position": [-4985, 229, -4394],
+  "appearance": {
+    "color": [0.176, 0.194, 0.242],
+    "texture": "reconstructingscience:textures/planet/rocky17.png",
+    "atmosphere": {
+      "height": 40,
+      "density": 0.103,
+      "color": [0.563, 0.622, 0.763]
+    }
+  }
+}

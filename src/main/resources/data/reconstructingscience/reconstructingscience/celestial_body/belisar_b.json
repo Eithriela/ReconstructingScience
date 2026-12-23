@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:belisar",
+  "kind": "star",
+  "mass": 119937106,
+  "radius": 775,
+  "position": [-158236, 6586, -56922],
+  "luminosity": 0.119,
+  "appearance": {
+    "color": [1, 0.735, 0.506],
+    "brightness": 0.861
+  }
+}

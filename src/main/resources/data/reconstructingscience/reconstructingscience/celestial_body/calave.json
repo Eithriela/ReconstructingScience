@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:meridia",
+  "kind": "planet",
+  "mass": 4725920,
+  "radius": 732,
+  "position": [28940, 104, -26310],
+  "appearance": {
+    "color": [0.507, 0.252, 0.075],
+    "texture": "reconstructingscience:textures/planet/venusian1.png",
+    "atmosphere": {
+      "height": 99,
+      "density": 2.331,
+      "color": [0.693, 0.334, 0.157]
+    }
+  }
+}

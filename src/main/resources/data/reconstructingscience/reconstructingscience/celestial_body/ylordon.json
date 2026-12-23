@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:dravenor",
+  "kind": "planet",
+  "mass": 2532257,
+  "radius": 563,
+  "position": [7860, 336, 5250],
+  "appearance": {
+    "color": [0.413, 0.303, 0.245],
+    "texture": "reconstructingscience:textures/planet/volcanic7.png",
+    "atmosphere": {
+      "height": 67,
+      "density": 1.885,
+      "color": [0.878, 0.531, 0.316]
+    }
+  }
+}

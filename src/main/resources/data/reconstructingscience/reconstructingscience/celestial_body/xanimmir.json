@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:orsinia",
+  "kind": "planet",
+  "mass": 27830895,
+  "radius": 1630,
+  "position": [-6684, 1, -9678],
+  "appearance": {
+    "color": [0.772, 0.508, 0.472],
+    "texture": "reconstructingscience:textures/planet/gas_giant_6.png",
+    "atmosphere": {
+      "height": 105,
+      "density": 1.945,
+      "color": [0.915, 0.535, 0.485]
+    }
+  }
+}

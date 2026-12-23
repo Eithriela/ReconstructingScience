@@ -1,0 +1,34 @@
+{
+  "dimension": "reconstructingscience:olwynn",
+  "kind": "star",
+  "mass": 355597876,
+  "radius": 2337,
+  "position": [0, 0, 0],
+  "luminosity": 5.37,
+  "appearance": {
+    "color": [0.869, 0.906, 1],
+    "brightness": 1.126,
+    "nebula": {
+      "style": "accretion_disc",
+      "radius": 228600,
+      "inner_radius": 22010,
+      "density": 1.38,
+      "haze": 0.28,
+      "turbulence": 0.34,
+      "structure_scale": 0.83,
+      "colors": [
+        [0.532, 0.884, 0.148],
+        [0.155, 0.303, 0.929],
+        [0.791, 0.313, 0.236]
+      ],
+      "glow": 0.27,
+      "shadow_strength": 0.11,
+      "inclination": 5,
+      "tilt_direction": 314,
+      "rotation_speed": 1.96,
+      "arms": 6,
+      "planet_gaps": 2.9,
+      "seed": 444734
+    }
+  }
+}

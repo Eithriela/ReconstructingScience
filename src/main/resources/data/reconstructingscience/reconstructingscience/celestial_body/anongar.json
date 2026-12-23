@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:lanthir",
+  "kind": "planet",
+  "mass": 41953686,
+  "radius": 2029,
+  "position": [-14323, -895, 13386],
+  "appearance": {
+    "color": [0.755, 0.625, 0.527],
+    "texture": "reconstructingscience:textures/planet/gas_giant_12.png",
+    "atmosphere": {
+      "height": 130,
+      "density": 2.105,
+      "color": [0.91, 0.721, 0.567]
+    },
+    "rings": {
+      "inner_radius": 2898,
+      "outer_radius": 3942,
+      "inclination": 52,
+      "tilt_direction": 249,
+      "style": "ringlets",
+      "color": [0.786, 0.771, 0.796],
+      "outer_color": [0.624, 0.506, 0.437],
+      "color_variation": 0.53,
+      "opacity": 0.76,
+      "bands": 11,
+      "divisions": 0,
+      "dust": 0.06,
+      "seed": 192796
+    }
+  }
+}

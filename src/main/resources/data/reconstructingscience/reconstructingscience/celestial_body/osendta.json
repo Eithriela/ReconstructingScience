@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:karsis",
+  "kind": "planet",
+  "mass": 1108078,
+  "radius": 451,
+  "position": [-20292, -490, -18517],
+  "appearance": {
+    "color": [0.364, 0.672, 0.984],
+    "texture": "reconstructingscience:textures/planet/ocean1.png",
+    "atmosphere": {
+      "height": 70,
+      "density": 0.919,
+      "color": [0.188, 0.431, 1]
+    },
+    "clouds": {
+      "altitude": 14,
+      "thickness": 32,
+      "coverage": 0.957,
+      "scale": 0.555,
+      "speed": -3.636
+    }
+  }
+}

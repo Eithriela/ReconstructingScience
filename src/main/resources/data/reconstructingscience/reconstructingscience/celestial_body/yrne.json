@@ -1,0 +1,34 @@
+{
+  "dimension": "reconstructingscience:erevane",
+  "kind": "planet",
+  "mass": 20789041,
+  "radius": 1673,
+  "position": [-16328, 824, 8365],
+  "appearance": {
+    "color": [0.358, 0.546, 0.585],
+    "texture": "reconstructingscience:textures/planet/gas_giant_36.png",
+    "atmosphere": {
+      "height": 122,
+      "density": 1.884,
+      "color": [0.461, 0.816, 0.897]
+    },
+    "rings": {
+      "inner_radius": 2863,
+      "outer_radius": 4658,
+      "inclination": 72,
+      "tilt_direction": 274,
+      "style": "banded",
+      "color": [0.596, 0.769, 0.823],
+      "outer_color": [0.563, 0.761, 0.832],
+      "color_variation": 0.4,
+      "opacity": 0.83,
+      "bands": 85,
+      "divisions": 1,
+      "gaps": [
+        { "radius": 4124, "width": 54 }
+      ],
+      "dust": 0.05,
+      "seed": 471266
+    }
+  }
+}

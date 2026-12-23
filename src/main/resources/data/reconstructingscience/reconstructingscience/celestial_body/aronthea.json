@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:ondara",
+  "kind": "planet",
+  "mass": 4317099,
+  "radius": 684,
+  "position": [-24910, -676, -7469],
+  "appearance": {
+    "color": [0.507, 0.252, 0.075],
+    "texture": "reconstructingscience:textures/planet/venusian1.png",
+    "atmosphere": {
+      "height": 95,
+      "density": 3.604,
+      "color": [0.73, 0.339, 0.115]
+    }
+  }
+}

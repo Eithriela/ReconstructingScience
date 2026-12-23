@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:quillon",
+  "kind": "star",
+  "mass": 151000502,
+  "radius": 853,
+  "position": [0, 0, 0],
+  "luminosity": 0.267,
+  "appearance": {
+    "color": [1, 0.783, 0.583],
+    "brightness": 0.911,
+    "nebula": {
+      "style": "bipolar",
+      "radius": 38400,
+      "inner_radius": 1750,
+      "density": 0.6,
+      "haze": 0.15,
+      "turbulence": 0.51,
+      "structure_scale": 0.98,
+      "colors": [
+        [0.568, 0.939, 0.505],
+        [0.964, 0.479, 0.178],
+        [0.843, 0.295, 0.896]
+      ],
+      "glow": 0.29,
+      "shadow_strength": 0.48,
+      "inclination": 48,
+      "tilt_direction": 148,
+      "seed": 641677
+    }
+  }
+}

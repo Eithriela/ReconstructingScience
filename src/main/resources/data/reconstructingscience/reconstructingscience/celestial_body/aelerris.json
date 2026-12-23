@@ -1,0 +1,30 @@
+{
+  "dimension": "reconstructingscience:juneth",
+  "kind": "planet",
+  "mass": 45404607,
+  "radius": 1696,
+  "position": [1170, 1130, -22072],
+  "appearance": {
+    "color": [0.211, 0.178, 0.173],
+    "texture": "reconstructingscience:textures/planet/gas_giant_15.png",
+    "atmosphere": {
+      "height": 141,
+      "density": 1.736,
+      "color": [0.926, 0.735, 0.688]
+    },
+    "rings": {
+      "inner_radius": 3249,
+      "outer_radius": 4322,
+      "inclination": -22,
+      "tilt_direction": 115,
+      "style": "uniform",
+      "color": [0.725, 0.666, 0.717],
+      "color_variation": 0.34,
+      "opacity": 0.78,
+      "bands": 20,
+      "divisions": 1,
+      "dust": 0.19,
+      "seed": 352116
+    }
+  }
+}

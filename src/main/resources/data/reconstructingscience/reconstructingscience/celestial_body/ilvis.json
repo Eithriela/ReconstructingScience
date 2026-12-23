@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:perenor",
+  "kind": "planet",
+  "mass": 1743808,
+  "radius": 553,
+  "position": [-37765, 2068, -5698],
+  "appearance": {
+    "color": [0.741, 0.764, 0.829],
+    "texture": "reconstructingscience:textures/planet/icy4.png",
+    "atmosphere": {
+      "height": 51,
+      "density": 0.192,
+      "color": [0.666, 0.756, 0.948]
+    }
+  }
+}

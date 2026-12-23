@@ -61,6 +61,18 @@ public class ModBlocks {
                     .mapColor(MapColor.ICE).instrument(NoteBlockInstrument.BASEDRUM)
                     .strength(5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
 
+    // Nine Stabilised Metallic Hydrogen, pressed in a Basin.
+    public static final DeferredBlock<Block> COMPRESSED_STABILISED_METALLIC_HYDROGEN =
+            registerBlock("compressed_stabilised_metallic_hydrogen", () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.DIAMOND).instrument(NoteBlockInstrument.IRON_XYLOPHONE)
+                    .strength(5f, 6f).requiresCorrectToolForDrops().sound(SoundType.METAL)));
+
+    // The middle of the Fuel Tank Upgrade's recipe.
+    public static final DeferredBlock<Block> UPGRADE_CASING = registerBlock("upgrade_casing",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL).instrument(NoteBlockInstrument.IRON_XYLOPHONE)
+                    .strength(5f, 6f).requiresCorrectToolForDrops().sound(SoundType.METAL)));
+
     public static final DeferredBlock<FlatscreenMonitorBlock> FLATSCREEN_MONITOR = registerBlock("flatscreen_monitor",
             () -> new FlatscreenMonitorBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_GRAY).strength(2f).sound(SoundType.METAL).noOcclusion()));

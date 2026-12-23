@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:rhoswyn",
+  "kind": "star",
+  "mass": 221865602,
+  "radius": 1015,
+  "position": [0, 0, 0],
+  "luminosity": 1.03,
+  "appearance": {
+    "color": [1, 0.922, 0.805],
+    "brightness": 1.002
+  }
+}

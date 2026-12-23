@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:wyrmwatch",
+  "kind": "planet",
+  "mass": 4946530,
+  "radius": 719,
+  "position": [-29811, -1691, -11189],
+  "appearance": {
+    "color": [0.654, 0.518, 0.407],
+    "texture": "reconstructingscience:textures/planet/venusian2.png",
+    "atmosphere": {
+      "height": 104,
+      "density": 2.806,
+      "color": [0.685, 0.531, 0.319]
+    }
+  }
+}

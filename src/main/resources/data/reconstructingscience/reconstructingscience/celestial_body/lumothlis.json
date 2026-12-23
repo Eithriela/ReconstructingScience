@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:thornwick",
+  "kind": "planet",
+  "mass": 601888,
+  "radius": 357,
+  "position": [6014, 178, -8904],
+  "appearance": {
+    "color": [0.542, 0.581, 0.586],
+    "texture": "reconstructingscience:textures/planet/icy1.png",
+    "atmosphere": {
+      "height": 30,
+      "density": 0.248,
+      "color": [0.668, 0.813, 0.95]
+    }
+  }
+}

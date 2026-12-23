@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:garonne",
+  "kind": "star",
+  "mass": 52691503,
+  "radius": 548,
+  "position": [0, 0, 0],
+  "luminosity": 0.00664,
+  "appearance": {
+    "color": [1, 0.585, 0.319],
+    "brightness": 0.703,
+    "nebula": {
+      "style": "ring",
+      "radius": 15700,
+      "inner_radius": 1340,
+      "density": 1.46,
+      "haze": 0.23,
+      "turbulence": 0.36,
+      "structure_scale": 1.79,
+      "colors": [
+        [0.245, 0.568, 0.962],
+        [0.93, 0.235, 0.753],
+        [0.876, 0.852, 0.286]
+      ],
+      "glow": 0.47,
+      "shadow_strength": 0.33,
+      "inclination": -40,
+      "tilt_direction": 136,
+      "seed": 985563
+    }
+  }
+}

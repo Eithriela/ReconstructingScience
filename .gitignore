@@ -39,3 +39,4 @@ run/
 repo/
 !**/src/**/repo/
 /tmp_star_systems/
+/planet_textures/

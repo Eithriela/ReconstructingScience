@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:obrion",
+  "kind": "planet",
+  "mass": 9182379,
+  "radius": 907,
+  "position": [-8353, -2299, -1159831],
+  "appearance": {
+    "color": [0.847, 0.656, 0.807],
+    "texture": "reconstructingscience:textures/planet/rocky9.png",
+    "atmosphere": {
+      "height": 91,
+      "density": 0.345,
+      "color": [0.774, 0.583, 0.717]
+    }
+  }
+}

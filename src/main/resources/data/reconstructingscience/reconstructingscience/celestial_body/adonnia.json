@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:marivel",
+  "kind": "planet",
+  "mass": 1281774,
+  "radius": 472,
+  "position": [74113, -2172, 38965],
+  "appearance": {
+    "color": [0.405, 0.462, 0.56],
+    "texture": "reconstructingscience:textures/planet/snowyocean1.png",
+    "atmosphere": {
+      "height": 68,
+      "density": 1.173,
+      "color": [0.295, 0.518, 0.988]
+    },
+    "clouds": {
+      "altitude": 19,
+      "thickness": 40,
+      "coverage": 0.942,
+      "scale": 0.558,
+      "speed": 7.154
+    }
+  }
+}

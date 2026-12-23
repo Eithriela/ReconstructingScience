@@ -1,9 +1,9 @@
 {
-  "dimension": "reconstructingscience:space",
+  "dimension": "reconstructingscience:sol",
   "kind": "planet",
   "mass": 11000000,
   "radius": 1000,
-  "position": [0.0, 0.0, 0.0],
+  "position": [0, 0, 0],
   "surface": {
     "dimension": "minecraft:overworld",
     "exit_height": 600,
@@ -13,16 +13,16 @@
   },
   "appearance": {
     "color": [0.25, 0.45, 0.3],
-    "texture": "reconstructingscience:textures/planet/overworld.png",
+    "texture": "reconstructingscience:textures/planet/terrestrial1.png",
     "atmosphere": {
       "height": 150,
-      "density": 1.0,
-      "color": [0.18, 0.42, 1.0]
+      "density": 1,
+      "color": [0.18, 0.42, 1]
     },
     "clouds": {
       "altitude": 40,
       "thickness": 32,
-      "coverage": 1.0,
+      "coverage": 1,
       "scale": 0.5,
       "speed": 5
     }

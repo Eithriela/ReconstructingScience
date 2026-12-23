@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:lysander",
+  "kind": "planet",
+  "mass": 23542747,
+  "radius": 1829,
+  "position": [-268769, 14797, -306515],
+  "appearance": {
+    "color": [0.519, 0.391, 0.226],
+    "texture": "reconstructingscience:textures/planet/gas_giant_1.png",
+    "atmosphere": {
+      "height": 161,
+      "density": 1.908,
+      "color": [0.91, 0.639, 0.283]
+    }
+  }
+}

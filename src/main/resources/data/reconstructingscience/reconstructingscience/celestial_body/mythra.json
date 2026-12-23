@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:mythra",
+  "kind": "star",
+  "mass": 184664707,
+  "radius": 929,
+  "position": [0, 0, 0],
+  "luminosity": 0.541,
+  "appearance": {
+    "color": [1, 0.864, 0.711],
+    "brightness": 0.958
+  }
+}

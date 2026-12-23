@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:wyrmwatch",
+  "kind": "star",
+  "mass": 251614090,
+  "radius": 1268,
+  "position": [0, 0, 0],
+  "luminosity": 1.6,
+  "appearance": {
+    "color": [1, 0.941, 0.864],
+    "brightness": 1.034
+  }
+}

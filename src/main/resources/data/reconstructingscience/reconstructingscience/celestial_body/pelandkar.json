@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:voltane",
+  "kind": "planet",
+  "mass": 20969270,
+  "radius": 1845,
+  "position": [12581, -367, -2119],
+  "appearance": {
+    "color": [0.358, 0.546, 0.585],
+    "texture": "reconstructingscience:textures/planet/gas_giant_36.png",
+    "atmosphere": {
+      "height": 136,
+      "density": 2.202,
+      "color": [0.466, 0.857, 0.901]
+    }
+  }
+}

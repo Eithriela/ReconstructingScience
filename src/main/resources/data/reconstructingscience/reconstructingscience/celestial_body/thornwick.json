@@ -1,0 +1,32 @@
+{
+  "dimension": "reconstructingscience:thornwick",
+  "kind": "star",
+  "mass": 47161569,
+  "radius": 523,
+  "position": [0, 0, 0],
+  "luminosity": 0.0045,
+  "appearance": {
+    "color": [1, 0.541, 0.272],
+    "brightness": 0.684,
+    "nebula": {
+      "style": "bipolar",
+      "radius": 16600,
+      "inner_radius": 1310,
+      "density": 0.5,
+      "haze": 0.2,
+      "turbulence": 0.47,
+      "structure_scale": 1.03,
+      "colors": [
+        [0.961, 0.521, 0.929],
+        [0.985, 0.36, 0.155],
+        [0.635, 0.854, 0.334],
+        [0.252, 0.791, 0.572]
+      ],
+      "glow": 0.55,
+      "shadow_strength": 0.61,
+      "inclination": 52,
+      "tilt_direction": 121,
+      "seed": 99446
+    }
+  }
+}

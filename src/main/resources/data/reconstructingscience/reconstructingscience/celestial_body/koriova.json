@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:uradel",
+  "kind": "planet",
+  "mass": 1582367,
+  "radius": 486,
+  "position": [-10201, 1445, -31679],
+  "appearance": {
+    "color": [0.641, 0.421, 0.266],
+    "texture": "reconstructingscience:textures/planet/martian2.png",
+    "atmosphere": {
+      "height": 44,
+      "density": 0.216,
+      "color": [0.879, 0.528, 0.236]
+    }
+  }
+}

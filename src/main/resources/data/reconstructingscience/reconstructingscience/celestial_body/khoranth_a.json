@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:khoranth",
+  "kind": "star",
+  "mass": 258977962,
+  "radius": 1334,
+  "position": [0, 0, 0],
+  "luminosity": 1.77,
+  "appearance": {
+    "color": [1, 0.948, 0.883],
+    "brightness": 1.041,
+    "nebula": {
+      "style": "bipolar",
+      "radius": 147400,
+      "inner_radius": 9460,
+      "density": 1.46,
+      "haze": 0.17,
+      "turbulence": 0.53,
+      "structure_scale": 1.38,
+      "colors": [
+        [0.238, 0.343, 0.938],
+        [0.932, 0.191, 0.356],
+        [0.433, 0.867, 0.25]
+      ],
+      "glow": 0.46,
+      "shadow_strength": 0.59,
+      "inclination": -5,
+      "tilt_direction": 325,
+      "seed": 92427
+    }
+  }
+}

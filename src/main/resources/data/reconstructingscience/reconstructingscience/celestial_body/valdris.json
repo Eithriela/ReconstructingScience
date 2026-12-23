@@ -1,0 +1,33 @@
+{
+  "dimension": "reconstructingscience:valdris",
+  "kind": "star",
+  "mass": 282849855,
+  "radius": 1559,
+  "position": [0, 0, 0],
+  "luminosity": 2.41,
+  "appearance": {
+    "color": [1, 0.959, 0.918],
+    "brightness": 1.064,
+    "nebula": {
+      "style": "veil",
+      "radius": 261800,
+      "inner_radius": 15710,
+      "density": 1.26,
+      "haze": 0.35,
+      "turbulence": 0.45,
+      "structure_scale": 1.52,
+      "colors": [
+        [0.498, 0.906, 0.335],
+        [0.26, 0.985, 0.856],
+        [0.209, 0.254, 0.856],
+        [0.787, 0.361, 0.771]
+      ],
+      "glow": 0.06,
+      "shadow_strength": 0.48,
+      "inclination": 28,
+      "tilt_direction": 203,
+      "rotation_speed": -0.24,
+      "seed": 507719
+    }
+  }
+}

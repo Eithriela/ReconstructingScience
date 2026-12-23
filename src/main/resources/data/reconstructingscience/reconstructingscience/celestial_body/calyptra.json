@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:calyptra",
+  "kind": "star",
+  "mass": 302535087,
+  "radius": 1756,
+  "position": [0, 0, 0],
+  "luminosity": 3.05,
+  "appearance": {
+    "color": [0.984, 0.96, 0.946],
+    "brightness": 1.082
+  }
+}

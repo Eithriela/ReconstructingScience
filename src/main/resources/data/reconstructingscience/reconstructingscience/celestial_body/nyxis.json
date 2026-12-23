@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:olwynn",
+  "kind": "planet",
+  "mass": 3790326,
+  "radius": 650,
+  "position": [23391, 1050, -17975],
+  "appearance": {
+    "color": [0.648, 0.583, 0.497],
+    "texture": "reconstructingscience:textures/planet/rocky14.png",
+    "atmosphere": {
+      "height": 59,
+      "density": 0.114,
+      "color": [0.793, 0.713, 0.591]
+    }
+  }
+}

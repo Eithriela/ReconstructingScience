@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:kestrane",
+  "kind": "planet",
+  "mass": 8710263,
+  "radius": 883,
+  "position": [21296, 17815, 343920],
+  "appearance": {
+    "color": [0.186, 0.207, 0.067],
+    "texture": "reconstructingscience:textures/planet/swamp.png",
+    "atmosphere": {
+      "height": 131,
+      "density": 1.261,
+      "color": [0.52, 0.69, 0.693]
+    },
+    "clouds": {
+      "altitude": 32,
+      "thickness": 18,
+      "coverage": 1.378,
+      "scale": 0.813,
+      "speed": 9.64
+    }
+  }
+}

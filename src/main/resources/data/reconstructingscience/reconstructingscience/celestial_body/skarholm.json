@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:skarholm",
+  "kind": "star",
+  "mass": 213896765,
+  "radius": 988,
+  "position": [0, 0, 0],
+  "luminosity": 0.906,
+  "appearance": {
+    "color": [1, 0.911, 0.785],
+    "brightness": 0.993,
+    "nebula": {
+      "style": "veil",
+      "radius": 38500,
+      "inner_radius": 1930,
+      "density": 0.76,
+      "haze": 0.47,
+      "turbulence": 0.38,
+      "structure_scale": 1.02,
+      "colors": [
+        [0.344, 0.618, 0.957],
+        [0.843, 0.422, 0.889],
+        [0.888, 0.521, 0.397]
+      ],
+      "glow": 0.05,
+      "shadow_strength": 0.46,
+      "inclination": 37,
+      "tilt_direction": 44,
+      "seed": 684836
+    }
+  }
+}

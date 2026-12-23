@@ -1,0 +1,32 @@
+{
+  "dimension": "reconstructingscience:kythera",
+  "kind": "star",
+  "mass": 227816903,
+  "radius": 1064,
+  "position": [0, 0, 0],
+  "luminosity": 1.13,
+  "appearance": {
+    "color": [1, 0.926, 0.817],
+    "brightness": 1.009,
+    "nebula": {
+      "style": "pillars",
+      "radius": 97100,
+      "inner_radius": 40480,
+      "density": 1.1,
+      "haze": 0.37,
+      "turbulence": 0.42,
+      "structure_scale": 1.58,
+      "colors": [
+        [0.941, 0.281, 0.707],
+        [0.976, 0.283, 0.388],
+        [0.87, 0.522, 0.342]
+      ],
+      "glow": 0.36,
+      "shadow_strength": 0.69,
+      "inclination": 39,
+      "tilt_direction": 37,
+      "rotation_speed": -0.32,
+      "seed": 506558
+    }
+  }
+}

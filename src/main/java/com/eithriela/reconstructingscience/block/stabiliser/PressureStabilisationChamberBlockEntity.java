@@ -15,6 +15,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Clearable;
 import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
@@ -35,7 +36,7 @@ import java.util.List;
  * same on every side, only lets Metallic Hydrogen into the input and only lets the output out, so hoppers, funnels and
  * chutes can never pull unprocessed hydrogen.
  */
-public class PressureStabilisationChamberBlockEntity extends BlockEntity implements IHaveGoggleInformation {
+public class PressureStabilisationChamberBlockEntity extends BlockEntity implements IHaveGoggleInformation, Clearable {
     public static final int PROCESS_TICKS = 8 * 20;
     public static final int REQUIRED_STABILISERS = 4;
     /** How far the stabilisers are from the chamber: one block of gap between them. */
@@ -131,6 +132,15 @@ public class PressureStabilisationChamberBlockEntity extends BlockEntity impleme
             Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(),
                     inventory.getStackInSlot(slot));
         }
+    }
+
+    /**
+     * Sable calls this on the original block when it moves the chamber into a ship, before removing it. Without it, the
+     * original would drop the items the moved chamber also has.
+     */
+    @Override
+    public void clearContent() {
+        for (int slot = 0; slot < inventory.getSlots(); slot++) inventory.setStackInSlot(slot, ItemStack.EMPTY);
     }
 
     /**

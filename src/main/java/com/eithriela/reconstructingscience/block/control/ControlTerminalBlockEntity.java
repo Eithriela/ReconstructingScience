@@ -1,6 +1,7 @@
 package com.eithriela.reconstructingscience.block.control;
 
 import com.eithriela.reconstructingscience.block.entity.ModBlockEntities;
+import com.eithriela.reconstructingscience.block.warp.WarpCoreBlockEntity;
 import com.eithriela.reconstructingscience.control.FlightComputer;
 import com.eithriela.reconstructingscience.control.ThrusterDriver;
 import com.eithriela.reconstructingscience.network.PilotStatusPayload;
@@ -32,8 +33,8 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * The Control Terminal: the centre of a ship's control network. It holds the thrusters and the Control Seat bound to
- * it with a Linker, and its two modes, and runs a {@link FlightComputer} over them every server tick.
+ * The Control Terminal: the centre of a ship's control network. It holds the thrusters, the Control Seat and the Warp
+ * Core bound to it with a Linker, and its two modes, and runs a {@link FlightComputer} over them every server tick.
  * <p>
  * Bound devices are saved as offsets from the terminal, not as positions. Sable moves a ship's blocks when it
  * assembles the ship and when the ship changes dimension, and offsets survive the move. The modes and the pilot's
@@ -42,6 +43,7 @@ import java.util.UUID;
 public class ControlTerminalBlockEntity extends BlockEntity {
     private static final String TAG_THRUSTERS = "thrusters";
     private static final String TAG_SEAT = "seat";
+    private static final String TAG_WARP_CORE = "warp_core";
     private static final String TAG_ANTI_GRAVITY = "anti_gravity";
     private static final String TAG_PILOT = "pilot";
     private static final String TAG_TARGET = "pilot_target";
@@ -54,6 +56,7 @@ public class ControlTerminalBlockEntity extends BlockEntity {
     public static final double DEFAULT_TURN_SPEED = 1.0;
     private static final String TAG_THRUSTER_COUNT = "thruster_count";
     private static final String TAG_HAS_SEAT = "has_seat";
+    private static final String TAG_HAS_WARP_CORE = "has_warp_core";
 
     /** How often bound positions are checked for blocks that are gone, in ticks. */
     private static final int PRUNE_INTERVAL = 40;
@@ -63,6 +66,8 @@ public class ControlTerminalBlockEntity extends BlockEntity {
     private final List<BlockPos> thrusters = new ArrayList<>();
     @Nullable
     private BlockPos seat;
+    @Nullable
+    private BlockPos warpCore;
     private boolean antiGravity;
     private boolean pilot;
     private double turnSpeed = DEFAULT_TURN_SPEED;
@@ -81,6 +86,7 @@ public class ControlTerminalBlockEntity extends BlockEntity {
     /** Client side: what the GUI shows. */
     private int clientThrusterCount;
     private boolean clientHasSeat;
+    private boolean clientHasWarpCore;
 
     public ControlTerminalBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.CONTROL_TERMINAL.get(), pos, state);
@@ -121,23 +127,41 @@ public class ControlTerminalBlockEntity extends BlockEntity {
         return level != null && level.isClientSide ? clientHasSeat : seat != null;
     }
 
-    /** Binds a Control Seat, replacing the previous one. */
-    public void bindSeat(BlockPos pos) {
-        BlockPos old = getSeatPos();
-        if (old != null && !old.equals(pos) && level != null
-                && ThrusterDriver.blockEntityAt(level, old) instanceof ControlSeatBlockEntity oldSeat
-                && worldPosition.equals(oldSeat.getTerminalPos())) {
-            oldSeat.setTerminalPos(null);
-        }
-        seat = offsetOf(pos);
-        changed();
+    public boolean hasWarpCore() {
+        return level != null && level.isClientSide ? clientHasWarpCore : warpCore != null;
     }
 
-    public void unbindSeat() {
-        if (seat != null) {
-            seat = null;
-            changed();
+    public boolean isDeviceBound(TerminalDeviceBlockEntity device) {
+        return device == boundDevice(device);
+    }
+
+    /** Binds a Control Seat or a Warp Core, replacing the previous one. */
+    public void bindDevice(TerminalDeviceBlockEntity device) {
+        TerminalDeviceBlockEntity old = boundDevice(device);
+        if (old != null && old != device) old.setTerminalPos(null);
+        device.setTerminalPos(worldPosition);
+        setDevice(device, offsetOf(device.getBlockPos()));
+    }
+
+    public void unbindDevice(TerminalDeviceBlockEntity device) {
+        if (!isDeviceBound(device)) return;
+        device.setTerminalPos(null);
+        setDevice(device, null);
+    }
+
+    /** The bound device of the same kind as {@code device}, if any. */
+    @Nullable
+    private TerminalDeviceBlockEntity boundDevice(TerminalDeviceBlockEntity device) {
+        return device instanceof WarpCoreBlockEntity ? getWarpCore() : getSeat();
+    }
+
+    private void setDevice(TerminalDeviceBlockEntity device, @Nullable BlockPos offset) {
+        if (device instanceof WarpCoreBlockEntity) {
+            warpCore = offset;
+        } else {
+            seat = offset;
         }
+        changed();
     }
 
     // Modes
@@ -212,6 +236,14 @@ public class ControlTerminalBlockEntity extends BlockEntity {
                 && worldPosition.equals(seatBe.getTerminalPos()) ? seatBe : null;
     }
 
+    /** The bound Warp Core, if it still exists and is still bound back to this terminal. */
+    @Nullable
+    public WarpCoreBlockEntity getWarpCore() {
+        if (warpCore == null || level == null) return null;
+        return ThrusterDriver.blockEntityAt(level, worldPosition.offset(warpCore)) instanceof WarpCoreBlockEntity core
+                && worldPosition.equals(core.getTerminalPos()) ? core : null;
+    }
+
     /** The seat's forward direction in the ship's frame (the plot's block axes). */
     @Nullable
     private Vector3d seatForwardLocal() {
@@ -255,7 +287,7 @@ public class ControlTerminalBlockEntity extends BlockEntity {
                 turnSpeed, freeRoll);
     }
 
-    /** Drops bound thrusters whose block is gone. Only where the chunk is loaded, so unloaded parts are kept. */
+    /** Drops bound devices whose block is gone. Only where the chunk is loaded, so unloaded parts are kept. */
     private void pruneMissing() {
         boolean removed = thrusters.removeIf(offset -> {
             BlockPos pos = worldPosition.offset(offset);
@@ -264,6 +296,10 @@ public class ControlTerminalBlockEntity extends BlockEntity {
         BlockPos seatPos = getSeatPos();
         if (seatPos != null && ThrusterDriver.isLoaded(level, seatPos) && getSeat() == null) {
             seat = null;
+            removed = true;
+        }
+        if (warpCore != null && ThrusterDriver.isLoaded(level, worldPosition.offset(warpCore)) && getWarpCore() == null) {
+            warpCore = null;
             removed = true;
         }
         if (removed) changed();
@@ -302,11 +338,13 @@ public class ControlTerminalBlockEntity extends BlockEntity {
         statusActive = active;
     }
 
-    /** Called when the terminal block is broken: hands the thrusters back and clears the seat's link. */
+    /** Called when the terminal block is broken: hands the thrusters back and unlinks the seat and the Warp Core. */
     void onBroken() {
         computer.release();
         ControlSeatBlockEntity seatBe = getSeat();
         if (seatBe != null) seatBe.setTerminalPos(null);
+        TerminalDeviceBlockEntity core = getWarpCore();
+        if (core != null) core.setTerminalPos(null);
         if (statusActive && statusPlayer != null && level instanceof ServerLevel serverLevel
                 && serverLevel.getPlayerByUUID(statusPlayer) instanceof ServerPlayer player) {
             PacketDistributor.sendToPlayer(player, new PilotStatusPayload(false, worldPosition));
@@ -320,6 +358,7 @@ public class ControlTerminalBlockEntity extends BlockEntity {
         super.saveAdditional(tag, registries);
         tag.put(TAG_THRUSTERS, new LongArrayTag(thrusters.stream().mapToLong(BlockPos::asLong).toArray()));
         if (seat != null) tag.putLong(TAG_SEAT, seat.asLong());
+        if (warpCore != null) tag.putLong(TAG_WARP_CORE, warpCore.asLong());
         tag.putBoolean(TAG_ANTI_GRAVITY, antiGravity);
         tag.putBoolean(TAG_PILOT, pilot);
         tag.putDouble(TAG_TURN_SPEED, turnSpeed);
@@ -340,10 +379,12 @@ public class ControlTerminalBlockEntity extends BlockEntity {
             // Update packet sent to the client.
             clientThrusterCount = tag.getInt(TAG_THRUSTER_COUNT);
             clientHasSeat = tag.getBoolean(TAG_HAS_SEAT);
+            clientHasWarpCore = tag.getBoolean(TAG_HAS_WARP_CORE);
         } else {
             thrusters.clear();
             for (long offset : tag.getLongArray(TAG_THRUSTERS)) thrusters.add(BlockPos.of(offset));
             seat = tag.contains(TAG_SEAT) ? BlockPos.of(tag.getLong(TAG_SEAT)) : null;
+            warpCore = tag.contains(TAG_WARP_CORE) ? BlockPos.of(tag.getLong(TAG_WARP_CORE)) : null;
             pilotTarget = null;
             if (tag.contains(TAG_TARGET)) {
                 CompoundTag target = tag.getCompound(TAG_TARGET);
@@ -369,6 +410,7 @@ public class ControlTerminalBlockEntity extends BlockEntity {
         tag.putBoolean(TAG_FREE_ROLL, freeRoll);
         tag.putInt(TAG_THRUSTER_COUNT, thrusters.size());
         tag.putBoolean(TAG_HAS_SEAT, seat != null);
+        tag.putBoolean(TAG_HAS_WARP_CORE, warpCore != null);
         return tag;
     }
 

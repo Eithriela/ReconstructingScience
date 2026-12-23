@@ -1,0 +1,12 @@
+{
+  "dimension": "reconstructingscience:perenor",
+  "kind": "star",
+  "mass": 131417493,
+  "radius": 805,
+  "position": [0, 0, 0],
+  "luminosity": 0.164,
+  "appearance": {
+    "color": [1, 0.747, 0.526],
+    "brightness": 0.88
+  }
+}

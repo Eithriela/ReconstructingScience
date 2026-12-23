@@ -1,0 +1,23 @@
+{
+  "dimension": "reconstructingscience:morwenna",
+  "kind": "planet",
+  "mass": 8310582,
+  "radius": 927,
+  "position": [-39939, 2113, -9279],
+  "appearance": {
+    "color": [0.343, 0.4, 0.237],
+    "texture": "reconstructingscience:textures/planet/savannah.png",
+    "atmosphere": {
+      "height": 145,
+      "density": 1.048,
+      "color": [0.305, 0.553, 0.937]
+    },
+    "clouds": {
+      "altitude": 34,
+      "thickness": 26,
+      "coverage": 0.72,
+      "scale": 0.633,
+      "speed": 7.015
+    }
+  }
+}

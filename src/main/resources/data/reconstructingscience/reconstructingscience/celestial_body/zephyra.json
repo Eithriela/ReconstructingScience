@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:zephyra",
+  "kind": "star",
+  "mass": 15393318264,
+  "radius": 22047,
+  "position": [0, 0, 0],
+  "luminosity": 2130,
+  "appearance": {
+    "color": [0.605, 0.734, 1],
+    "brightness": 1.715,
+    "nebula": {
+      "style": "ring",
+      "radius": 1000000,
+      "inner_radius": 65520,
+      "density": 0.79,
+      "haze": 0.3,
+      "turbulence": 0.44,
+      "structure_scale": 1.2,
+      "colors": [
+        [0.506, 0.854, 0.465],
+        [0.918, 0.842, 0.475],
+        [0.715, 0.118, 0.259]
+      ],
+      "glow": 0.98,
+      "shadow_strength": 0.55,
+      "inclination": -38,
+      "tilt_direction": 15,
+      "seed": 175199
+    }
+  }
+}

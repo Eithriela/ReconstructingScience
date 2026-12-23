@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:khoranth",
+  "kind": "planet",
+  "mass": 1520613,
+  "radius": 472,
+  "position": [-2692, -5, -41085],
+  "appearance": {
+    "color": [0.701, 0.628, 0.529],
+    "texture": "reconstructingscience:textures/planet/rocky15.png",
+    "atmosphere": {
+      "height": 41,
+      "density": 0.175,
+      "color": [0.763, 0.686, 0.544]
+    }
+  }
+}

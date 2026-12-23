@@ -1,0 +1,30 @@
+{
+  "dimension": "reconstructingscience:thessaly",
+  "kind": "star",
+  "mass": 25281044697,
+  "radius": 28990,
+  "position": [0, 0, 0],
+  "luminosity": 4520,
+  "appearance": {
+    "color": [0.583, 0.719, 1],
+    "brightness": 1.809,
+    "nebula": {
+      "style": "pillars",
+      "radius": 1000000,
+      "inner_radius": 380130,
+      "density": 1.34,
+      "haze": 0.15,
+      "turbulence": 0.63,
+      "structure_scale": 1.64,
+      "colors": [
+        [0.975, 0.839, 0.23],
+        [0.476, 0.888, 0.309]
+      ],
+      "glow": 0.36,
+      "shadow_strength": 0.43,
+      "inclination": 35,
+      "tilt_direction": 290,
+      "seed": 568738
+    }
+  }
+}

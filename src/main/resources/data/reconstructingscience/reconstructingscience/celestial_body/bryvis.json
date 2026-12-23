@@ -1,0 +1,16 @@
+{
+  "dimension": "reconstructingscience:pyrrhus",
+  "kind": "planet",
+  "mass": 382588,
+  "radius": 302,
+  "position": [-51662, -1643, 1574],
+  "appearance": {
+    "color": [0.741, 0.764, 0.829],
+    "texture": "reconstructingscience:textures/planet/icy4.png",
+    "atmosphere": {
+      "height": 30,
+      "density": 0.132,
+      "color": [0.651, 0.752, 0.956]
+    }
+  }
+}

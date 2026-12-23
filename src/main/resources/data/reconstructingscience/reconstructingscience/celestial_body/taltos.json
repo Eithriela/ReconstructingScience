@@ -1,0 +1,31 @@
+{
+  "dimension": "reconstructingscience:meridia",
+  "kind": "planet",
+  "mass": 37905610,
+  "radius": 1649,
+  "position": [142566, -1067, -208849],
+  "appearance": {
+    "color": [0.154, 0.402, 0.461],
+    "texture": "reconstructingscience:textures/planet/gas_giant_9.png",
+    "atmosphere": {
+      "height": 105,
+      "density": 1.536,
+      "color": [0.189, 0.77, 0.91]
+    },
+    "rings": {
+      "inner_radius": 2129,
+      "outer_radius": 3825,
+      "inclination": 45,
+      "tilt_direction": 284,
+      "style": "ringlets",
+      "color": [0.594, 0.761, 0.746],
+      "outer_color": [0.557, 0.655, 0.654],
+      "color_variation": 0.13,
+      "opacity": 0.68,
+      "bands": 13,
+      "divisions": 0,
+      "dust": 0.1,
+      "seed": 910635
+    }
+  }
+}

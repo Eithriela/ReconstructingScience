@@ -1,0 +1,30 @@
+{
+  "dimension": "reconstructingscience:farrowgate",
+  "kind": "planet",
+  "mass": 22501537,
+  "radius": 1660,
+  "position": [-53363, -2399, 8148],
+  "appearance": {
+    "color": [0.196, 0.168, 0.129],
+    "texture": "reconstructingscience:textures/planet/gas_giant_14.png",
+    "atmosphere": {
+      "height": 108,
+      "density": 1.422,
+      "color": [0.902, 0.765, 0.537]
+    },
+    "rings": {
+      "inner_radius": 2843,
+      "outer_radius": 4511,
+      "inclination": 59,
+      "tilt_direction": 121,
+      "style": "ringlets",
+      "color": [0.847, 0.725, 0.644],
+      "color_variation": 0.37,
+      "opacity": 0.85,
+      "bands": 7,
+      "divisions": 0,
+      "dust": 0.12,
+      "seed": 67335
+    }
+  }
+}
