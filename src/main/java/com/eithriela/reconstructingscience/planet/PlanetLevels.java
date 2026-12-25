@@ -2,8 +2,11 @@ package com.eithriela.reconstructingscience.planet;
 
 import com.eithriela.reconstructingscience.ReconstructingScience;
 import com.eithriela.reconstructingscience.mixin.MinecraftServerAccessor;
+import com.eithriela.reconstructingscience.mixin.SubLevelTrackingSystemAccessor;
 import com.eithriela.reconstructingscience.space.CelestialBody;
 import com.eithriela.reconstructingscience.space.ModSpace;
+import dev.ryanhcode.sable.api.sublevel.ServerSubLevelContainer;
+import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
 import it.unimi.dsi.fastutil.longs.LongIterator;
 import net.minecraft.Util;
 import net.minecraft.core.Registry;
@@ -169,6 +172,7 @@ public final class PlanetLevels {
         try {
             long start = System.nanoTime();
             PlanetLevel level = PlanetLevel.create(server, profile);
+            continueShipUpdates(server.overworld(), level);
             server.overworld().getWorldBorder().addListener(
                     new BorderChangeListener.DelegateBorderChangeListener(level.getWorldBorder()));
             server.forgeGetWorldMap().put(dimension, level);
@@ -181,6 +185,22 @@ public final class PlanetLevels {
         } finally {
             creating = null;
         }
+    }
+
+    /**
+     * Makes {@code level} number its ship movement updates from where the overworld is now, not from 0. Sable counts
+     * them per level, one per server tick, so all levels that exist from the start are at the same number, and its
+     * client relies on that. The last update that a player's old level sends before they change level is usually handled
+     * after the change, in the new level, which then ignores every update with a lower number. On a planet that started
+     * at 0, a ship that just landed would stay frozen for the player aboard until the count caught up, which takes as
+     * long as the server had been running when the planet was created.
+     */
+    private static void continueShipUpdates(ServerLevel overworld, ServerLevel level) {
+        ServerSubLevelContainer from = SubLevelContainer.getContainer(overworld);
+        ServerSubLevelContainer to = SubLevelContainer.getContainer(level);
+        if (from == null || to == null) return;
+        ((SubLevelTrackingSystemAccessor) to.trackingSystem())
+                .reconstructingscience$setInterpolationTick(from.trackingSystem().getInterpolationTick());
     }
 
     /** As vanilla does for the dimensions that exist when the server starts. */

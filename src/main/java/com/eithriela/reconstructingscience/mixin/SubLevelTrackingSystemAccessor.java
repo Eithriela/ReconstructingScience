@@ -17,7 +17,8 @@ import java.util.UUID;
 
 /**
  * Lets {@link com.eithriela.reconstructingscience.space.SubLevelTransfer} send a ship that just arrived in a level to
- * the players there at once, the way Sable does on that level's next tick.
+ * the players there at once, the way Sable does on that level's next tick. Lets
+ * {@link com.eithriela.reconstructingscience.planet.PlanetLevels} number a new level's movement updates like the others'.
  */
 @Mixin(value = SubLevelTrackingSystem.class, remap = false)
 public interface SubLevelTrackingSystemAccessor {
@@ -33,4 +34,8 @@ public interface SubLevelTrackingSystemAccessor {
     @Invoker(value = "sendFullSync", remap = false)
     void reconstructingscience$sendFullSync(ServerPlayer player, ServerSubLevel subLevel,
                                             @Nullable CustomPacketPayload extraPacket);
+
+    /** Sets the number of the level's next movement update. Clients ignore updates with a lower number than the last. */
+    @Accessor(value = "interpolationTick", remap = false)
+    void reconstructingscience$setInterpolationTick(int tick);
 }
