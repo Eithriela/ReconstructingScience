@@ -4,6 +4,16 @@
   "mass": 644000,
   "radius": 337,
   "position": [-1373, -196, -7070],
+  "surface": {
+    "dimension": "reconstructingscience:planet/jaleowyn",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 43810043147865
+    }
+  },
   "appearance": {
     "color": [0.114, 0.092, 0.12],
     "texture": "reconstructingscience:textures/planet/rocky2.png",

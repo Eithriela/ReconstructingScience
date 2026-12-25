@@ -4,6 +4,16 @@
   "mass": 9182379,
   "radius": 907,
   "position": [-8353, -2299, -1159831],
+  "surface": {
+    "dimension": "reconstructingscience:planet/tyramnos",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 20751709094916
+    }
+  },
   "appearance": {
     "color": [0.847, 0.656, 0.807],
     "texture": "reconstructingscience:textures/planet/rocky9.png",

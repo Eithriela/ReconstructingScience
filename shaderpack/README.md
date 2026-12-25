@@ -16,6 +16,8 @@ the space dimensions (star systems such as `reconstructingscience:sol`) properly
   by day too, below the horizon and through rain, and light shafts fade out with the air. The Overworld's night sky on
   the ground is the selected space skybox style as well: with **Complementary** the night nebula is always on, with
   **Solas** the Solas stars and Milky Way replace Unbound's stars and the nebula.
+- r5.9.3 patch only: generated planets with hardly any air (drawn by `world0` too) have that black sky from the ground
+  up, and no clouds. The pack knows them by Iris's `cloudHeight`, which is NaN there.
 
 All other dimensions compile exactly as before: every change is behind `#ifdef RS_SPACE` or `#ifdef RS_OVERWORLD`
 (`world0`, defined in `lib/common.glsl`). The only exceptions are the `RS_SDOTU(x)` and `RS_KARMAN_REVEAL(x)`
@@ -58,9 +60,10 @@ Edited files:
 | `shaders/shaders.properties` | `customTexture.rsCelestialData` and `customTexture.rsPlanetAtlas` (the mod's dynamic textures), `customTexture.rsMilkyWay` (the Solas Milky Way), `RS_SKYBOX_STYLE` in the Atmosphere screen, and `program.world_rs_space/...enabled=false` next to every `program.world_space/...` toggle |
 | `shaders/lib/util/commonFunctions.glsl` | In `RS_SPACE`: includes `celestialData.glsl`, makes `GetSunVector()` point at the star, and defines `RS_SDOTU` |
 | `shaders/program/*.glsl`, `photonics/shader_interface.glsl`, `lib/voxelization/lightVoxelization.glsl` | `SdotU = RS_SDOTU(dot(sunVec, upVec))`, so in space it's always noon and the star never dims to a sunset near the horizon |
-| `shaders/lib/common.glsl` | The `RS_SKYBOX_STYLE` option (1 Complementary, 2 Solas). In `RS_SPACE`: `timeAngle = 0.25` (noon). Defines `RS_OVERWORLD` in `world0`, where it sets `NIGHT_NEBULAE` from the skybox style, and the Karman line: `RS_KARMAN_LINE`, `RS_KARMAN_TOP`, `rsKarmanFactor` (0 below the line, 1 at the top) and `RS_KARMAN_REVEAL(x)` (`mix(x, 1.0, rsKarmanFactor)`) |
+| `shaders/lib/common.glsl` | The `RS_SKYBOX_STYLE` option (1 Complementary, 2 Solas). In `RS_SPACE`: `timeAngle = 0.25` (noon). Defines `RS_OVERWORLD` in `world0`, where it sets `NIGHT_NEBULAE` from the skybox style, and the Karman line: `RS_KARMAN_LINE`, `RS_KARMAN_TOP`, `rsKarmanFactor` (0 below the line, 1 at the top; in the r5.9.3 patch also 1 where `cloudHeight` is NaN) and `RS_KARMAN_REVEAL(x)` (`mix(x, 1.0, rsKarmanFactor)`) |
 | `shaders/lang/en_US.lang` | Name, description and values of `RS_SKYBOX_STYLE` |
 | `shaders/lib/atmospherics/sky.glsl` | In `RS_OVERWORLD`: `GetSky` and `GetLowQualitySky` fade by `1 - rsKarmanFactor`, so the sky, border fog and sky reflections go black together |
+| `shaders/lib/atmospherics/clouds/mainClouds.glsl` | r5.9.3 patch only. In `RS_OVERWORLD`: `GetClouds` returns no clouds where `cloudHeight` is NaN |
 | `shaders/lib/atmospherics/stars.glsl` | In `RS_OVERWORLD`: `GetStarCoord` uses the both-hemispheres mapping (the same above the horizon), and the day, rain and below-horizon visibility of the stars go through `RS_KARMAN_REVEAL` |
 | `shaders/lib/atmospherics/volumetricLight/volumetricLight.glsl` | In `RS_OVERWORLD`, out of water: light shafts fade by `1 - rsKarmanFactor` |
 | `shaders/lib/materials/materialMethods/reflectionBackground.glsl` | In `RS_OVERWORLD` with the Solas style: reflected stars are the Solas sky (not in Voxy's programs) |

@@ -4,6 +4,16 @@
   "mass": 3797772,
   "radius": 647,
   "position": [-5821, -98, -648],
+  "surface": {
+    "dimension": "reconstructingscience:planet/galque",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 71107871507648
+    }
+  },
   "appearance": {
     "color": [0.405, 0.462, 0.56],
     "texture": "reconstructingscience:textures/planet/snowyocean1.png",

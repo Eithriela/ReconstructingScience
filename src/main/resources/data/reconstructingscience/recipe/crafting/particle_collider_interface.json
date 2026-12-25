@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PHP",
+    "RCR",
+    "PSP"
+  ],
+  "key": {
+    "P": {
+      "item": "reconstructingscience:aerospace_grade_plating"
+    },
+    "H": {
+      "item": "reconstructingscience:holoprojector"
+    },
+    "R": {
+      "tag": "c:rods/ilirium_alloy"
+    },
+    "C": {
+      "item": "reconstructingscience:superconductor_chip"
+    },
+    "S": {
+      "item": "create:smart_chute"
+    }
+  },
+  "result": {
+    "id": "reconstructingscience:particle_collider_interface",
+    "count": 1
+  }
+}

@@ -4,6 +4,16 @@
   "mass": 456102,
   "radius": 318,
   "position": [107960, 4609, -37137],
+  "surface": {
+    "dimension": "reconstructingscience:planet/cerorga",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 124414412747905
+    }
+  },
   "appearance": {
     "color": [0.325, 0.408, 0.447],
     "texture": "reconstructingscience:textures/planet/icy7.png",

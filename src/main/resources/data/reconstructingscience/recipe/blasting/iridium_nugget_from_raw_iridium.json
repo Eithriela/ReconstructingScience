@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.1,
+  "ingredient": {
+    "item": "reconstructingscience:raw_iridium"
+  },
+  "result": {
+    "id": "reconstructingscience:iridium_nugget"
+  }
+}

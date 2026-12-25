@@ -4,6 +4,16 @@
   "mass": 503462,
   "radius": 332,
   "position": [6100, 318, 16436],
+  "surface": {
+    "dimension": "reconstructingscience:planet/ilzar",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 217649857839214
+    }
+  },
   "appearance": {
     "color": [0.114, 0.092, 0.12],
     "texture": "reconstructingscience:textures/planet/rocky2.png",

@@ -4,6 +4,16 @@
   "mass": 839471,
   "radius": 378,
   "position": [-10065, 40, 4445],
+  "surface": {
+    "dimension": "reconstructingscience:planet/omega",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 51189610351403
+    }
+  },
   "appearance": {
     "color": [0.426, 0.176, 0.132],
     "texture": "reconstructingscience:textures/planet/volcanic5.png",

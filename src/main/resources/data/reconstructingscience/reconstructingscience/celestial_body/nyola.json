@@ -4,6 +4,16 @@
   "mass": 389619,
   "radius": 300,
   "position": [-7849, -101, -5183],
+  "surface": {
+    "dimension": "reconstructingscience:planet/nyola",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 18311324770044
+    }
+  },
   "appearance": {
     "color": [0.343, 0.328, 0.312],
     "texture": "reconstructingscience:textures/planet/rocky18.png",

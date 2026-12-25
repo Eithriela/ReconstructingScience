@@ -4,6 +4,16 @@
   "mass": 722894,
   "radius": 370,
   "position": [23243, -1109, -1345],
+  "surface": {
+    "dimension": "reconstructingscience:planet/laniden",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 18005575675555
+    }
+  },
   "appearance": {
     "color": [0.641, 0.421, 0.266],
     "texture": "reconstructingscience:textures/planet/martian2.png",

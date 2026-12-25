@@ -4,6 +4,16 @@
   "mass": 5230011,
   "radius": 730,
   "position": [-55316, 706, 17650],
+  "surface": {
+    "dimension": "reconstructingscience:planet/nemsa",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 142480328823687
+    }
+  },
   "appearance": {
     "color": [0.261, 0.309, 0.298],
     "texture": "reconstructingscience:textures/planet/alpine.png",

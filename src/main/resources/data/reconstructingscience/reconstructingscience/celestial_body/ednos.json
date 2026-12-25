@@ -4,6 +4,16 @@
   "mass": 2057994,
   "radius": 522,
   "position": [8087, -798, 14464],
+  "surface": {
+    "dimension": "reconstructingscience:planet/ednos",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 23564657461498
+    }
+  },
   "appearance": {
     "color": [0.343, 0.4, 0.237],
     "texture": "reconstructingscience:textures/planet/savannah.png",

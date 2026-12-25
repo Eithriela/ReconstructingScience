@@ -1,0 +1,15 @@
+{
+  "type": "create:cutting",
+  "processing_time": 100,
+  "ingredients": [
+    {
+      "tag": "c:plates/ilirium_alloy"
+    }
+  ],
+  "results": [
+    {
+      "count": 2,
+      "id": "reconstructingscience:ilirium_alloy_rod"
+    }
+  ]
+}

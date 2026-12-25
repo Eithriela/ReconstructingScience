@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "HQA",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "reconstructingscience:aerospace_grade_plating"
+    },
+    "H": {
+      "item": "reconstructingscience:higgs_boson"
+    },
+    "Q": {
+      "item": "reconstructingscience:quantum_chip"
+    },
+    "A": {
+      "item": "reconstructingscience:antimatter"
+    }
+  },
+  "result": {
+    "id": "reconstructingscience:photon_cannon",
+    "count": 1
+  }
+}

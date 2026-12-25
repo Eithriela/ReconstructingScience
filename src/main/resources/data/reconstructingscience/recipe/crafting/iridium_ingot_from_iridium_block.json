@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reconstructingscience:iridium_block"
+    }
+  ],
+  "result": {
+    "id": "reconstructingscience:iridium_ingot",
+    "count": 9
+  }
+}

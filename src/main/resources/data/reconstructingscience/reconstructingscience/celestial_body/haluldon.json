@@ -4,6 +4,16 @@
   "mass": 2326116,
   "radius": 583,
   "position": [-94150, -12889, 334387],
+  "surface": {
+    "dimension": "reconstructingscience:planet/haluldon",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 212428057981004
+    }
+  },
   "appearance": {
     "color": [0.576, 0.539, 0.527],
     "texture": "reconstructingscience:textures/planet/rocky12.png",

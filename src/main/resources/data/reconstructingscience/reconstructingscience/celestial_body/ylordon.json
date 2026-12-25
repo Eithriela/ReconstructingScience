@@ -4,6 +4,16 @@
   "mass": 2532257,
   "radius": 563,
   "position": [7860, 336, 5250],
+  "surface": {
+    "dimension": "reconstructingscience:planet/ylordon",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 107693116777669
+    }
+  },
   "appearance": {
     "color": [0.413, 0.303, 0.245],
     "texture": "reconstructingscience:textures/planet/volcanic7.png",

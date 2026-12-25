@@ -4,6 +4,16 @@
   "mass": 8710263,
   "radius": 883,
   "position": [21296, 17815, 343920],
+  "surface": {
+    "dimension": "reconstructingscience:planet/asare",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 226221938136728
+    }
+  },
   "appearance": {
     "color": [0.186, 0.207, 0.067],
     "texture": "reconstructingscience:textures/planet/swamp.png",

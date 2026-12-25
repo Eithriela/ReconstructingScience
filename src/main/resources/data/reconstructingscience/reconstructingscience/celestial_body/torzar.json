@@ -4,6 +4,16 @@
   "mass": 1563548,
   "radius": 486,
   "position": [12512, -668, 510],
+  "surface": {
+    "dimension": "reconstructingscience:planet/torzar",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 195919040498991
+    }
+  },
   "appearance": {
     "color": [0.847, 0.656, 0.807],
     "texture": "reconstructingscience:textures/planet/rocky9.png",

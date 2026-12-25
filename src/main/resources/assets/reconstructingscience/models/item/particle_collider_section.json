@@ -1,0 +1,12 @@
+{
+	"parent": "reconstructingscience:block/particle_collider_section",
+	"display": {
+		"gui": {"rotation": [30, 225, 0], "translation": [-1.11, 1.19, 0], "scale": [0.381, 0.381, 0.381]},
+		"thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0.45, 2.08, 1.17], "scale": [0.185, 0.185, 0.185]},
+		"thirdperson_lefthand": {"rotation": [75, 45, 0], "translation": [0.45, 2.08, 1.17], "scale": [0.185, 0.185, 0.185]},
+		"firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0.47, 2.05, 0.47], "scale": [0.195, 0.195, 0.195]},
+		"firstperson_lefthand": {"rotation": [0, 225, 0], "translation": [-0.47, 2.05, -0.47], "scale": [0.195, 0.195, 0.195]},
+		"ground": {"rotation": [0, 0, 0], "translation": [0, 4.04, 0.54], "scale": [0.156, 0.156, 0.156]},
+		"fixed": {"rotation": [0, 0, 0], "translation": [0, 0.09, -0.93], "scale": [0.312, 0.312, 0.312]}
+	}
+}

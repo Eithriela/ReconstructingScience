@@ -6,6 +6,7 @@ import com.eithriela.reconstructingscience.block.control.ControlSeatBlockEntity;
 import com.eithriela.reconstructingscience.block.warp.WarpCoreBlockEntity;
 import com.eithriela.reconstructingscience.control.ThrusterDriver;
 import com.eithriela.reconstructingscience.network.HyperspacePayload;
+import com.eithriela.reconstructingscience.planet.PlanetPreloader;
 import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.api.sublevel.ServerSubLevelContainer;
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
@@ -339,6 +340,7 @@ public final class WarpDrive {
         int chunks = Math.min(MAX_PRELOAD_RADIUS, (int) Math.ceil(radius / 16.0) + 1);
         ChunkPos chunk = new ChunkPos((int) Math.floor(arrival.x) >> 4, (int) Math.floor(arrival.z) >> 4);
         target.getChunkSource().addRegionTicket(PRELOAD_TICKET, chunk, chunks, chunk);
+        PlanetPreloader.prepareSystem(target);
         ReconstructingScience.LOGGER.debug("Preloading {} chunks around {} in {} for ship {}", chunks, chunk,
                 target.dimension().location(), ship.getUniqueId());
     }

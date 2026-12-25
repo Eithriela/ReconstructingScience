@@ -1,5 +1,6 @@
 package com.eithriela.reconstructingscience.space;
 
+import com.eithriela.reconstructingscience.planet.PlanetWorldgen;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -76,15 +77,18 @@ public record CelestialBody(
      * @param landingMargin in space, ships land when they get closer than {@code radius + landingMargin} to the
      *                     centre. At most {@code spaceMargin}. Keeping it below {@code spaceMargin} leaves room for an
      *                     orbit through the arrival point, which otherwise always comes back to the landing line.
+     * @param worldgen     if present, {@code dimension} is not a datapack dimension: the planet generator creates it
+     *                     the first time it is needed, from these settings and the body itself
      */
     public record Surface(ResourceKey<Level> dimension, double exitHeight, double entryHeight, double spaceMargin,
-                          double landingMargin) {
+                          double landingMargin, Optional<PlanetWorldgen> worldgen) {
         public static final Codec<Surface> CODEC = RecordCodecBuilder.<Surface>create(instance -> instance.group(
                 ResourceKey.codec(Registries.DIMENSION).fieldOf("dimension").forGetter(Surface::dimension),
                 Codec.DOUBLE.optionalFieldOf("exit_height", 2000.0).forGetter(Surface::exitHeight),
                 Codec.DOUBLE.optionalFieldOf("entry_height", 1800.0).forGetter(Surface::entryHeight),
                 Codec.doubleRange(0.0, 100_000.0).optionalFieldOf("space_margin", 200.0).forGetter(Surface::spaceMargin),
-                Codec.doubleRange(0.0, 100_000.0).optionalFieldOf("landing_margin", 100.0).forGetter(Surface::landingMargin)
+                Codec.doubleRange(0.0, 100_000.0).optionalFieldOf("landing_margin", 100.0).forGetter(Surface::landingMargin),
+                PlanetWorldgen.CODEC.optionalFieldOf("worldgen").forGetter(Surface::worldgen)
         ).apply(instance, Surface::new)).validate(surface -> surface.landingMargin() <= surface.spaceMargin()
                 ? DataResult.success(surface)
                 : DataResult.error(() -> "landing_margin " + surface.landingMargin()

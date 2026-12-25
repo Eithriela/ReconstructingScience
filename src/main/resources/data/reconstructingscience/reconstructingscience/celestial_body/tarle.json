@@ -4,6 +4,16 @@
   "mass": 596875,
   "radius": 344,
   "position": [11162, 149, 8887],
+  "surface": {
+    "dimension": "reconstructingscience:planet/tarle",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 227785290221429
+    }
+  },
   "appearance": {
     "color": [0.509, 0.476, 0.342],
     "texture": "reconstructingscience:textures/planet/arid1.png",

@@ -4,6 +4,16 @@
   "mass": 847124,
   "radius": 407,
   "position": [-38296, -3343, 53354],
+  "surface": {
+    "dimension": "reconstructingscience:planet/ylmir",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 217848866975358
+    }
+  },
   "appearance": {
     "color": [0.542, 0.581, 0.586],
     "texture": "reconstructingscience:textures/planet/icy1.png",

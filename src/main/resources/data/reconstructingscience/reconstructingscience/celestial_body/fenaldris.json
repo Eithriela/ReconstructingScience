@@ -4,6 +4,16 @@
   "mass": 2574833,
   "radius": 589,
   "position": [-6013, 6, -5819],
+  "surface": {
+    "dimension": "reconstructingscience:planet/fenaldris",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 267292919911947
+    }
+  },
   "appearance": {
     "color": [0.469, 0.317, 0.266],
     "texture": "reconstructingscience:textures/planet/volcanic3.png",

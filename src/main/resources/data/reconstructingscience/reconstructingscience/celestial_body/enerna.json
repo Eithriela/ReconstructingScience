@@ -4,6 +4,16 @@
   "mass": 3828140,
   "radius": 690,
   "position": [-26688, -31, 2440],
+  "surface": {
+    "dimension": "reconstructingscience:planet/enerna",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 96189420760145
+    }
+  },
   "appearance": {
     "color": [0.507, 0.252, 0.075],
     "texture": "reconstructingscience:textures/planet/venusian1.png",

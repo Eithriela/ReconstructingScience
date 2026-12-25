@@ -4,6 +4,16 @@
   "mass": 4353730,
   "radius": 723,
   "position": [41657, -3024, 91618],
+  "surface": {
+    "dimension": "reconstructingscience:planet/lumza",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 193856087188214
+    }
+  },
   "appearance": {
     "color": [0.847, 0.656, 0.807],
     "texture": "reconstructingscience:textures/planet/rocky9.png",

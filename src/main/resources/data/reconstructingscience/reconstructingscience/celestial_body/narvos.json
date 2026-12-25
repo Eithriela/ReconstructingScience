@@ -4,6 +4,16 @@
   "mass": 876182,
   "radius": 401,
   "position": [19459, 146, 9839],
+  "surface": {
+    "dimension": "reconstructingscience:planet/narvos",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 212566995364544
+    }
+  },
   "appearance": {
     "color": [0.356, 0.372, 0.381],
     "texture": "reconstructingscience:textures/planet/rocky6.png",

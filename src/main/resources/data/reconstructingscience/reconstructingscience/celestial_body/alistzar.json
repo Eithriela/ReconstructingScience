@@ -4,6 +4,16 @@
   "mass": 7429859,
   "radius": 830,
   "position": [-42261, -1421, -32378],
+  "surface": {
+    "dimension": "reconstructingscience:planet/alistzar",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 16510894230510
+    }
+  },
   "appearance": {
     "color": [0.509, 0.476, 0.342],
     "texture": "reconstructingscience:textures/planet/arid1.png",

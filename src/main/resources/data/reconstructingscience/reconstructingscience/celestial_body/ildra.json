@@ -4,6 +4,16 @@
   "mass": 629025,
   "radius": 330,
   "position": [-165034, 6374, -54113],
+  "surface": {
+    "dimension": "reconstructingscience:planet/ildra",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 49337663503359
+    }
+  },
   "appearance": {
     "color": [0.532, 0.513, 0.438],
     "texture": "reconstructingscience:textures/planet/volcanic6.png",

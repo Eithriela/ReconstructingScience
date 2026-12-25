@@ -4,6 +4,16 @@
   "mass": 3574798,
   "radius": 653,
   "position": [-8026, 357, 12186],
+  "surface": {
+    "dimension": "reconstructingscience:planet/vardar",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 180453710657138
+    }
+  },
   "appearance": {
     "color": [0.461, 0.341, 0.369],
     "texture": "reconstructingscience:textures/planet/rocky11.png",

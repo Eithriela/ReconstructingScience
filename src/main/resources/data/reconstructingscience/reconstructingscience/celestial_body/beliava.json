@@ -4,6 +4,16 @@
   "mass": 959591,
   "radius": 426,
   "position": [1879, 75, -6783],
+  "surface": {
+    "dimension": "reconstructingscience:planet/beliava",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 244469188872738
+    }
+  },
   "appearance": {
     "color": [0.538, 0.551, 0.554],
     "texture": "reconstructingscience:textures/planet/icy2.png",

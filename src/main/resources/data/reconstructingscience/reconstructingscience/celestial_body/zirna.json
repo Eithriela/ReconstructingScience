@@ -4,6 +4,16 @@
   "mass": 3422892,
   "radius": 718,
   "position": [4888, 116, 6606],
+  "surface": {
+    "dimension": "reconstructingscience:planet/zirna",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 199254063978240
+    }
+  },
   "appearance": {
     "color": [0.542, 0.581, 0.586],
     "texture": "reconstructingscience:textures/planet/icy1.png",

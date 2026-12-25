@@ -124,7 +124,7 @@ public class ControlTerminalScreen extends Screen {
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
         int centre = width / 2;
-        int top = buttonsTop() - 62;
+        int top = buttonsTop() - 72;
         graphics.drawCenteredString(font, title, centre, top, 0xFFFFFF);
 
         ControlTerminalBlockEntity terminal = terminal();
@@ -139,9 +139,11 @@ public class ControlTerminalScreen extends Screen {
         graphics.drawCenteredString(font, Component.translatable(terminal.hasWarpCore()
                 ? "gui.reconstructingscience.control_terminal.warp_core_linked"
                 : "gui.reconstructingscience.control_terminal.warp_core_missing"), centre, top + 36, 0xC0C0C0);
+        graphics.drawCenteredString(font, Component.translatable("gui.reconstructingscience.control_terminal.weapons",
+                terminal.getWeaponCount()), centre, top + 46, 0xC0C0C0);
         if (!onShip) {
             graphics.drawCenteredString(font, Component.translatable("gui.reconstructingscience.control_terminal.no_ship")
-                    .withStyle(ChatFormatting.GOLD), centre, top + 46, 0xFFFFFF);
+                    .withStyle(ChatFormatting.GOLD), centre, top + 56, 0xFFFFFF);
         }
     }
 

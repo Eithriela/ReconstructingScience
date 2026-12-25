@@ -4,6 +4,16 @@
   "mass": 682593,
   "radius": 363,
   "position": [-11741, -554, 1320],
+  "surface": {
+    "dimension": "reconstructingscience:planet/abonza",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 15103878755010
+    }
+  },
   "appearance": {
     "color": [0.532, 0.513, 0.438],
     "texture": "reconstructingscience:textures/planet/volcanic6.png",

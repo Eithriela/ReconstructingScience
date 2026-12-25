@@ -11,13 +11,15 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 /**
  * Server to client: whether the player is piloting, that is sitting in a Control Seat whose terminal has pilot mode
- * on, and where that seat is. The client shows the target circle and steers the ship while it is.
+ * on, where that seat is, and whether weapons are linked to the terminal. The client shows the target circle and steers
+ * the ship while the player is piloting; the left mouse button then fires the weapons, if there are any.
  */
-public record PilotStatusPayload(boolean active, BlockPos seat) implements CustomPacketPayload {
+public record PilotStatusPayload(boolean active, BlockPos seat, boolean armed) implements CustomPacketPayload {
     public static final Type<PilotStatusPayload> TYPE = new Type<>(ReconstructingScience.id("pilot_status"));
     public static final StreamCodec<ByteBuf, PilotStatusPayload> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.BOOL, PilotStatusPayload::active,
             BlockPos.STREAM_CODEC, PilotStatusPayload::seat,
+            ByteBufCodecs.BOOL, PilotStatusPayload::armed,
             PilotStatusPayload::new);
 
     @Override
@@ -27,6 +29,6 @@ public record PilotStatusPayload(boolean active, BlockPos seat) implements Custo
 
     /** Runs on the client only. PilotClient is loaded when this first runs, never on a dedicated server. */
     static void handle(PilotStatusPayload payload, IPayloadContext context) {
-        PilotClient.onStatus(payload.active(), payload.seat());
+        PilotClient.onStatus(payload.active(), payload.seat(), payload.armed());
     }
 }

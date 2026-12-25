@@ -4,6 +4,16 @@
   "mass": 2212223,
   "radius": 620,
   "position": [712, 14, 20346],
+  "surface": {
+    "dimension": "reconstructingscience:planet/ylendta",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 219846769518440
+    }
+  },
   "appearance": {
     "color": [0.794, 0.907, 0.95],
     "texture": "reconstructingscience:textures/planet/icy3.png",

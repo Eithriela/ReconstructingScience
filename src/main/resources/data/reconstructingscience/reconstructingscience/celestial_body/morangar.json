@@ -4,6 +4,16 @@
   "mass": 790454,
   "radius": 404,
   "position": [121360, -2004, -56094],
+  "surface": {
+    "dimension": "reconstructingscience:planet/morangar",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 209013342531765
+    }
+  },
   "appearance": {
     "color": [0.735, 0.816, 0.982],
     "texture": "reconstructingscience:textures/planet/icy5.png",

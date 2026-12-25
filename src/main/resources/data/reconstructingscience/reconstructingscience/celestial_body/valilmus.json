@@ -4,6 +4,16 @@
   "mass": 4910212,
   "radius": 732,
   "position": [23044, 375, 49378],
+  "surface": {
+    "dimension": "reconstructingscience:planet/valilmus",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 108545734694480
+    }
+  },
   "appearance": {
     "color": [0.554, 0.645, 0.512],
     "texture": "reconstructingscience:textures/planet/terrestrial9.png",

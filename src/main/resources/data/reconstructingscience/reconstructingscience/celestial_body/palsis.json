@@ -4,6 +4,16 @@
   "mass": 2499788,
   "radius": 581,
   "position": [90572, 3623, -32701],
+  "surface": {
+    "dimension": "reconstructingscience:planet/palsis",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 41386434201245
+    }
+  },
   "appearance": {
     "color": [0.554, 0.645, 0.512],
     "texture": "reconstructingscience:textures/planet/terrestrial9.png",

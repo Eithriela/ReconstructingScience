@@ -4,6 +4,16 @@
   "mass": 1207457,
   "radius": 493,
   "position": [-802, 1084, -33721],
+  "surface": {
+    "dimension": "reconstructingscience:planet/lorithwyn",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 8465044978080
+    }
+  },
   "appearance": {
     "color": [0.682, 0.653, 0.642],
     "texture": "reconstructingscience:textures/planet/icy6.png",

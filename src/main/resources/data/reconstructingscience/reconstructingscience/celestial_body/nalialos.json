@@ -4,6 +4,16 @@
   "mass": 9983767,
   "radius": 989,
   "position": [14896, -81, -9967],
+  "surface": {
+    "dimension": "reconstructingscience:planet/nalialos",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 116085528894777
+    }
+  },
   "appearance": {
     "color": [0.114, 0.092, 0.12],
     "texture": "reconstructingscience:textures/planet/rocky2.png",

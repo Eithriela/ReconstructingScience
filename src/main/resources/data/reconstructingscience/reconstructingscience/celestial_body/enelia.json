@@ -4,6 +4,16 @@
   "mass": 3355681,
   "radius": 635,
   "position": [-4265, 939, -19411],
+  "surface": {
+    "dimension": "reconstructingscience:planet/enelia",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 178183091142666
+    }
+  },
   "appearance": {
     "color": [0.261, 0.309, 0.298],
     "texture": "reconstructingscience:textures/planet/alpine.png",

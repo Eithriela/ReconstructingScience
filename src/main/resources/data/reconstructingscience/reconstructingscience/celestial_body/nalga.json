@@ -4,6 +4,16 @@
   "mass": 3855697,
   "radius": 670,
   "position": [79165, 7243, -136656],
+  "surface": {
+    "dimension": "reconstructingscience:planet/nalga",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 135723251271271
+    }
+  },
   "appearance": {
     "color": [0.706, 0.592, 0.438],
     "texture": "reconstructingscience:textures/planet/rocky4.png",

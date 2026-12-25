@@ -2,6 +2,8 @@ package com.eithriela.reconstructingscience.block.control;
 
 import com.eithriela.reconstructingscience.block.entity.ModBlockEntities;
 import com.eithriela.reconstructingscience.block.warp.WarpCoreBlockEntity;
+import com.eithriela.reconstructingscience.block.weapon.PhotonCannonBlockEntity;
+import com.eithriela.reconstructingscience.block.weapon.WeaponBlockEntity;
 import com.eithriela.reconstructingscience.control.FlightComputer;
 import com.eithriela.reconstructingscience.control.ThrusterDriver;
 import com.eithriela.reconstructingscience.network.PilotStatusPayload;
@@ -22,6 +24,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Quaterniond;
@@ -33,8 +36,9 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * The Control Terminal: the centre of a ship's control network. It holds the thrusters, the Control Seat and the Warp
- * Core bound to it with a Linker, and its two modes, and runs a {@link FlightComputer} over them every server tick.
+ * The Control Terminal: the centre of a ship's control network. It holds the thrusters, the Control Seat, the Warp Core
+ * and the weapons bound to it with a Linker, and its two modes, and runs a {@link FlightComputer} over the thrusters
+ * every server tick. In pilot mode it passes the pilot's left mouse button on to the weapons.
  * <p>
  * Bound devices are saved as offsets from the terminal, not as positions. Sable moves a ship's blocks when it
  * assembles the ship and when the ship changes dimension, and offsets survive the move. The modes and the pilot's
@@ -44,6 +48,7 @@ public class ControlTerminalBlockEntity extends BlockEntity {
     private static final String TAG_THRUSTERS = "thrusters";
     private static final String TAG_SEAT = "seat";
     private static final String TAG_WARP_CORE = "warp_core";
+    private static final String TAG_WEAPONS = "weapons";
     private static final String TAG_ANTI_GRAVITY = "anti_gravity";
     private static final String TAG_PILOT = "pilot";
     private static final String TAG_TARGET = "pilot_target";
@@ -57,17 +62,23 @@ public class ControlTerminalBlockEntity extends BlockEntity {
     private static final String TAG_THRUSTER_COUNT = "thruster_count";
     private static final String TAG_HAS_SEAT = "has_seat";
     private static final String TAG_HAS_WARP_CORE = "has_warp_core";
+    private static final String TAG_WEAPON_COUNT = "weapon_count";
 
     /** How often bound positions are checked for blocks that are gone, in ticks. */
     private static final int PRUNE_INTERVAL = 40;
     /** How often the pilot's client is told it is still piloting, in ticks. */
     private static final int STATUS_RESEND_INTERVAL = 40;
+    /**
+     * The pilot's client repeats that the mouse button is held. Without a word for this many ticks, the weapons stop.
+     */
+    private static final int TRIGGER_TIMEOUT = 40;
 
     private final List<BlockPos> thrusters = new ArrayList<>();
     @Nullable
     private BlockPos seat;
     @Nullable
     private BlockPos warpCore;
+    private final List<BlockPos> weapons = new ArrayList<>();
     private boolean antiGravity;
     private boolean pilot;
     private double turnSpeed = DEFAULT_TURN_SPEED;
@@ -81,12 +92,18 @@ public class ControlTerminalBlockEntity extends BlockEntity {
     @Nullable
     private UUID statusPlayer;
     private boolean statusActive;
+    private boolean statusArmed;
     private int statusTimer;
+
+    /** Whether the pilot holds the left mouse button, and the game time when the client last said so. */
+    private boolean triggerHeld;
+    private long triggerTime;
 
     /** Client side: what the GUI shows. */
     private int clientThrusterCount;
     private boolean clientHasSeat;
     private boolean clientHasWarpCore;
+    private int clientWeaponCount;
 
     public ControlTerminalBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.CONTROL_TERMINAL.get(), pos, state);
@@ -131,12 +148,26 @@ public class ControlTerminalBlockEntity extends BlockEntity {
         return level != null && level.isClientSide ? clientHasWarpCore : warpCore != null;
     }
 
+    public int getWeaponCount() {
+        return level != null && level.isClientSide ? clientWeaponCount : weapons.size();
+    }
+
     public boolean isDeviceBound(TerminalDeviceBlockEntity device) {
+        if (device instanceof WeaponBlockEntity) {
+            return weapons.contains(offsetOf(device.getBlockPos())) && worldPosition.equals(device.getTerminalPos());
+        }
         return device == boundDevice(device);
     }
 
-    /** Binds a Control Seat or a Warp Core, replacing the previous one. */
+    /** Binds a weapon, or a Control Seat or Warp Core, which replaces the previous one. */
     public void bindDevice(TerminalDeviceBlockEntity device) {
+        if (device instanceof WeaponBlockEntity) {
+            BlockPos offset = offsetOf(device.getBlockPos());
+            device.setTerminalPos(worldPosition);
+            if (!weapons.contains(offset)) weapons.add(offset);
+            changed();
+            return;
+        }
         TerminalDeviceBlockEntity old = boundDevice(device);
         if (old != null && old != device) old.setTerminalPos(null);
         device.setTerminalPos(worldPosition);
@@ -146,10 +177,15 @@ public class ControlTerminalBlockEntity extends BlockEntity {
     public void unbindDevice(TerminalDeviceBlockEntity device) {
         if (!isDeviceBound(device)) return;
         device.setTerminalPos(null);
+        if (device instanceof WeaponBlockEntity) {
+            weapons.remove(offsetOf(device.getBlockPos()));
+            changed();
+            return;
+        }
         setDevice(device, null);
     }
 
-    /** The bound device of the same kind as {@code device}, if any. */
+    /** The bound seat or Warp Core, whichever {@code device} is, if any. */
     @Nullable
     private TerminalDeviceBlockEntity boundDevice(TerminalDeviceBlockEntity device) {
         return device instanceof WarpCoreBlockEntity ? getWarpCore() : getSeat();
@@ -244,6 +280,14 @@ public class ControlTerminalBlockEntity extends BlockEntity {
                 && worldPosition.equals(core.getTerminalPos()) ? core : null;
     }
 
+    /** The weapon bound at an offset from the terminal, if it still exists and is still bound back to it. */
+    @Nullable
+    private WeaponBlockEntity getWeapon(BlockPos offset) {
+        if (level == null) return null;
+        return ThrusterDriver.blockEntityAt(level, worldPosition.offset(offset)) instanceof WeaponBlockEntity weapon
+                && worldPosition.equals(weapon.getTerminalPos()) ? weapon : null;
+    }
+
     /** The seat's forward direction in the ship's frame (the plot's block axes). */
     @Nullable
     private Vector3d seatForwardLocal() {
@@ -262,6 +306,28 @@ public class ControlTerminalBlockEntity extends BlockEntity {
         if (forward == null || level == null) return null;
         SubLevel ship = Sable.HELPER.getContaining(level, worldPosition);
         return ship == null ? forward : new Quaterniond(ship.logicalPose().orientation()).transform(forward);
+    }
+
+    // Weapons
+
+    /**
+     * The pilot's client says what the left mouse button does. Each press fires every Photon Cannon once, at once, in
+     * the direction the pilot looks. Mining Lasers ask for {@link #isTriggerHeld} every tick.
+     */
+    public void onTrigger(ServerPlayer player, boolean held, int clicks, Vec3 direction) {
+        if (!pilot || level == null) return;
+        triggerHeld = held;
+        triggerTime = level.getGameTime();
+        for (int i = 0; i < clicks; i++) {
+            for (BlockPos offset : List.copyOf(weapons)) {
+                if (getWeapon(offset) instanceof PhotonCannonBlockEntity cannon) cannon.shoot(direction, player);
+            }
+        }
+    }
+
+    /** Whether a pilot sits in the seat, with pilot mode on, and holds the left mouse button. */
+    public boolean isTriggerHeld() {
+        return triggerHeld && statusActive && level != null && level.getGameTime() - triggerTime < TRIGGER_TIMEOUT;
     }
 
     private void changed() {
@@ -302,6 +368,8 @@ public class ControlTerminalBlockEntity extends BlockEntity {
             warpCore = null;
             removed = true;
         }
+        removed |= weapons.removeIf(offset ->
+                ThrusterDriver.isLoaded(level, worldPosition.offset(offset)) && getWeapon(offset) == null);
         if (removed) changed();
     }
 
@@ -318,36 +386,47 @@ public class ControlTerminalBlockEntity extends BlockEntity {
         return null;
     }
 
-    /** Tells the seated player's client whether to show the target circle and lock the view to the target. */
+    /**
+     * Tells the seated player's client whether to show the target circle and lock the view to the target, and whether
+     * the left mouse button fires weapons.
+     */
     private void updatePilotStatus(@Nullable ServerPlayer player) {
         boolean active = pilot && player != null;
+        boolean armed = !weapons.isEmpty();
+        if (!active) triggerHeld = false;
         UUID id = player == null ? null : player.getUUID();
         BlockPos seatPos = getSeatPos();
 
         boolean samePlayer = id == null ? statusPlayer == null : id.equals(statusPlayer);
         if (!samePlayer && statusPlayer != null && statusActive && level instanceof ServerLevel serverLevel
                 && serverLevel.getPlayerByUUID(statusPlayer) instanceof ServerPlayer previous) {
-            PacketDistributor.sendToPlayer(previous, new PilotStatusPayload(false, worldPosition));
+            PacketDistributor.sendToPlayer(previous, new PilotStatusPayload(false, worldPosition, false));
         }
         boolean resend = active && ++statusTimer >= STATUS_RESEND_INTERVAL;
-        if (player != null && seatPos != null && (!samePlayer || active != statusActive || resend)) {
-            PacketDistributor.sendToPlayer(player, new PilotStatusPayload(active, seatPos));
+        if (player != null && seatPos != null
+                && (!samePlayer || active != statusActive || armed != statusArmed || resend)) {
+            PacketDistributor.sendToPlayer(player, new PilotStatusPayload(active, seatPos, armed));
             statusTimer = 0;
         }
         statusPlayer = id;
         statusActive = active;
+        statusArmed = armed;
     }
 
-    /** Called when the terminal block is broken: hands the thrusters back and unlinks the seat and the Warp Core. */
+    /** Called when the terminal block is broken: hands the thrusters back and unlinks everything else. */
     void onBroken() {
         computer.release();
         ControlSeatBlockEntity seatBe = getSeat();
         if (seatBe != null) seatBe.setTerminalPos(null);
         TerminalDeviceBlockEntity core = getWarpCore();
         if (core != null) core.setTerminalPos(null);
+        for (BlockPos offset : weapons) {
+            TerminalDeviceBlockEntity weapon = getWeapon(offset);
+            if (weapon != null) weapon.setTerminalPos(null);
+        }
         if (statusActive && statusPlayer != null && level instanceof ServerLevel serverLevel
                 && serverLevel.getPlayerByUUID(statusPlayer) instanceof ServerPlayer player) {
-            PacketDistributor.sendToPlayer(player, new PilotStatusPayload(false, worldPosition));
+            PacketDistributor.sendToPlayer(player, new PilotStatusPayload(false, worldPosition, false));
         }
     }
 
@@ -359,6 +438,7 @@ public class ControlTerminalBlockEntity extends BlockEntity {
         tag.put(TAG_THRUSTERS, new LongArrayTag(thrusters.stream().mapToLong(BlockPos::asLong).toArray()));
         if (seat != null) tag.putLong(TAG_SEAT, seat.asLong());
         if (warpCore != null) tag.putLong(TAG_WARP_CORE, warpCore.asLong());
+        tag.put(TAG_WEAPONS, new LongArrayTag(weapons.stream().mapToLong(BlockPos::asLong).toArray()));
         tag.putBoolean(TAG_ANTI_GRAVITY, antiGravity);
         tag.putBoolean(TAG_PILOT, pilot);
         tag.putDouble(TAG_TURN_SPEED, turnSpeed);
@@ -380,11 +460,14 @@ public class ControlTerminalBlockEntity extends BlockEntity {
             clientThrusterCount = tag.getInt(TAG_THRUSTER_COUNT);
             clientHasSeat = tag.getBoolean(TAG_HAS_SEAT);
             clientHasWarpCore = tag.getBoolean(TAG_HAS_WARP_CORE);
+            clientWeaponCount = tag.getInt(TAG_WEAPON_COUNT);
         } else {
             thrusters.clear();
             for (long offset : tag.getLongArray(TAG_THRUSTERS)) thrusters.add(BlockPos.of(offset));
             seat = tag.contains(TAG_SEAT) ? BlockPos.of(tag.getLong(TAG_SEAT)) : null;
             warpCore = tag.contains(TAG_WARP_CORE) ? BlockPos.of(tag.getLong(TAG_WARP_CORE)) : null;
+            weapons.clear();
+            for (long offset : tag.getLongArray(TAG_WEAPONS)) weapons.add(BlockPos.of(offset));
             pilotTarget = null;
             if (tag.contains(TAG_TARGET)) {
                 CompoundTag target = tag.getCompound(TAG_TARGET);
@@ -411,6 +494,7 @@ public class ControlTerminalBlockEntity extends BlockEntity {
         tag.putInt(TAG_THRUSTER_COUNT, thrusters.size());
         tag.putBoolean(TAG_HAS_SEAT, seat != null);
         tag.putBoolean(TAG_HAS_WARP_CORE, warpCore != null);
+        tag.putInt(TAG_WEAPON_COUNT, weapons.size());
         return tag;
     }
 

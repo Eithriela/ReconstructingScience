@@ -4,6 +4,16 @@
   "mass": 7641850,
   "radius": 883,
   "position": [67678, 825, 48989],
+  "surface": {
+    "dimension": "reconstructingscience:planet/salsa",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 244080405915970
+    }
+  },
   "appearance": {
     "color": [0.509, 0.476, 0.342],
     "texture": "reconstructingscience:textures/planet/arid1.png",

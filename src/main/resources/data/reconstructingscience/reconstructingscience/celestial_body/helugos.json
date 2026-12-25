@@ -4,6 +4,16 @@
   "mass": 1461489,
   "radius": 489,
   "position": [-52260, -252, -8201],
+  "surface": {
+    "dimension": "reconstructingscience:planet/helugos",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 264888361426604
+    }
+  },
   "appearance": {
     "color": [0.356, 0.372, 0.381],
     "texture": "reconstructingscience:textures/planet/rocky6.png",

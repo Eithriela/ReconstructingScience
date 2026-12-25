@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "electroenergetics"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "WCP",
+    "SSS"
+  ],
+  "key": {
+    "S": {
+      "tag": "c:plates/ilirium_alloy"
+    },
+    "W": {
+      "tag": "c:plates/copper"
+    },
+    "C": {
+      "item": "reconstructingscience:power_cable"
+    },
+    "P": {
+      "item": "reconstructingscience:photovoltaic_cell"
+    }
+  },
+  "result": {
+    "id": "reconstructingscience:aerospace_grade_plating",
+    "count": 1
+  }
+}

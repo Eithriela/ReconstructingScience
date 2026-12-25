@@ -4,6 +4,16 @@
   "mass": 1069788,
   "radius": 430,
   "position": [12097, -536, 7648],
+  "surface": {
+    "dimension": "reconstructingscience:planet/malimlune",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 165433364738431
+    }
+  },
   "appearance": {
     "color": [0.514, 0.47, 0.411],
     "texture": "reconstructingscience:textures/planet/rocky19.png",

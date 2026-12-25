@@ -4,6 +4,16 @@
   "mass": 2965481,
   "radius": 606,
   "position": [5945, 315, 5195],
+  "surface": {
+    "dimension": "reconstructingscience:planet/velaera",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 71106779008191
+    }
+  },
   "appearance": {
     "color": [0.426, 0.176, 0.132],
     "texture": "reconstructingscience:textures/planet/volcanic5.png",

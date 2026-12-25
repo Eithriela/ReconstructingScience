@@ -4,6 +4,16 @@
   "mass": 1624156,
   "radius": 509,
   "position": [-6230, 234, -5168],
+  "surface": {
+    "dimension": "reconstructingscience:planet/perimga",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 258740961603175
+    }
+  },
   "appearance": {
     "color": [0.741, 0.764, 0.829],
     "texture": "reconstructingscience:textures/planet/icy4.png",

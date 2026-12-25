@@ -4,6 +4,16 @@
   "mass": 1084759,
   "radius": 431,
   "position": [-25020, 1436, 35641],
+  "surface": {
+    "dimension": "reconstructingscience:planet/atheoros",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 75117315344056
+    }
+  },
   "appearance": {
     "color": [0.706, 0.592, 0.438],
     "texture": "reconstructingscience:textures/planet/rocky4.png",

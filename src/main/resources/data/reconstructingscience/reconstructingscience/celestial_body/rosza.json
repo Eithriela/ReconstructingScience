@@ -4,6 +4,16 @@
   "mass": 1258343,
   "radius": 427,
   "position": [382267, 14297, 394177],
+  "surface": {
+    "dimension": "reconstructingscience:planet/rosza",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 176250728550430
+    }
+  },
   "appearance": {
     "color": [0.532, 0.513, 0.438],
     "texture": "reconstructingscience:textures/planet/volcanic6.png",

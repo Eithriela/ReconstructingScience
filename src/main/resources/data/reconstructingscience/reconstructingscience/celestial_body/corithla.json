@@ -4,6 +4,16 @@
   "mass": 2852588,
   "radius": 596,
   "position": [526149, -29267, 329530],
+  "surface": {
+    "dimension": "reconstructingscience:planet/corithla",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 276873769404824
+    }
+  },
   "appearance": {
     "color": [0.847, 0.656, 0.807],
     "texture": "reconstructingscience:textures/planet/rocky9.png",

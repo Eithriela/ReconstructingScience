@@ -4,6 +4,16 @@
   "mass": 591571,
   "radius": 328,
   "position": [7147, -692, 11912],
+  "surface": {
+    "dimension": "reconstructingscience:planet/akdon",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 221207329396009
+    }
+  },
   "appearance": {
     "color": [0.176, 0.194, 0.242],
     "texture": "reconstructingscience:textures/planet/rocky17.png",

@@ -4,6 +4,16 @@
   "mass": 6010537,
   "radius": 832,
   "position": [-19591, -99, 34678],
+  "surface": {
+    "dimension": "reconstructingscience:planet/korber",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 219019212695067
+    }
+  },
   "appearance": {
     "color": [0.467, 0.402, 0.351],
     "texture": "reconstructingscience:textures/planet/rocky5.png",

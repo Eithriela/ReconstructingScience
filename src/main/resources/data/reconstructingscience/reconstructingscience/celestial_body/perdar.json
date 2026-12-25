@@ -4,6 +4,16 @@
   "mass": 10086101,
   "radius": 963,
   "position": [10240, 495, -2453],
+  "surface": {
+    "dimension": "reconstructingscience:planet/perdar",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 145688588905383
+    }
+  },
   "appearance": {
     "color": [0.467, 0.402, 0.351],
     "texture": "reconstructingscience:textures/planet/rocky5.png",

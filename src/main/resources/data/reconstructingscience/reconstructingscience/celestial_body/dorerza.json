@@ -4,6 +4,16 @@
   "mass": 3370639,
   "radius": 661,
   "position": [-13852, 258, 3108],
+  "surface": {
+    "dimension": "reconstructingscience:planet/dorerza",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 141834402056074
+    }
+  },
   "appearance": {
     "color": [0.469, 0.317, 0.266],
     "texture": "reconstructingscience:textures/planet/volcanic3.png",

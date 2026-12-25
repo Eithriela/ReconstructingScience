@@ -4,6 +4,16 @@
   "mass": 2359283,
   "radius": 557,
   "position": [5310, -1769, -110494],
+  "surface": {
+    "dimension": "reconstructingscience:planet/arra",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 258530164708973
+    }
+  },
   "appearance": {
     "color": [0.391, 0.576, 0.424],
     "texture": "reconstructingscience:textures/planet/rocky7.png",

@@ -4,6 +4,16 @@
   "mass": 2855161,
   "radius": 597,
   "position": [6515, 41, 8181],
+  "surface": {
+    "dimension": "reconstructingscience:planet/emilka",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 145939010478928
+    }
+  },
   "appearance": {
     "color": [0.492, 0.526, 0.589],
     "texture": "reconstructingscience:textures/planet/rocky13.png",

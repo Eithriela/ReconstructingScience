@@ -275,6 +275,20 @@ index a89732b..161f6a6 100644
  option.NIGHT_NEBULA_I=Night Nebula Brightness
  option.NIGHT_NEBULA_I.comment=Adjusts the brightness of Night Nebulae.
  
+diff --git a/shaders/lib/atmospherics/clouds/mainClouds.glsl b/shaders/lib/atmospherics/clouds/mainClouds.glsl
+index 87440d7..cf1c7bf 100644
+--- a/shaders/lib/atmospherics/clouds/mainClouds.glsl
++++ b/shaders/lib/atmospherics/clouds/mainClouds.glsl
+@@ -49,6 +49,9 @@ float InterleavedGradientNoiseForClouds() {
+ vec4 GetClouds(inout float cloudLinearDepth, float skyFade, vec3 cameraPosOffset, vec3 playerPos, vec3 viewPos,
+                float lViewPos, float VdotS, float VdotU, float dither, vec3 auroraBorealis, vec3 nightNebula, vec3 sunVec) {
+     vec4 clouds = vec4(0.0);
++    #ifdef RS_OVERWORLD
++        if (isnan(cloudHeight)) return clouds; // Reconstructing Science: airless planets have no clouds
++    #endif
+ 
+     vec3 nPlayerPos = normalize(playerPos);
+     float lViewPosM = lViewPos < renderDistance * 1.5 ? lViewPos - 1.0 : 1000000000.0;
 diff --git a/shaders/lib/atmospherics/nightNebula.glsl b/shaders/lib/atmospherics/nightNebula.glsl
 index 2674a27..b4853b3 100644
 --- a/shaders/lib/atmospherics/nightNebula.glsl
@@ -637,7 +651,7 @@ index c048277..efb7208 100644
              vec4 skyColorTexture = texelFetch(colortex14, texelCoord, 0);
              int hasCustomSky = int(texelFetch(colortex6, texelCoord, 0).g * 255.1);
 diff --git a/shaders/lib/common.glsl b/shaders/lib/common.glsl
-index d7de40f..6825c42 100644
+index d7de40f..68fce32 100644
 --- a/shaders/lib/common.glsl
 +++ b/shaders/lib/common.glsl
 @@ -85,6 +85,8 @@
@@ -695,7 +709,7 @@ index d7de40f..6825c42 100644
        float timeAngle = worldTimeSmooth / 24000.0;
      #else
        float tAmin     = fract(sunAngle - 0.033333333);
-@@ -913,6 +936,16 @@
+@@ -913,6 +936,17 @@
      float noonFactor = sqrt(noonFactorRaw);
      float nightFactor = max(sin(timeAngle * (-6.28318530718)), 0.0);
      float invNightFactor = 1.0 - nightFactor;
@@ -704,7 +718,8 @@ index d7de40f..6825c42 100644
 +    #ifdef RS_OVERWORLD
 +        #define RS_KARMAN_LINE 200.0 // y where the sky starts to darken
 +        #define RS_KARMAN_TOP 700.0 // y where it is the black space sky (ships leave for space at y 2000)
-+        float rsKarmanFactor = smoothstep(RS_KARMAN_LINE, RS_KARMAN_TOP, cameraPosition.y);
++        // An airless planet has no clouds (iris returns "nan" as their height): the black space sky from the ground up
++        float rsKarmanFactor = isnan(cloudHeight) ? 1.0 : smoothstep(RS_KARMAN_LINE, RS_KARMAN_TOP, cameraPosition.y);
 +        #define RS_KARMAN_REVEAL(x) mix(x, 1.0, rsKarmanFactor)
 +    #else
 +        #define RS_KARMAN_REVEAL(x) (x)

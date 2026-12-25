@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PAP",
+    "HQH",
+    "PAP"
+  ],
+  "key": {
+    "P": {
+      "item": "reconstructingscience:aerospace_grade_plating"
+    },
+    "A": {
+      "item": "reconstructingscience:antimatter"
+    },
+    "H": {
+      "item": "reconstructingscience:higgs_boson"
+    },
+    "Q": {
+      "item": "reconstructingscience:quantum_chip"
+    }
+  },
+  "result": {
+    "id": "reconstructingscience:mining_laser",
+    "count": 1
+  }
+}

@@ -3,9 +3,6 @@ package com.eithriela.reconstructingscience.compat.electroenergetics;
 import com.eithriela.reconstructingscience.block.stabiliser.MagneticParticleStabiliserBlock;
 import com.george_vi.electroenergetics.devices.device.SimulatedDeviceType;
 import com.george_vi.electroenergetics.foundation.device.ElectricalDeviceBlock;
-import com.george_vi.electroenergetics.foundation.nodes.InWorldNodeConnection;
-import com.george_vi.electroenergetics.simulation.infrastructure.InWorldNodeData;
-import com.george_vi.electroenergetics.simulation.infrastructure.InfrastructureSavedData;
 import com.mojang.serialization.MapCodec;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import net.minecraft.core.BlockPos;
@@ -20,15 +17,11 @@ import net.minecraft.world.level.block.DirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 
 /**
  * The Magnetic Particle Stabiliser when Create: Electro Energetics is installed: a {@link StabiliserDevice} with two
- * wire pins on its back, where the copper pins are on the model. Placing it, or a change of its state, registers the
- * pins with Electro Energetics on the next tick, the same as Electro Energetics' own simple devices
- * ({@code SimpleElectricalDeviceBlock}).
+ * wire pins on its back, where the copper pins are on the model.
  */
 public class ElectricStabiliserBlock extends MagneticParticleStabiliserBlock
         implements ElectricalDeviceBlock<StabiliserDevice>, IWrenchable {
@@ -66,27 +59,18 @@ public class ElectricStabiliserBlock extends MagneticParticleStabiliserBlock
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         super.onPlace(state, level, pos, oldState, movedByPiston);
-        if (!level.getBlockTicks().hasScheduledTick(pos, this)) level.scheduleTick(pos, this, 1);
+        WirePins.scheduleRegistration(level, pos, this);
     }
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        List<Integer> nodes = new ArrayList<>(getNodePositions(level, pos, state).keySet());
-        InfrastructureSavedData.load(level).registerOrUpdateNodes(pos, nodes);
+        WirePins.register(this, state, level, pos);
         super.tick(state, level, pos, random);
     }
 
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        // As Electro Energetics' own devices: in creative, wires go without dropping their items.
-        if (level instanceof ServerLevel serverLevel && player.isCreative()) {
-            InfrastructureSavedData infrastructure = InfrastructureSavedData.load(serverLevel);
-            for (InWorldNodeData node : infrastructure.getNodesAt(pos)) {
-                for (InWorldNodeConnection connection : infrastructure.getConnections(node)) {
-                    infrastructure.removeConnection(connection);
-                }
-            }
-        }
+        WirePins.removeInCreative(level, pos, player);
         return super.playerWillDestroy(level, pos, state, player);
     }
 

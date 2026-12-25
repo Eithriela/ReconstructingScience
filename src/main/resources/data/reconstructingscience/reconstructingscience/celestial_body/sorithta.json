@@ -4,6 +4,16 @@
   "mass": 2929623,
   "radius": 622,
   "position": [-4219, -191, 5080],
+  "surface": {
+    "dimension": "reconstructingscience:planet/sorithta",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 77811517618829
+    }
+  },
   "appearance": {
     "color": [0.173, 0.4, 0.434],
     "texture": "reconstructingscience:textures/planet/terrestrial2.png",

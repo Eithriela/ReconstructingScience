@@ -4,6 +4,16 @@
   "mass": 3392578,
   "radius": 663,
   "position": [9718, -333, 6577],
+  "surface": {
+    "dimension": "reconstructingscience:planet/arrion",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 12055606724370
+    }
+  },
   "appearance": {
     "color": [0.413, 0.303, 0.245],
     "texture": "reconstructingscience:textures/planet/volcanic7.png",

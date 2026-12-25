@@ -4,6 +4,16 @@
   "mass": 8310582,
   "radius": 927,
   "position": [-39939, 2113, -9279],
+  "surface": {
+    "dimension": "reconstructingscience:planet/elaephis",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 9934274423623
+    }
+  },
   "appearance": {
     "color": [0.343, 0.4, 0.237],
     "texture": "reconstructingscience:textures/planet/savannah.png",

@@ -1,0 +1,10 @@
+{
+	"variants": {
+		"facing=north": {"model": "reconstructingscience:block/photon_cannon"},
+		"facing=east": {"model": "reconstructingscience:block/photon_cannon", "y": 90},
+		"facing=south": {"model": "reconstructingscience:block/photon_cannon", "y": 180},
+		"facing=west": {"model": "reconstructingscience:block/photon_cannon", "y": 270},
+		"facing=up": {"model": "reconstructingscience:block/photon_cannon", "x": 270},
+		"facing=down": {"model": "reconstructingscience:block/photon_cannon", "x": 90}
+	}
+}

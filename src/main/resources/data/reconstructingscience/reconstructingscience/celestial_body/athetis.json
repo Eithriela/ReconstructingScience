@@ -4,6 +4,16 @@
   "mass": 4539112,
   "radius": 691,
   "position": [-21878, -435, 29930],
+  "surface": {
+    "dimension": "reconstructingscience:planet/athetis",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 108737774722289
+    }
+  },
   "appearance": {
     "color": [0.762, 0.428, 0.267],
     "texture": "reconstructingscience:textures/planet/volcanic4.png",

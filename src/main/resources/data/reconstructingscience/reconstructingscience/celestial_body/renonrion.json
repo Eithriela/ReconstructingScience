@@ -4,6 +4,16 @@
   "mass": 483867,
   "radius": 321,
   "position": [5911, -1018, 23306],
+  "surface": {
+    "dimension": "reconstructingscience:planet/renonrion",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 129250561344940
+    }
+  },
   "appearance": {
     "color": [0.641, 0.421, 0.266],
     "texture": "reconstructingscience:textures/planet/martian2.png",

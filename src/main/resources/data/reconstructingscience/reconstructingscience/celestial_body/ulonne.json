@@ -4,6 +4,16 @@
   "mass": 6906461,
   "radius": 857,
   "position": [-846, -686, 44342],
+  "surface": {
+    "dimension": "reconstructingscience:planet/ulonne",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 110104329416217
+    }
+  },
   "appearance": {
     "color": [0.443, 0.311, 0.264],
     "texture": "reconstructingscience:textures/planet/volcanic1.png",

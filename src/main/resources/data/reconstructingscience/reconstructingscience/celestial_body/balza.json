@@ -4,6 +4,16 @@
   "mass": 559139,
   "radius": 355,
   "position": [-37618, 1006, 45530],
+  "surface": {
+    "dimension": "reconstructingscience:planet/balza",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 199631308312882
+    }
+  },
   "appearance": {
     "color": [0.682, 0.653, 0.642],
     "texture": "reconstructingscience:textures/planet/icy6.png",

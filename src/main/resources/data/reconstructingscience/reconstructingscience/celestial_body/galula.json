@@ -4,6 +4,16 @@
   "mass": 4766483,
   "radius": 758,
   "position": [-28946, -939, 33890],
+  "surface": {
+    "dimension": "reconstructingscience:planet/galula",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 244397945060959
+    }
+  },
   "appearance": {
     "color": [0.436, 0.26, 0.204],
     "texture": "reconstructingscience:textures/planet/martian1.png",

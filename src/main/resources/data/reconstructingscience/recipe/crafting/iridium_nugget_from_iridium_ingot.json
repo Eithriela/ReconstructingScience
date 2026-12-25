@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "reconstructingscience:iridium_ingot"
+    }
+  ],
+  "result": {
+    "id": "reconstructingscience:iridium_nugget",
+    "count": 9
+  }
+}

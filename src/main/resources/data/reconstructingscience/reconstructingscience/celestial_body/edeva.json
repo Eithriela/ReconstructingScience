@@ -4,6 +4,16 @@
   "mass": 2929047,
   "radius": 623,
   "position": [47938, -1951, -6871],
+  "surface": {
+    "dimension": "reconstructingscience:planet/edeva",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 149766787807672
+    }
+  },
   "appearance": {
     "color": [0.847, 0.656, 0.807],
     "texture": "reconstructingscience:textures/planet/rocky9.png",

@@ -4,6 +4,16 @@
   "mass": 1909688,
   "radius": 496,
   "position": [-163511, 6935, -52601],
+  "surface": {
+    "dimension": "reconstructingscience:planet/uronphar",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 252600501112606
+    }
+  },
   "appearance": {
     "color": [0.469, 0.317, 0.266],
     "texture": "reconstructingscience:textures/planet/volcanic3.png",

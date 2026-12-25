@@ -1,0 +1,8 @@
+{
+	"variants": {
+		"facing=north": {"model": "reconstructingscience:block/particle_collider_section"},
+		"facing=east": {"model": "reconstructingscience:block/particle_collider_section", "y": 90},
+		"facing=south": {"model": "reconstructingscience:block/particle_collider_section", "y": 180},
+		"facing=west": {"model": "reconstructingscience:block/particle_collider_section", "y": 270}
+	}
+}

@@ -4,6 +4,16 @@
   "mass": 1889003,
   "radius": 532,
   "position": [75991, 2616, -65397],
+  "surface": {
+    "dimension": "reconstructingscience:planet/akandlia",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 120018989889057
+    }
+  },
   "appearance": {
     "color": [0.364, 0.672, 0.984],
     "texture": "reconstructingscience:textures/planet/ocean1.png",

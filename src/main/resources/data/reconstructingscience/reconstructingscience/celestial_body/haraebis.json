@@ -4,6 +4,16 @@
   "mass": 1332849,
   "radius": 474,
   "position": [8574, 407, 2167],
+  "surface": {
+    "dimension": "reconstructingscience:planet/haraebis",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 124368198105589
+    }
+  },
   "appearance": {
     "color": [0.341, 0.298, 0.322],
     "texture": "reconstructingscience:textures/planet/rocky8.png",

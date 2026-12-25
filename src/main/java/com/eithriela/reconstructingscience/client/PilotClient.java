@@ -4,6 +4,7 @@ import com.eithriela.reconstructingscience.block.control.ControlSeatBlock;
 import com.eithriela.reconstructingscience.network.PilotTargetPayload;
 import com.eithriela.reconstructingscience.network.PilotTogglePayload;
 import com.eithriela.reconstructingscience.network.SeatWarpCorePayload;
+import com.eithriela.reconstructingscience.network.WeaponTriggerPayload;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.simibubi.create.content.contraptions.actors.seat.SeatEntity;
 import dev.ryanhcode.sable.Sable;
@@ -18,6 +19,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
@@ -45,9 +47,13 @@ public final class PilotClient {
     private static final int CIRCLE_COLOUR = 0xE055FFFF;
     /** Ticks between target updates when the target hasn't moved, in case one was lost. */
     private static final int RESEND_INTERVAL = 20;
+    /** Ticks between messages that the left mouse button is still held. */
+    private static final int TRIGGER_RESEND_INTERVAL = 10;
 
     /** Server says the player sits in a Control Seat whose terminal has pilot mode on. */
     private static boolean active;
+    /** Server says weapons are linked to that terminal: the left mouse button fires them. */
+    private static boolean armed;
     @Nullable
     private static BlockPos seatPos;
 
@@ -62,23 +68,28 @@ public final class PilotClient {
     @Nullable
     private static Vector3f lastSent;
     private static int ticksSinceSend;
+    private static boolean triggerHeld;
+    private static int ticksSinceTrigger;
     /** Vertical field of view of the last rendered frame, in degrees. */
     private static double fov = 70;
 
     private PilotClient() {
     }
 
-    public static void onStatus(boolean nowActive, BlockPos seat) {
+    public static void onStatus(boolean nowActive, BlockPos seat, boolean nowArmed) {
         if (!nowActive || !seat.equals(seatPos)) target = null;
         active = nowActive;
+        armed = nowActive && nowArmed;
         seatPos = nowActive ? seat : null;
     }
 
     public static void reset() {
         active = false;
+        armed = false;
         seatPos = null;
         target = null;
         lastSent = null;
+        triggerHeld = false;
     }
 
     private static boolean isPiloting(@Nullable LocalPlayer player) {
@@ -115,6 +126,41 @@ public final class PilotClient {
             lastSent = direction;
             ticksSinceSend = 0;
         }
+    }
+
+    // Weapons
+
+    /**
+     * Reads the left mouse button for the weapons. Runs before Minecraft handles the tick's key presses: that would
+     * use them up, and drops some while the player recovers from a missed attack.
+     */
+    public static void tickTrigger() {
+        Minecraft mc = Minecraft.getInstance();
+        boolean armedPilot = armed && isPiloting(mc.player);
+        if (!armedPilot || target == null) {
+            triggerHeld = false;
+            return;
+        }
+        int clicks = 0;
+        boolean held = false;
+        if (mc.screen == null && mc.getOverlay() == null) {
+            while (mc.options.keyAttack.consumeClick()) clicks++;
+            held = mc.options.keyAttack.isDown();
+        }
+        ticksSinceTrigger++;
+        if (clicks > 0 || held != triggerHeld || held && ticksSinceTrigger >= TRIGGER_RESEND_INTERVAL) {
+            PacketDistributor.sendToServer(new WeaponTriggerPayload(held, clicks,
+                    new Vector3f((float) target.x, (float) target.y, (float) target.z)));
+            triggerHeld = held;
+            ticksSinceTrigger = 0;
+        }
+    }
+
+    /** While the left mouse button fires weapons, it does not also hit the ship's blocks. */
+    public static void onInteraction(InputEvent.InteractionKeyMappingTriggered event) {
+        if (!event.isAttack() || !armed || !isPiloting(Minecraft.getInstance().player)) return;
+        event.setCanceled(true);
+        event.setSwingHand(false);
     }
 
     // View

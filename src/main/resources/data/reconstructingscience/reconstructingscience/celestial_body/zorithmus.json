@@ -4,6 +4,16 @@
   "mass": 1850769,
   "radius": 501,
   "position": [-12288, 264, 27797],
+  "surface": {
+    "dimension": "reconstructingscience:planet/zorithmus",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 148764615187901
+    }
+  },
   "appearance": {
     "color": [0.391, 0.576, 0.424],
     "texture": "reconstructingscience:textures/planet/rocky7.png",

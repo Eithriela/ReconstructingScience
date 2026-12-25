@@ -4,6 +4,16 @@
   "mass": 1191133,
   "radius": 423,
   "position": [-2423, 172, 8568],
+  "surface": {
+    "dimension": "reconstructingscience:planet/renalsa",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 101124809116962
+    }
+  },
   "appearance": {
     "color": [0.343, 0.328, 0.312],
     "texture": "reconstructingscience:textures/planet/rocky18.png",

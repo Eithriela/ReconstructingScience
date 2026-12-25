@@ -1,0 +1,14 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "tag": "c:raw_materials/iridium"
+    }
+  ],
+  "processing_time": 400,
+  "results": [
+    {
+      "id": "reconstructingscience:crushed_iridium"
+    }
+  ]
+}

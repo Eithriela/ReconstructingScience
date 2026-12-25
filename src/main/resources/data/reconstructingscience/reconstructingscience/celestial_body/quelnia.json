@@ -4,6 +4,16 @@
   "mass": 907075,
   "radius": 428,
   "position": [22658, 314, 5147],
+  "surface": {
+    "dimension": "reconstructingscience:planet/quelnia",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 159352070529818
+    }
+  },
   "appearance": {
     "color": [0.682, 0.653, 0.642],
     "texture": "reconstructingscience:textures/planet/icy6.png",

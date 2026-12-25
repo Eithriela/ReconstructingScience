@@ -4,6 +4,16 @@
   "mass": 2801350,
   "radius": 596,
   "position": [4521, -344, -5078],
+  "surface": {
+    "dimension": "reconstructingscience:planet/sellis",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 147300889505903
+    }
+  },
   "appearance": {
     "color": [0.44, 0.37, 0.293],
     "texture": "reconstructingscience:textures/planet/rocky16.png",

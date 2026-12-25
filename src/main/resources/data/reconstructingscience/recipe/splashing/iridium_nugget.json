@@ -1,0 +1,14 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "item": "reconstructingscience:crushed_iridium"
+    }
+  ],
+  "results": [
+    {
+      "count": 2,
+      "id": "reconstructingscience:iridium_nugget"
+    }
+  ]
+}

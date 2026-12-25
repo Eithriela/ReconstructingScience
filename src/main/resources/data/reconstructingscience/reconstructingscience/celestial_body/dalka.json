@@ -4,6 +4,16 @@
   "mass": 6909785,
   "radius": 808,
   "position": [-22956, 1945, -33145],
+  "surface": {
+    "dimension": "reconstructingscience:planet/dalka",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 230999257697901
+    }
+  },
   "appearance": {
     "color": [0.3, 0.36, 0.174],
     "texture": "reconstructingscience:textures/planet/swamp4.png",

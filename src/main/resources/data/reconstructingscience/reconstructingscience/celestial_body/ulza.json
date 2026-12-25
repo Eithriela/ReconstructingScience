@@ -4,6 +4,16 @@
   "mass": 6179795,
   "radius": 824,
   "position": [32627, -1836, 56573],
+  "surface": {
+    "dimension": "reconstructingscience:planet/ulza",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 52611524389424
+    }
+  },
   "appearance": {
     "color": [0.461, 0.341, 0.369],
     "texture": "reconstructingscience:textures/planet/rocky11.png",

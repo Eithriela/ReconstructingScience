@@ -4,6 +4,16 @@
   "mass": 3474529,
   "radius": 620,
   "position": [8466, -450, 387],
+  "surface": {
+    "dimension": "reconstructingscience:planet/faleza",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 151264437039238
+    }
+  },
   "appearance": {
     "color": [0.413, 0.303, 0.245],
     "texture": "reconstructingscience:textures/planet/volcanic7.png",

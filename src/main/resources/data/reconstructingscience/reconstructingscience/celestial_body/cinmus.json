@@ -4,6 +4,16 @@
   "mass": 2924157,
   "radius": 660,
   "position": [782138, 4957, 132536],
+  "surface": {
+    "dimension": "reconstructingscience:planet/cinmus",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 217414397132235
+    }
+  },
   "appearance": {
     "color": [0.538, 0.551, 0.554],
     "texture": "reconstructingscience:textures/planet/icy2.png",

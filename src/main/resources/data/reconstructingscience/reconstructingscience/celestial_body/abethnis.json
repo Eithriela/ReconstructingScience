@@ -4,6 +4,16 @@
   "mass": 7925203,
   "radius": 891,
   "position": [-20905, -465, 18734],
+  "surface": {
+    "dimension": "reconstructingscience:planet/abethnis",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 143464442040490
+    }
+  },
   "appearance": {
     "color": [0.004, 0.434, 0.656],
     "texture": "reconstructingscience:textures/planet/ocean2.png",

@@ -4,6 +4,16 @@
   "mass": 2410250,
   "radius": 547,
   "position": [-63930, -3133, -80560],
+  "surface": {
+    "dimension": "reconstructingscience:planet/kariophar",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 212822481129284
+    }
+  },
   "appearance": {
     "color": [0.405, 0.462, 0.56],
     "texture": "reconstructingscience:textures/planet/snowyocean1.png",

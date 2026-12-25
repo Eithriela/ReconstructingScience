@@ -4,6 +4,16 @@
   "mass": 4846154,
   "radius": 714,
   "position": [-49420, 2428, 3425],
+  "surface": {
+    "dimension": "reconstructingscience:planet/dunendvos",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 102257509036835
+    }
+  },
   "appearance": {
     "color": [0.648, 0.583, 0.497],
     "texture": "reconstructingscience:textures/planet/rocky14.png",

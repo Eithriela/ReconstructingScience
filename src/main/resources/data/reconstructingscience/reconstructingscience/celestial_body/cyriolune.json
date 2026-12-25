@@ -4,6 +4,16 @@
   "mass": 1796819,
   "radius": 515,
   "position": [-4678, 128, -16832],
+  "surface": {
+    "dimension": "reconstructingscience:planet/cyriolune",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 146325616323368
+    }
+  },
   "appearance": {
     "color": [0.261, 0.309, 0.298],
     "texture": "reconstructingscience:textures/planet/alpine.png",

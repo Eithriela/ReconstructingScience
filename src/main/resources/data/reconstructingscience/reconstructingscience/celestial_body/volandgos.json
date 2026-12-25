@@ -4,6 +4,16 @@
   "mass": 2288806,
   "radius": 612,
   "position": [21696, -510, 23822],
+  "surface": {
+    "dimension": "reconstructingscience:planet/volandgos",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 68706808717401
+    }
+  },
   "appearance": {
     "color": [0.735, 0.816, 0.982],
     "texture": "reconstructingscience:textures/planet/icy5.png",

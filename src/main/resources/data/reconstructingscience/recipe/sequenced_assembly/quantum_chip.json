@@ -1,0 +1,94 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "reconstructingscience:superconductor_chip"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "reconstructingscience:quantum_chip"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_quantum_chip"
+        },
+        {
+          "item": "reconstructingscience:composite_crystal_lattice"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_quantum_chip"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_quantum_chip"
+        },
+        {
+          "item": "reconstructingscience:antimatter"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_quantum_chip"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_quantum_chip"
+        },
+        {
+          "item": "reconstructingscience:higgs_boson"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_quantum_chip"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_quantum_chip"
+        },
+        {
+          "item": "minecraft:ender_pearl"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_quantum_chip"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_quantum_chip"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_quantum_chip"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "reconstructingscience:unfinished_quantum_chip"
+  }
+}

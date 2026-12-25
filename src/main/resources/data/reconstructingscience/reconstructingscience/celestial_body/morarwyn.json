@@ -4,6 +4,16 @@
   "mass": 1578421,
   "radius": 503,
   "position": [-9724, 559, 7928],
+  "surface": {
+    "dimension": "reconstructingscience:planet/morarwyn",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 157914406340644
+    }
+  },
   "appearance": {
     "color": [0.319, 0.442, 0.271],
     "texture": "reconstructingscience:textures/planet/rocky1.png",

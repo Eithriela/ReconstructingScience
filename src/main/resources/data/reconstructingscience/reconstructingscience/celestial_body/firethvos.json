@@ -4,6 +4,16 @@
   "mass": 500864,
   "radius": 336,
   "position": [-55089, 150, 4354],
+  "surface": {
+    "dimension": "reconstructingscience:planet/firethvos",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 102460948937042
+    }
+  },
   "appearance": {
     "color": [0.682, 0.653, 0.642],
     "texture": "reconstructingscience:textures/planet/icy6.png",

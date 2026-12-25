@@ -4,6 +4,16 @@
   "mass": 1785639,
   "radius": 549,
   "position": [-84573, 3315, 2640],
+  "surface": {
+    "dimension": "reconstructingscience:planet/pelare",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 38854134143619
+    }
+  },
   "appearance": {
     "color": [0.741, 0.764, 0.829],
     "texture": "reconstructingscience:textures/planet/icy4.png",

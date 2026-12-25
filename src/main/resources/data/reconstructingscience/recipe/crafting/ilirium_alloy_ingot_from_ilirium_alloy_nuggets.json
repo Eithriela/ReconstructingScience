@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "NNN",
+    "NNN",
+    "NNN"
+  ],
+  "key": {
+    "N": {
+      "tag": "c:nuggets/ilirium_alloy"
+    }
+  },
+  "result": {
+    "id": "reconstructingscience:ilirium_alloy_ingot",
+    "count": 1
+  }
+}

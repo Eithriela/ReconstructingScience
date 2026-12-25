@@ -1,0 +1,13 @@
+{
+  "type": "create:pressing",
+  "ingredients": [
+    {
+      "tag": "c:ingots/ilirium_alloy"
+    }
+  ],
+  "results": [
+    {
+      "id": "reconstructingscience:ilirium_alloy_sheet"
+    }
+  ]
+}

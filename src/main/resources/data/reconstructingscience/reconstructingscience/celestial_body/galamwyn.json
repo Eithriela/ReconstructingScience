@@ -4,6 +4,16 @@
   "mass": 559812,
   "radius": 365,
   "position": [-113614, -810, -130972],
+  "surface": {
+    "dimension": "reconstructingscience:planet/galamwyn",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 196640010250574
+    }
+  },
   "appearance": {
     "color": [0.735, 0.816, 0.982],
     "texture": "reconstructingscience:textures/planet/icy5.png",

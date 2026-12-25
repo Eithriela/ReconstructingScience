@@ -4,6 +4,16 @@
   "mass": 4317099,
   "radius": 684,
   "position": [-24910, -676, -7469],
+  "surface": {
+    "dimension": "reconstructingscience:planet/aronthea",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 47481419123087
+    }
+  },
   "appearance": {
     "color": [0.507, 0.252, 0.075],
     "texture": "reconstructingscience:textures/planet/venusian1.png",

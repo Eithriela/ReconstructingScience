@@ -4,6 +4,16 @@
   "mass": 819004,
   "radius": 372,
   "position": [12278, 790, 8410],
+  "surface": {
+    "dimension": "reconstructingscience:planet/ylalla",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 162609363720271
+    }
+  },
   "appearance": {
     "color": [0.443, 0.311, 0.264],
     "texture": "reconstructingscience:textures/planet/volcanic1.png",

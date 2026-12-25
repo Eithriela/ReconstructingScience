@@ -4,6 +4,16 @@
   "mass": 1593390,
   "radius": 518,
   "position": [-43709, -943, 28608],
+  "surface": {
+    "dimension": "reconstructingscience:planet/karuve",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 240587789082001
+    }
+  },
   "appearance": {
     "color": [0.549, 0.559, 0.58],
     "texture": "reconstructingscience:textures/planet/snowy1.png",

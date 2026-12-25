@@ -2,6 +2,7 @@ package com.eithriela.reconstructingscience.item;
 
 import com.eithriela.reconstructingscience.block.control.ControlTerminalBlockEntity;
 import com.eithriela.reconstructingscience.block.control.TerminalDeviceBlockEntity;
+import com.eithriela.reconstructingscience.block.weapon.WeaponBlockEntity;
 import com.eithriela.reconstructingscience.control.ThrusterDriver;
 import dev.ryanhcode.sable.Sable;
 import net.minecraft.ChatFormatting;
@@ -26,8 +27,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Binds devices to a Control Terminal. Right-click thrusters, a Control Seat and a Warp Core to select them (again to
- * deselect), then right-click the terminal to bind them all. Selecting a device that is already bound to
+ * Binds devices to a Control Terminal. Right-click thrusters, weapons, a Control Seat and a Warp Core to select them
+ * (again to deselect), then right-click the terminal to bind them all. Selecting a device that is already bound to
  * that terminal unbinds it instead. Sneak-right-click the air to clear the selection.
  * <p>
  * The selection is kept in the stack's custom data: the selected positions and the dimension they are in.
@@ -105,7 +106,7 @@ public class LinkerItem extends Item {
             return;
         }
         // Only one seat and one Warp Core per terminal: a newly selected one replaces any other selected one.
-        if (be instanceof TerminalDeviceBlockEntity) {
+        if (be instanceof TerminalDeviceBlockEntity && !(be instanceof WeaponBlockEntity)) {
             selected.removeIf(other -> be.getClass().isInstance(ThrusterDriver.blockEntityAt(level, other)));
         }
         selected.add(pos);

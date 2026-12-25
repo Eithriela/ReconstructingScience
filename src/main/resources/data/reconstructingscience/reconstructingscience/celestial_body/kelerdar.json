@@ -4,6 +4,16 @@
   "mass": 7008323,
   "radius": 842,
   "position": [-17388, 685, 7614],
+  "surface": {
+    "dimension": "reconstructingscience:planet/kelerdar",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 232417310301587
+    }
+  },
   "appearance": {
     "color": [0.706, 0.592, 0.438],
     "texture": "reconstructingscience:textures/planet/rocky4.png",

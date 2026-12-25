@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "reconstructingscience:block/electromagnetic_field_generator"
+    },
+    "facing=east": {
+      "model": "reconstructingscience:block/electromagnetic_field_generator",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "reconstructingscience:block/electromagnetic_field_generator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "reconstructingscience:block/electromagnetic_field_generator",
+      "y": 270
+    }
+  }
+}

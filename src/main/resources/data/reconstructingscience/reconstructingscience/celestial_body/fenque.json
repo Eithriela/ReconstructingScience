@@ -4,6 +4,16 @@
   "mass": 11594413,
   "radius": 1000,
   "position": [224341, 7465, 32303],
+  "surface": {
+    "dimension": "reconstructingscience:planet/fenque",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 94779062357656
+    }
+  },
   "appearance": {
     "color": [0.343, 0.4, 0.237],
     "texture": "reconstructingscience:textures/planet/savannah.png",

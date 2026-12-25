@@ -4,6 +4,16 @@
   "mass": 1353205,
   "radius": 479,
   "position": [30268, 1463, 9095],
+  "surface": {
+    "dimension": "reconstructingscience:planet/artis",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 229668058568667
+    }
+  },
   "appearance": {
     "color": [0.542, 0.581, 0.586],
     "texture": "reconstructingscience:textures/planet/icy1.png",

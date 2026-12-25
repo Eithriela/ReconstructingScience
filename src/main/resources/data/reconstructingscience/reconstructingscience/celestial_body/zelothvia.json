@@ -4,6 +4,16 @@
   "mass": 1592787,
   "radius": 498,
   "position": [8177, 185, 2302],
+  "surface": {
+    "dimension": "reconstructingscience:planet/zelothvia",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 180651878496155
+    }
+  },
   "appearance": {
     "color": [0.114, 0.092, 0.12],
     "texture": "reconstructingscience:textures/planet/rocky2.png",

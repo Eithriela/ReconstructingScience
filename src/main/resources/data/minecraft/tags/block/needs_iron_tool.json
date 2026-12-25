@@ -3,6 +3,8 @@
   "values": [
     "reconstructingscience:titanium_ore",
     "reconstructingscience:raw_titanium_block",
-    "reconstructingscience:titanium_block"
+    "reconstructingscience:titanium_block",
+    "reconstructingscience:raw_iridium_block",
+    "reconstructingscience:iridium_block"
   ]
 }

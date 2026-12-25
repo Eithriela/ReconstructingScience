@@ -4,6 +4,16 @@
   "mass": 1566945,
   "radius": 488,
   "position": [-4235, -1192, 30790],
+  "surface": {
+    "dimension": "reconstructingscience:planet/hesanva",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 116342306875697
+    }
+  },
   "appearance": {
     "color": [0.654, 0.518, 0.407],
     "texture": "reconstructingscience:textures/planet/venusian2.png",

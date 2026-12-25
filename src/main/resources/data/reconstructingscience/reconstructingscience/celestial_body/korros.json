@@ -4,6 +4,16 @@
   "mass": 8745034,
   "radius": 970,
   "position": [27232, -1088, -12929],
+  "surface": {
+    "dimension": "reconstructingscience:planet/korros",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 160138475438968
+    }
+  },
   "appearance": {
     "color": [0.542, 0.581, 0.586],
     "texture": "reconstructingscience:textures/planet/icy1.png",

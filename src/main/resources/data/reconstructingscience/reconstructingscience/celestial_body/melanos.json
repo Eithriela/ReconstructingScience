@@ -4,6 +4,16 @@
   "mass": 734459,
   "radius": 353,
   "position": [2318, -382, -7286],
+  "surface": {
+    "dimension": "reconstructingscience:planet/melanos",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 74685847031951
+    }
+  },
   "appearance": {
     "color": [0.762, 0.428, 0.267],
     "texture": "reconstructingscience:textures/planet/volcanic4.png",

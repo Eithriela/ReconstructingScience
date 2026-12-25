@@ -4,6 +4,16 @@
   "mass": 1245621,
   "radius": 433,
   "position": [-42022, -4539, -136747],
+  "surface": {
+    "dimension": "reconstructingscience:planet/kalartos",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 217645993707683
+    }
+  },
   "appearance": {
     "color": [0.706, 0.592, 0.438],
     "texture": "reconstructingscience:textures/planet/rocky4.png",

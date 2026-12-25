@@ -4,6 +4,16 @@
   "mass": 5098179,
   "radius": 732,
   "position": [13644, 395, 4374],
+  "surface": {
+    "dimension": "reconstructingscience:planet/sylesis",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 51500002477924
+    }
+  },
   "appearance": {
     "color": [0.576, 0.539, 0.527],
     "texture": "reconstructingscience:textures/planet/rocky12.png",

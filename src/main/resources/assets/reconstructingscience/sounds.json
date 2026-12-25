@@ -1,0 +1,53 @@
+{
+  "block.mining_laser.hum": {
+    "subtitle": "subtitles.reconstructingscience.mining_laser",
+    "sounds": [
+      { "name": "minecraft:block/beacon/ambient", "volume": 1.0, "pitch": 1.7, "attenuation_distance": 48 }
+    ]
+  },
+  "block.mining_laser.crackle": {
+    "sounds": [
+      { "name": "minecraft:mob/guardian/attack_loop", "volume": 0.5, "pitch": 0.8, "attenuation_distance": 32 }
+    ]
+  },
+  "block.mining_laser.start": {
+    "sounds": [
+      { "name": "minecraft:block/beacon/activate", "volume": 0.8, "pitch": 2.0, "attenuation_distance": 48 }
+    ]
+  },
+  "block.mining_laser.stop": {
+    "sounds": [
+      { "name": "minecraft:block/beacon/deactivate", "volume": 0.8, "pitch": 1.8, "attenuation_distance": 48 }
+    ]
+  },
+  "block.photon_cannon.shoot": {
+    "subtitle": "subtitles.reconstructingscience.photon_cannon",
+    "sounds": [
+      { "name": "minecraft:mob/warden/sonic_boom1", "volume": 0.7, "pitch": 1.8, "attenuation_distance": 96 },
+      { "name": "minecraft:mob/warden/sonic_boom2", "volume": 0.7, "pitch": 1.8, "attenuation_distance": 96 },
+      { "name": "minecraft:mob/warden/sonic_boom3", "volume": 0.7, "pitch": 1.8, "attenuation_distance": 96 }
+    ]
+  },
+  "block.photon_cannon.zap": {
+    "sounds": [
+      { "name": "minecraft:entity/shulker/shoot1", "volume": 1.0, "pitch": 1.5, "attenuation_distance": 64 },
+      { "name": "minecraft:entity/shulker/shoot2", "volume": 1.0, "pitch": 1.5, "attenuation_distance": 64 },
+      { "name": "minecraft:entity/shulker/shoot3", "volume": 1.0, "pitch": 1.5, "attenuation_distance": 64 }
+    ]
+  },
+  "weapon.blast": {
+    "subtitle": "subtitles.reconstructingscience.weapon_blast",
+    "sounds": [
+      { "name": "minecraft:random/explode1", "volume": 1.0, "pitch": 1.2, "attenuation_distance": 96 },
+      { "name": "minecraft:random/explode2", "volume": 1.0, "pitch": 1.2, "attenuation_distance": 96 },
+      { "name": "minecraft:random/explode3", "volume": 1.0, "pitch": 1.2, "attenuation_distance": 96 },
+      { "name": "minecraft:random/explode4", "volume": 1.0, "pitch": 1.2, "attenuation_distance": 96 }
+    ]
+  },
+  "block.particle_collider.active": {
+    "subtitle": "subtitles.reconstructingscience.particle_collider",
+    "sounds": [
+      { "name": "reconstructingscience:block/particle_collider/active", "volume": 0.7, "attenuation_distance": 24 }
+    ]
+  }
+}

@@ -4,6 +4,16 @@
   "mass": 1667912,
   "radius": 488,
   "position": [-5148, -268, 2794],
+  "surface": {
+    "dimension": "reconstructingscience:planet/orothsa",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 104670647660940
+    }
+  },
   "appearance": {
     "color": [0.261, 0.309, 0.298],
     "texture": "reconstructingscience:textures/planet/alpine.png",

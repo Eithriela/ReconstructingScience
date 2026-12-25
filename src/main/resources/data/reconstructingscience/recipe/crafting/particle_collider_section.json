@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PVP",
+    "GCG",
+    "PKP"
+  ],
+  "key": {
+    "P": {
+      "item": "reconstructingscience:aerospace_grade_plating"
+    },
+    "V": {
+      "item": "reconstructingscience:thermionic_valve"
+    },
+    "G": {
+      "item": "reconstructingscience:electromagnetic_field_generator"
+    },
+    "C": {
+      "item": "reconstructingscience:superconductor_chip"
+    },
+    "K": {
+      "item": "createpropulsion:platinum_casing"
+    }
+  },
+  "result": {
+    "id": "reconstructingscience:particle_collider_section",
+    "count": 1
+  }
+}

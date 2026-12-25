@@ -4,6 +4,16 @@
   "mass": 709626,
   "radius": 363,
   "position": [-10856, 2201, -48634],
+  "surface": {
+    "dimension": "reconstructingscience:planet/osithga",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 195938799408278
+    }
+  },
   "appearance": {
     "color": [0.461, 0.341, 0.369],
     "texture": "reconstructingscience:textures/planet/rocky11.png",

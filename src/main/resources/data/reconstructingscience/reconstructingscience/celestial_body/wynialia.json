@@ -4,6 +4,16 @@
   "mass": 2340251,
   "radius": 588,
   "position": [5881, 451, 10458],
+  "surface": {
+    "dimension": "reconstructingscience:planet/wynialia",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 66621548129595
+    }
+  },
   "appearance": {
     "color": [0.549, 0.559, 0.58],
     "texture": "reconstructingscience:textures/planet/snowy1.png",

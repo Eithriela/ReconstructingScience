@@ -4,6 +4,16 @@
   "mass": 4578668,
   "radius": 709,
   "position": [-4088, 1281, -25282],
+  "surface": {
+    "dimension": "reconstructingscience:planet/kalden",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 133532883174412
+    }
+  },
   "appearance": {
     "color": [0.346, 0.246, 0.147],
     "texture": "reconstructingscience:textures/planet/rocky10.png",

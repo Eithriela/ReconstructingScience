@@ -4,6 +4,16 @@
   "mass": 9258072,
   "radius": 902,
   "position": [1860, -123, 24705],
+  "surface": {
+    "dimension": "reconstructingscience:planet/firuve",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 99804002484646
+    }
+  },
   "appearance": {
     "color": [0.227, 0.287, 0.237],
     "texture": "reconstructingscience:textures/planet/swamp2.png",

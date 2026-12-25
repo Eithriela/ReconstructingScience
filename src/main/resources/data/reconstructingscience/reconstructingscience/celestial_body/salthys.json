@@ -4,6 +4,16 @@
   "mass": 4360928,
   "radius": 694,
   "position": [-119979, 3188, -69956],
+  "surface": {
+    "dimension": "reconstructingscience:planet/salthys",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 150783207299426
+    }
+  },
   "appearance": {
     "color": [0.19, 0.39, 0.397],
     "texture": "reconstructingscience:textures/planet/terrestrial4.png",

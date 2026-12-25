@@ -4,6 +4,16 @@
   "mass": 5170200,
   "radius": 785,
   "position": [-67944, 2940, 46029],
+  "surface": {
+    "dimension": "reconstructingscience:planet/adonlis",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 255129679497476
+    }
+  },
   "appearance": {
     "color": [0.682, 0.653, 0.642],
     "texture": "reconstructingscience:textures/planet/icy6.png",

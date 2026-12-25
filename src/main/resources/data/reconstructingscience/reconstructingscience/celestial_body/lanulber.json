@@ -4,6 +4,16 @@
   "mass": 6559619,
   "radius": 842,
   "position": [-16140, -173, -5996],
+  "surface": {
+    "dimension": "reconstructingscience:planet/lanulber",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 98526041046557
+    }
+  },
   "appearance": {
     "color": [0.469, 0.317, 0.266],
     "texture": "reconstructingscience:textures/planet/volcanic3.png",

@@ -4,6 +4,16 @@
   "mass": 1520613,
   "radius": 472,
   "position": [-2692, -5, -41085],
+  "surface": {
+    "dimension": "reconstructingscience:planet/jorvos",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 209301711053295
+    }
+  },
   "appearance": {
     "color": [0.701, 0.628, 0.529],
     "texture": "reconstructingscience:textures/planet/rocky15.png",

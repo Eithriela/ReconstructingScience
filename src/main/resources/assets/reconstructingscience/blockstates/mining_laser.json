@@ -1,0 +1,50 @@
+{
+  "variants": {
+    "active=false,facing=north": {
+      "model": "reconstructingscience:block/mining_laser"
+    },
+    "active=false,facing=east": {
+      "model": "reconstructingscience:block/mining_laser",
+      "y": 90
+    },
+    "active=false,facing=south": {
+      "model": "reconstructingscience:block/mining_laser",
+      "y": 180
+    },
+    "active=false,facing=west": {
+      "model": "reconstructingscience:block/mining_laser",
+      "y": 270
+    },
+    "active=false,facing=up": {
+      "model": "reconstructingscience:block/mining_laser",
+      "x": 270
+    },
+    "active=false,facing=down": {
+      "model": "reconstructingscience:block/mining_laser",
+      "x": 90
+    },
+    "active=true,facing=north": {
+      "model": "reconstructingscience:block/mining_laser_active"
+    },
+    "active=true,facing=east": {
+      "model": "reconstructingscience:block/mining_laser_active",
+      "y": 90
+    },
+    "active=true,facing=south": {
+      "model": "reconstructingscience:block/mining_laser_active",
+      "y": 180
+    },
+    "active=true,facing=west": {
+      "model": "reconstructingscience:block/mining_laser_active",
+      "y": 270
+    },
+    "active=true,facing=up": {
+      "model": "reconstructingscience:block/mining_laser_active",
+      "x": 270
+    },
+    "active=true,facing=down": {
+      "model": "reconstructingscience:block/mining_laser_active",
+      "x": 90
+    }
+  }
+}

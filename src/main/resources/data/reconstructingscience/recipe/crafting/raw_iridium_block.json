@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RRR",
+    "RRR",
+    "RRR"
+  ],
+  "key": {
+    "R": {
+      "tag": "c:raw_materials/iridium"
+    }
+  },
+  "result": {
+    "id": "reconstructingscience:raw_iridium_block",
+    "count": 1
+  }
+}

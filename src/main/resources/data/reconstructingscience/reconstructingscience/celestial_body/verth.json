@@ -4,6 +4,16 @@
   "mass": 745743,
   "radius": 356,
   "position": [-38622, -1794, 5001],
+  "surface": {
+    "dimension": "reconstructingscience:planet/verth",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 187703950814458
+    }
+  },
   "appearance": {
     "color": [0.701, 0.628, 0.529],
     "texture": "reconstructingscience:textures/planet/rocky15.png",

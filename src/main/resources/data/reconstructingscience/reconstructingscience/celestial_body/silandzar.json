@@ -4,6 +4,16 @@
   "mass": 1741263,
   "radius": 547,
   "position": [20, 66, -8104],
+  "surface": {
+    "dimension": "reconstructingscience:planet/silandzar",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 172721776809596
+    }
+  },
   "appearance": {
     "color": [0.538, 0.551, 0.554],
     "texture": "reconstructingscience:textures/planet/icy2.png",

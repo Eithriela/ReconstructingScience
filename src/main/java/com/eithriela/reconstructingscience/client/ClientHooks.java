@@ -1,8 +1,13 @@
 package com.eithriela.reconstructingscience.client;
 
+import com.eithriela.reconstructingscience.block.collider.ParticleColliderInterfaceBlockEntity;
+import com.eithriela.reconstructingscience.client.weapon.WeaponEffects;
 import com.eithriela.reconstructingscience.network.HyperspacePayload;
+import com.eithriela.reconstructingscience.network.LaserBeamPayload;
+import com.eithriela.reconstructingscience.network.PhotonShotPayload;
 import com.eithriela.reconstructingscience.network.SpaceCrossingPayload;
 import com.eithriela.reconstructingscience.network.WarpCoreOpenPayload;
+import com.eithriela.reconstructingscience.network.WeaponBlastPayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 
@@ -28,5 +33,22 @@ public final class ClientHooks {
 
     public static void spaceCrossing(SpaceCrossingPayload payload) {
         CrossingHold.begin(payload.ship());
+    }
+
+    /** Called each client tick for each Particle Collider Interface. */
+    public static void colliderSound(ParticleColliderInterfaceBlockEntity collider) {
+        ColliderSound.tick(collider);
+    }
+
+    public static void laserBeam(LaserBeamPayload payload) {
+        WeaponEffects.beam(payload);
+    }
+
+    public static void photonShot(PhotonShotPayload payload) {
+        WeaponEffects.shot(payload);
+    }
+
+    public static void weaponBlast(WeaponBlastPayload payload) {
+        WeaponEffects.blast(payload);
     }
 }

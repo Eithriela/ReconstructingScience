@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ALH",
+    "LQL",
+    "3LS"
+  ],
+  "key": {
+    "3": {
+      "item": "reconstructingscience:helium_3"
+    },
+    "A": {
+      "item": "reconstructingscience:antimatter"
+    },
+    "L": {
+      "item": "reconstructingscience:composite_crystal_lattice"
+    },
+    "H": {
+      "item": "reconstructingscience:higgs_boson"
+    },
+    "Q": {
+      "item": "reconstructingscience:quantum_chip"
+    },
+    "S": {
+      "item": "reconstructingscience:stabilised_metallic_hydrogen"
+    }
+  },
+  "result": {
+    "id": "reconstructingscience:physics_crystal",
+    "count": 1
+  }
+}

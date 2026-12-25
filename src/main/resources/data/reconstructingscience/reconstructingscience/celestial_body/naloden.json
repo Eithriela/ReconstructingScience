@@ -4,6 +4,16 @@
   "mass": 9609601,
   "radius": 936,
   "position": [56916, 610, 11239],
+  "surface": {
+    "dimension": "reconstructingscience:planet/naloden",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 130078068551303
+    }
+  },
   "appearance": {
     "color": [0.648, 0.583, 0.497],
     "texture": "reconstructingscience:textures/planet/rocky14.png",

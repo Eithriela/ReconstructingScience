@@ -1,0 +1,19 @@
+{
+  "ores": [
+    {"name": "coal", "stone": "minecraft:coal_ore", "deepslate": "minecraft:deepslate_coal_ore", "veins": 18, "size": 14, "heat": 0, "low": 0, "high": 220, "habitable_only": true},
+    {"name": "iron", "stone": "minecraft:iron_ore", "deepslate": "minecraft:deepslate_iron_ore", "veins": 14, "size": 9, "heat": 0.35, "low": -60, "high": 200},
+    {"name": "copper", "stone": "minecraft:copper_ore", "deepslate": "minecraft:deepslate_copper_ore", "veins": 12, "size": 11, "heat": 0.3, "low": -20, "high": 130},
+    {"name": "zinc", "stone": "create:zinc_ore", "deepslate": "create:deepslate_zinc_ore", "veins": 8, "size": 10, "heat": 0.15, "low": -60, "high": 90},
+    {"name": "bauxite", "stone": "ihmt:bauxite_ore", "deepslate": "ihmt:deepslate_bauxite_ore", "veins": 6, "size": 8, "heat": 0.1, "low": -30, "high": 120},
+    {"name": "tin", "stone": "ihmt:cassiterite_ore", "deepslate": "ihmt:deepslate_cassiterite_ore", "veins": 6, "size": 8, "heat": 0, "low": -50, "high": 100},
+    {"name": "redstone", "stone": "minecraft:redstone_ore", "deepslate": "minecraft:deepslate_redstone_ore", "veins": 5, "size": 8, "heat": -0.1, "low": -64, "high": 20},
+    {"name": "gold", "stone": "minecraft:gold_ore", "deepslate": "minecraft:deepslate_gold_ore", "veins": 4, "size": 8, "heat": 0.4, "low": -64, "high": 40},
+    {"name": "lapis", "stone": "minecraft:lapis_ore", "deepslate": "minecraft:deepslate_lapis_ore", "veins": 3, "size": 7, "heat": -0.3, "low": -64, "high": 60},
+    {"name": "quartz", "stone": "minecraft:nether_quartz_ore", "veins": 6, "size": 11, "heat": 0.1, "low": -40, "high": 150, "barren_only": true},
+    {"name": "diamond", "stone": "minecraft:diamond_ore", "deepslate": "minecraft:deepslate_diamond_ore", "veins": 2.2, "size": 5, "heat": -0.45, "low": -64, "high": 12, "precious": true},
+    {"name": "emerald", "stone": "minecraft:emerald_ore", "deepslate": "minecraft:deepslate_emerald_ore", "veins": 1.6, "size": 3, "heat": 0, "low": -20, "high": 240, "precious": true},
+    {"name": "platinum", "stone": "createpropulsion:platinum_ore", "deepslate": "createpropulsion:deepslate_platinum_ore", "veins": 1.4, "size": 6, "heat": 0.5, "low": -64, "high": 30, "precious": true},
+    {"name": "titanium", "stone": "reconstructingscience:titanium_ore", "veins": 1.1, "size": 6, "heat": 0.2, "low": -64, "high": 60, "precious": true, "barren_only": true},
+    {"name": "ancient_debris", "stone": "minecraft:ancient_debris", "veins": 0.12, "size": 2, "heat": 1.2, "low": -64, "high": 10, "precious": true, "barren_only": true}
+  ]
+}

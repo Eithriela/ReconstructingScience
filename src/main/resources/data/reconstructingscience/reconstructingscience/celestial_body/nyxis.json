@@ -4,6 +4,16 @@
   "mass": 3790326,
   "radius": 650,
   "position": [23391, 1050, -17975],
+  "surface": {
+    "dimension": "reconstructingscience:planet/nyxis",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 173597482190861
+    }
+  },
   "appearance": {
     "color": [0.648, 0.583, 0.497],
     "texture": "reconstructingscience:textures/planet/rocky14.png",

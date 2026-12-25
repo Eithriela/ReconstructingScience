@@ -4,6 +4,16 @@
   "mass": 5335947,
   "radius": 772,
   "position": [-25369, -67, -1433],
+  "surface": {
+    "dimension": "reconstructingscience:planet/cyronkar",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 126763531858914
+    }
+  },
   "appearance": {
     "color": [0.319, 0.442, 0.271],
     "texture": "reconstructingscience:textures/planet/rocky1.png",

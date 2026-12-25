@@ -4,6 +4,16 @@
   "mass": 5980711,
   "radius": 783,
   "position": [-1486, -533, 9693],
+  "surface": {
+    "dimension": "reconstructingscience:planet/junden",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 191714556892815
+    }
+  },
   "appearance": {
     "color": [0.326, 0.322, 0.389],
     "texture": "reconstructingscience:textures/planet/rocky3.png",

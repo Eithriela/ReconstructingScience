@@ -1,0 +1,110 @@
+{
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "item": "reconstructingscience:flight_data_processing_unit"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "reconstructingscience:superconductor_chip"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_superconductor_chip"
+        },
+        {
+          "tag": "c:plates/ilirium_alloy"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_superconductor_chip"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_superconductor_chip"
+        },
+        {
+          "tag": "c:ingots/iridium"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_superconductor_chip"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_superconductor_chip"
+        },
+        {
+          "item": "reconstructingscience:compressed_stabilised_metallic_hydrogen"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_superconductor_chip"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_superconductor_chip"
+        },
+        {
+          "item": "reconstructingscience:thermionic_valve"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_superconductor_chip"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_superconductor_chip"
+        },
+        {
+          "item": "reconstructingscience:aerospace_grade_plating"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_superconductor_chip"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_superconductor_chip"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_superconductor_chip"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "reconstructingscience:unfinished_superconductor_chip"
+  }
+}

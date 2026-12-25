@@ -4,6 +4,16 @@
   "mass": 3014804,
   "radius": 660,
   "position": [169881, -5006, 56662],
+  "surface": {
+    "dimension": "reconstructingscience:planet/lumothmon",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 60123190086900
+    }
+  },
   "appearance": {
     "color": [0.325, 0.408, 0.447],
     "texture": "reconstructingscience:textures/planet/icy7.png",

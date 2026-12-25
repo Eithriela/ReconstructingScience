@@ -1,0 +1,87 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "electroenergetics"
+      }
+    }
+  ],
+  "type": "create:sequenced_assembly",
+  "ingredient": {
+    "tag": "c:glass_blocks/colorless"
+  },
+  "loops": 1,
+  "results": [
+    {
+      "id": "reconstructingscience:thermionic_valve"
+    }
+  ],
+  "sequence": [
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_thermionic_valve"
+        },
+        {
+          "tag": "c:plates/iron"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_thermionic_valve"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_thermionic_valve"
+        },
+        {
+          "tag": "c:nuggets/iridium"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_thermionic_valve"
+        }
+      ]
+    },
+    {
+      "type": "create:deploying",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_thermionic_valve"
+        },
+        {
+          "tag": "c:plates/copper"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_thermionic_valve"
+        }
+      ]
+    },
+    {
+      "type": "create:pressing",
+      "ingredients": [
+        {
+          "item": "reconstructingscience:unfinished_thermionic_valve"
+        }
+      ],
+      "results": [
+        {
+          "id": "reconstructingscience:unfinished_thermionic_valve"
+        }
+      ]
+    }
+  ],
+  "transitional_item": {
+    "id": "reconstructingscience:unfinished_thermionic_valve"
+  }
+}

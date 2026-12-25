@@ -4,6 +4,16 @@
   "mass": 2461062,
   "radius": 548,
   "position": [3309, -677, -18509],
+  "surface": {
+    "dimension": "reconstructingscience:planet/alorlos",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 186524869633221
+    }
+  },
   "appearance": {
     "color": [0.532, 0.513, 0.438],
     "texture": "reconstructingscience:textures/planet/volcanic6.png",

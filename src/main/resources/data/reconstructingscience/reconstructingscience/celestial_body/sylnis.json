@@ -4,6 +4,16 @@
   "mass": 2056266,
   "radius": 521,
   "position": [-9895, -346, -1186],
+  "surface": {
+    "dimension": "reconstructingscience:planet/sylnis",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 24048094667152
+    }
+  },
   "appearance": {
     "color": [0.095, 0.315, 0.418],
     "texture": "reconstructingscience:textures/planet/terrestrial6.png",

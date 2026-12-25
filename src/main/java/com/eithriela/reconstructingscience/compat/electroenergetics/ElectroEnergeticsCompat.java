@@ -1,5 +1,7 @@
 package com.eithriela.reconstructingscience.compat.electroenergetics;
 
+import com.eithriela.reconstructingscience.block.collider.ParticleColliderSectionBlock;
+import com.eithriela.reconstructingscience.block.field.FieldGeneratorBlock;
 import com.eithriela.reconstructingscience.block.stabiliser.MagneticParticleStabiliserBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.IEventBus;
@@ -38,5 +40,19 @@ public final class ElectroEnergeticsCompat {
         return isLoaded()
                 ? ElectroEnergeticsContent.createStabiliser(properties)
                 : new MagneticParticleStabiliserBlock(properties);
+    }
+
+    /** The Electromagnetic Field Generator block: with Electro Energetics it has wire pins, besides taking FE. */
+    public static FieldGeneratorBlock createFieldGenerator(BlockBehaviour.Properties properties) {
+        return isLoaded()
+                ? ElectroEnergeticsContent.createFieldGenerator(properties)
+                : new FieldGeneratorBlock(properties);
+    }
+
+    /** The Particle Collider Section block: with Electro Energetics it has wire pins, besides taking FE. */
+    public static ParticleColliderSectionBlock createColliderSection(BlockBehaviour.Properties properties) {
+        return isLoaded()
+                ? ElectroEnergeticsContent.createColliderSection(properties)
+                : new ParticleColliderSectionBlock(properties);
     }
 }

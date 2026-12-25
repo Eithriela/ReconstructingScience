@@ -4,6 +4,16 @@
   "mass": 3664300,
   "radius": 658,
   "position": [3123, -196, -5597],
+  "surface": {
+    "dimension": "reconstructingscience:planet/delothys",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 200820518739854
+    }
+  },
   "appearance": {
     "color": [0.436, 0.26, 0.204],
     "texture": "reconstructingscience:textures/planet/martian1.png",

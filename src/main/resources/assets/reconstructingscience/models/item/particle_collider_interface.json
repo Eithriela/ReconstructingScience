@@ -1,0 +1,6 @@
+{
+	"parent": "reconstructingscience:block/particle_collider_interface",
+	"display": {
+		"gui": {"rotation": [25, 205, 0], "translation": [0, 0.42, 0], "scale": [0.633, 0.633, 0.633]}
+	}
+}

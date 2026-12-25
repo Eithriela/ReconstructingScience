@@ -21,14 +21,17 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+import java.util.List;
+
 /**
- * The Pressure Stabilisation Chamber: turns Metallic Hydrogen into Stabilised Metallic Hydrogen
- * ({@link PressureStabilisationChamberBlockEntity}) while at least four powered Magnetic Particle Stabilisers stand
+ * The Pressure Stabilisation Chamber: turns Metallic Hydrogen into Stabilised Metallic Hydrogen, crushed raw platinum
+ * into a platinum ingot and raw iridium, and Substrate Precursor into Substrate
+ * ({@link PressureStabilisationChamberBlockEntity}), while at least four powered Magnetic Particle Stabilisers stand
  * around it, each two blocks away on a different side.
  * <p>
- * Hoppers, funnels and chutes put Metallic Hydrogen in and take the product out. By hand: right-click with Metallic
- * Hydrogen to put it in, right-click with an empty hand to take the product out, sneak-right-click with an empty hand
- * to take the unprocessed Metallic Hydrogen back.
+ * Hoppers, funnels and chutes put the material in and take the products out. By hand: right-click with the material to
+ * put it in, right-click with an empty hand to take the products out, sneak-right-click with an empty hand to take the
+ * unprocessed material back.
  */
 public class PressureStabilisationChamberBlock extends Block implements EntityBlock {
     public static final MapCodec<PressureStabilisationChamberBlock> CODEC = simpleCodec(PressureStabilisationChamberBlock::new);
@@ -76,8 +79,10 @@ public class PressureStabilisationChamberBlock extends Block implements EntityBl
             return InteractionResult.PASS;
         }
         if (!level.isClientSide) {
-            ItemStack taken = player.isShiftKeyDown() ? chamber.takeInput() : chamber.takeOutput();
-            if (!taken.isEmpty() && !player.getInventory().add(taken)) player.drop(taken, false);
+            List<ItemStack> taken = player.isShiftKeyDown() ? List.of(chamber.takeInput()) : chamber.takeOutputs();
+            for (ItemStack stack : taken) {
+                if (!stack.isEmpty() && !player.getInventory().add(stack)) player.drop(stack, false);
+            }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

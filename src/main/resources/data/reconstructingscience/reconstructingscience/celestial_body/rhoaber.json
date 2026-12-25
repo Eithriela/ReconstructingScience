@@ -4,6 +4,16 @@
   "mass": 6259256,
   "radius": 781,
   "position": [2543, 356, 41893],
+  "surface": {
+    "dimension": "reconstructingscience:planet/rhoaber",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 115449736667144
+    }
+  },
   "appearance": {
     "color": [0.319, 0.442, 0.271],
     "texture": "reconstructingscience:textures/planet/rocky1.png",

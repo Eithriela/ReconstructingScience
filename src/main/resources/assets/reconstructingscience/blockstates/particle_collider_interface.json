@@ -1,0 +1,5 @@
+{
+	"variants": {
+		"": {"model": "reconstructingscience:block/particle_collider_interface"}
+	}
+}

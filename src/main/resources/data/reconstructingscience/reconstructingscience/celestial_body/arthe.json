@@ -4,6 +4,16 @@
   "mass": 5095861,
   "radius": 767,
   "position": [130301, 6365, -88153],
+  "surface": {
+    "dimension": "reconstructingscience:planet/arthe",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 241564830242059
+    }
+  },
   "appearance": {
     "color": [0.576, 0.539, 0.527],
     "texture": "reconstructingscience:textures/planet/rocky12.png",

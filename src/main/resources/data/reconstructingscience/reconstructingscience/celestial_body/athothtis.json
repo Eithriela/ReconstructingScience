@@ -4,6 +4,16 @@
   "mass": 1834596,
   "radius": 527,
   "position": [-17969, -1278, -17151],
+  "surface": {
+    "dimension": "reconstructingscience:planet/athothtis",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 199863615172276
+    }
+  },
   "appearance": {
     "color": [0.532, 0.513, 0.438],
     "texture": "reconstructingscience:textures/planet/volcanic6.png",

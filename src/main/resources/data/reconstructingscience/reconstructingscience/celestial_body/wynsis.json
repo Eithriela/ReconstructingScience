@@ -4,6 +4,16 @@
   "mass": 604066,
   "radius": 342,
   "position": [268174, -9682, -12418],
+  "surface": {
+    "dimension": "reconstructingscience:planet/wynsis",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 95152426390346
+    }
+  },
   "appearance": {
     "color": [0.44, 0.37, 0.293],
     "texture": "reconstructingscience:textures/planet/rocky16.png",

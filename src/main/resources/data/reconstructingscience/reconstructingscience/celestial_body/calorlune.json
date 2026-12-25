@@ -4,6 +4,16 @@
   "mass": 1249207,
   "radius": 452,
   "position": [-12059, 197, 13162],
+  "surface": {
+    "dimension": "reconstructingscience:planet/calorlune",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 189456784108509
+    }
+  },
   "appearance": {
     "color": [0.391, 0.576, 0.424],
     "texture": "reconstructingscience:textures/planet/rocky7.png",

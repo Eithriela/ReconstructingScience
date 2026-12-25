@@ -4,6 +4,16 @@
   "mass": 8803393,
   "radius": 885,
   "position": [-12072, -17, 70163],
+  "surface": {
+    "dimension": "reconstructingscience:planet/zandra",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 189087420799675
+    }
+  },
   "appearance": {
     "color": [0.469, 0.317, 0.266],
     "texture": "reconstructingscience:textures/planet/volcanic3.png",

@@ -4,6 +4,16 @@
   "mass": 3661793,
   "radius": 671,
   "position": [39117, -363, 36363],
+  "surface": {
+    "dimension": "reconstructingscience:planet/nember",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 257949787821444
+    }
+  },
   "appearance": {
     "color": [0.648, 0.583, 0.497],
     "texture": "reconstructingscience:textures/planet/rocky14.png",

@@ -4,6 +4,16 @@
   "mass": 2460427,
   "radius": 588,
   "position": [32053, 269, 24072],
+  "surface": {
+    "dimension": "reconstructingscience:planet/quinlos",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 249851823772671
+    }
+  },
   "appearance": {
     "color": [0.549, 0.559, 0.58],
     "texture": "reconstructingscience:textures/planet/snowy1.png",

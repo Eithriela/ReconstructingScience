@@ -1,5 +1,6 @@
 package com.eithriela.reconstructingscience.compat.iris;
 
+import com.eithriela.reconstructingscience.client.PlanetSky;
 import com.eithriela.reconstructingscience.client.ShaderPipelines;
 import com.eithriela.reconstructingscience.space.ModSpace;
 import net.minecraft.client.Minecraft;
@@ -23,6 +24,8 @@ import java.util.Optional;
  * id object: the one of the first such dimension ({@link ShaderPipelines#oneIdPerSpaceFolder}). Iris then sees no
  * dimension change, and its pipeline (which only depends on that folder) stays.
  *
+ * <p>Generated planets get the Overworld's id, so they are drawn with its pipeline and share it.
+ *
  * <p>Iris is optional, so this mixin is in its own non-required config, names its target by string and is
  * {@link Pseudo}: without Iris it is skipped.
  */
@@ -38,7 +41,17 @@ public abstract class IrisCurrentDimensionMixin {
     private static void reconstructingscience$oneIdPerSpaceFolder(CallbackInfoReturnable<Object> cir) {
         ClientLevel level = Minecraft.getInstance().level;
         Object id = cir.getReturnValue();
-        if (level == null || id == null || !ModSpace.isSpace(level)) {
+        if (level == null || id == null) {
+            return;
+        }
+        if (PlanetSky.isPlanet(level)) {
+            Object overworld = ShaderPipelines.overworldId();
+            if (overworld != null) {
+                cir.setReturnValue(overworld);
+            }
+            return;
+        }
+        if (!ModSpace.isSpace(level)) {
             return;
         }
         Object pack = getCurrentPack().orElse(null);

@@ -92,6 +92,11 @@ public final class CrossingHold {
         stage = Stage.WAITING;
     }
 
+    /** Whether a crossing is being hidden, from the server's announcement until the new level is shown. */
+    public static boolean isActive() {
+        return stage != Stage.IDLE;
+    }
+
     /** At the end of each frame, before it is shown: draws the copied frame over it while holding. */
     public static void render() {
         if (stage == Stage.IDLE || frame == null) {

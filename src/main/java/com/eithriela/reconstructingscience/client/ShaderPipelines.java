@@ -29,7 +29,7 @@ import java.util.Set;
  * <p>Iris keeps one pipeline per dimension, but destroys them all whenever the client changes level and then compiles
  * the new dimension's (a stall of a third of a second or more). Euphoria Patcher also rebuilds the shader pack with a
  * define naming the new dimension, and the pipeline again. Here, for a change between two <em>shared</em> dimensions
- * (the Overworld and the space dimensions):
+ * (the Overworld, the space dimensions and the generated planets, which are drawn as the Overworld is):
  * <ul>
  *     <li>Iris keeps its pipelines ({@code compat/iris/IrisPipelineManagerMixin}) and switches to the one it has for
  *     the new dimension;</li>
@@ -65,6 +65,9 @@ public final class ShaderPipelines {
     private static final Set<Object> prewarmed = new HashSet<>();
     /** The Iris dimension id handed out for each shader folder that draws space dimensions. */
     private static final Map<String, Object> idByFolder = new HashMap<>();
+    /** The Iris dimension id every generated planet gets. */
+    @Nullable
+    private static Object overworldId;
 
     private static boolean failed;
     private static Method getPipelineManager;
@@ -80,7 +83,7 @@ public final class ShaderPipelines {
 
     /** Whether crossings between {@code level} and other shared dimensions keep the shader pipelines. */
     public static boolean isShared(Level level) {
-        return level.dimension().equals(Level.OVERWORLD) || ModSpace.isSpace(level);
+        return level.dimension().equals(Level.OVERWORLD) || ModSpace.isSpace(level) || PlanetSky.isPlanet(level);
     }
 
     /** Called at the start of {@code Minecraft.setLevel}. */
@@ -199,6 +202,25 @@ public final class ShaderPipelines {
     }
 
     /**
+     * The Overworld's Iris id, for a generated planet. The shader pack does not list planets, and it finds the End and
+     * the Nether by parts of names, which some planets' names contain. {@code null} if Iris cannot be reached.
+     */
+    @Nullable
+    public static Object overworldId() {
+        if (overworldId == null && !failed) {
+            try {
+                if (getPipelineManager == null) {
+                    findIris();
+                }
+                overworldId = newDimensionId.newInstance(Level.OVERWORLD.location().getNamespace(), Level.OVERWORLD.location().getPath());
+            } catch (ReflectiveOperationException | RuntimeException e) {
+                fail(e);
+            }
+        }
+        return overworldId;
+    }
+
+    /**
      * Each frame, before rendering: if the player is in a shared dimension and the pipeline of the dimension across
      * the crossing does not exist yet, creates it, then switches back to the current one.
      */
@@ -243,7 +265,8 @@ public final class ShaderPipelines {
 
     /**
      * The shared dimensions a ship can cross to from {@code level}: from the Overworld, the space dimensions of the
-     * bodies it is the surface of; from space, the Overworld if it is the surface of a body there.
+     * bodies it is the surface of; from space, the Overworld if it is the surface of a body there
+     * or if there are generated planets, which use its pipeline.
      */
     private static Set<ResourceKey<Level>> acrossCrossings(ClientLevel level) {
         Set<ResourceKey<Level>> result = new LinkedHashSet<>();
@@ -253,12 +276,15 @@ public final class ShaderPipelines {
         }
         boolean inSpace = ModSpace.isSpace(level);
         for (CelestialBody body : bodies) {
-            if (body.surface().isEmpty() || !body.surface().get().dimension().equals(Level.OVERWORLD)) {
+            if (body.surface().isEmpty()) {
                 continue;
             }
-            if (inSpace && body.dimension().equals(level.dimension())) {
+            CelestialBody.Surface surface = body.surface().get();
+            boolean overworld = surface.dimension().equals(Level.OVERWORLD);
+            if (inSpace && body.dimension().equals(level.dimension()) && (overworld || surface.worldgen().isPresent())) {
+                // Generated planets are drawn with the Overworld's pipeline.
                 result.add(Level.OVERWORLD);
-            } else if (!inSpace && level.dimension().equals(Level.OVERWORLD)) {
+            } else if (!inSpace && level.dimension().equals(surface.dimension())) {
                 result.add(body.dimension());
             }
         }

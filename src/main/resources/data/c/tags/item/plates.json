@@ -1,5 +1,7 @@
 {
   "values": [
-    "#c:plates/titanium"
+    "#c:plates/titanium",
+    "#c:plates/iridium",
+    "#c:plates/ilirium_alloy"
   ]
 }

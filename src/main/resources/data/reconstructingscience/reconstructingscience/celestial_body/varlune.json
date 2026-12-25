@@ -4,6 +4,16 @@
   "mass": 2019788,
   "radius": 517,
   "position": [-12976, -440, 4924],
+  "surface": {
+    "dimension": "reconstructingscience:planet/varlune",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 92923111613099
+    }
+  },
   "appearance": {
     "color": [0.654, 0.518, 0.407],
     "texture": "reconstructingscience:textures/planet/venusian2.png",

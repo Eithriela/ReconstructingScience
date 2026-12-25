@@ -4,6 +4,16 @@
   "mass": 4206669,
   "radius": 673,
   "position": [-56678, -3803, -40668],
+  "surface": {
+    "dimension": "reconstructingscience:planet/cyrionis",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 243437873523105
+    }
+  },
   "appearance": {
     "color": [0.641, 0.421, 0.266],
     "texture": "reconstructingscience:textures/planet/martian2.png",

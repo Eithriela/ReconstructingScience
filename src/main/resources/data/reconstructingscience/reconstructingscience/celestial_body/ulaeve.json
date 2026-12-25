@@ -4,6 +4,16 @@
   "mass": 892596,
   "radius": 391,
   "position": [13575, 690, 27966],
+  "surface": {
+    "dimension": "reconstructingscience:planet/ulaeve",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 269439723488953
+    }
+  },
   "appearance": {
     "color": [0.44, 0.37, 0.293],
     "texture": "reconstructingscience:textures/planet/rocky16.png",

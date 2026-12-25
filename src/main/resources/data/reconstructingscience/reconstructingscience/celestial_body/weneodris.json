@@ -4,6 +4,16 @@
   "mass": 4206313,
   "radius": 723,
   "position": [-46712, 2680, -33396],
+  "surface": {
+    "dimension": "reconstructingscience:planet/weneodris",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 264484249769762
+    }
+  },
   "appearance": {
     "color": [0.507, 0.252, 0.075],
     "texture": "reconstructingscience:textures/planet/venusian1.png",

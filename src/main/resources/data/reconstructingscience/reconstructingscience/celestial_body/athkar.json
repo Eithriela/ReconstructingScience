@@ -4,6 +4,16 @@
   "mass": 433751,
   "radius": 317,
   "position": [2912, 135, -11927],
+  "surface": {
+    "dimension": "reconstructingscience:planet/athkar",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 123945735578623
+    }
+  },
   "appearance": {
     "color": [0.741, 0.764, 0.829],
     "texture": "reconstructingscience:textures/planet/icy4.png",

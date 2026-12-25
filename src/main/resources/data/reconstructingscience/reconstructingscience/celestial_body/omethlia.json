@@ -4,6 +4,16 @@
   "mass": 4536505,
   "radius": 754,
   "position": [7704, -1031, -38345],
+  "surface": {
+    "dimension": "reconstructingscience:planet/omethlia",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 91677679539000
+    }
+  },
   "appearance": {
     "color": [0.173, 0.392, 0.421],
     "texture": "reconstructingscience:textures/planet/terrestrial3.png",

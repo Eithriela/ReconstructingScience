@@ -4,6 +4,16 @@
   "mass": 8953208,
   "radius": 958,
   "position": [17346, 730, -10294],
+  "surface": {
+    "dimension": "reconstructingscience:planet/telbis",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 48705081300858
+    }
+  },
   "appearance": {
     "color": [0.701, 0.628, 0.529],
     "texture": "reconstructingscience:textures/planet/rocky15.png",

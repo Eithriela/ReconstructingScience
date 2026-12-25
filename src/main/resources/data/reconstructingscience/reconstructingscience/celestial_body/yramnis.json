@@ -4,6 +4,16 @@
   "mass": 10038803,
   "radius": 974,
   "position": [47225, 1712, -31518],
+  "surface": {
+    "dimension": "reconstructingscience:planet/yramnis",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 191923364160605
+    }
+  },
   "appearance": {
     "color": [0.413, 0.303, 0.245],
     "texture": "reconstructingscience:textures/planet/volcanic7.png",

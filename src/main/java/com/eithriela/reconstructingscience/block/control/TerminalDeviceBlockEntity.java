@@ -9,10 +9,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * A device a Control Terminal has at most one of: the Control Seat and the Warp Core. It remembers which terminal it is
- * bound to, as an offset from itself (see {@link ControlTerminalBlockEntity} for why offsets). The terminal also
- * remembers the device. Both sides must agree for the link to count, so a device bound to a second terminal stops
- * working with the first.
+ * A device that works together with one Control Terminal: the Control Seat, the Warp Core and the weapons. It remembers
+ * which terminal it is bound to, as an offset from itself (see {@link ControlTerminalBlockEntity} for why offsets). The
+ * terminal also remembers the device. Both sides must agree for the link to count, so a device bound to a second
+ * terminal stops working with the first. A terminal has at most one seat and one Warp Core, but any number of weapons.
  */
 public abstract class TerminalDeviceBlockEntity extends BlockEntity {
     private static final String TAG_TERMINAL = "terminal";

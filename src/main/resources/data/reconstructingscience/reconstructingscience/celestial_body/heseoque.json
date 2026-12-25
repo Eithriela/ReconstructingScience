@@ -4,6 +4,16 @@
   "mass": 6565432,
   "radius": 794,
   "position": [5250, 806, -17252],
+  "surface": {
+    "dimension": "reconstructingscience:planet/heseoque",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 225970209215895
+    }
+  },
   "appearance": {
     "color": [0.507, 0.252, 0.075],
     "texture": "reconstructingscience:textures/planet/venusian1.png",

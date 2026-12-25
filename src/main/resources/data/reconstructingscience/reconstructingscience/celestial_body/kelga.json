@@ -4,6 +4,16 @@
   "mass": 5370626,
   "radius": 791,
   "position": [3891, 399, 12450],
+  "surface": {
+    "dimension": "reconstructingscience:planet/kelga",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 68919107132719
+    }
+  },
   "appearance": {
     "color": [0.356, 0.372, 0.381],
     "texture": "reconstructingscience:textures/planet/rocky6.png",

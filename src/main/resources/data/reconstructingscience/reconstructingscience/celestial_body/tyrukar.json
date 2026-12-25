@@ -4,6 +4,16 @@
   "mass": 1038945,
   "radius": 412,
   "position": [-5753, 362, 3171],
+  "surface": {
+    "dimension": "reconstructingscience:planet/tyrukar",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 132710313121668
+    }
+  },
   "appearance": {
     "color": [0.509, 0.476, 0.342],
     "texture": "reconstructingscience:textures/planet/arid1.png",

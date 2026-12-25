@@ -4,6 +4,16 @@
   "mass": 3037747,
   "radius": 635,
   "position": [40141, 1579, -32602],
+  "surface": {
+    "dimension": "reconstructingscience:planet/ulallos",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 233994290396810
+    }
+  },
   "appearance": {
     "color": [0.326, 0.186, 0.164],
     "texture": "reconstructingscience:textures/planet/volcanic2.png",

@@ -4,6 +4,16 @@
   "mass": 1281774,
   "radius": 472,
   "position": [74113, -2172, 38965],
+  "surface": {
+    "dimension": "reconstructingscience:planet/adonnia",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 37442045478061
+    }
+  },
   "appearance": {
     "color": [0.405, 0.462, 0.56],
     "texture": "reconstructingscience:textures/planet/snowyocean1.png",

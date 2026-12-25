@@ -4,6 +4,16 @@
   "mass": 12202849,
   "radius": 997,
   "position": [-27995, 694, -6402],
+  "surface": {
+    "dimension": "reconstructingscience:planet/zelve",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 159505856677147
+    }
+  },
   "appearance": {
     "color": [0.261, 0.309, 0.298],
     "texture": "reconstructingscience:textures/planet/alpine.png",

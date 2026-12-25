@@ -2,18 +2,24 @@ package com.eithriela.reconstructingscience;
 
 import com.eithriela.reconstructingscience.block.ModBlocks;
 import com.eithriela.reconstructingscience.block.cable.PowerCableBlockEntity;
+import com.eithriela.reconstructingscience.block.field.SpawnSuppression;
 import com.eithriela.reconstructingscience.block.stabiliser.MagneticParticleStabiliserBlockEntity;
 import com.eithriela.reconstructingscience.compat.electroenergetics.ElectroEnergeticsCompat;
 import com.eithriela.reconstructingscience.computer.StarSystemAPI;
 import com.eithriela.reconstructingscience.block.entity.ModBlockEntities;
 import com.eithriela.reconstructingscience.block.holo.HoloprojectorBlockEntity;
+import com.eithriela.reconstructingscience.item.PhysicsChestplateItem;
 import com.eithriela.reconstructingscience.network.ModNetwork;
 import dan200.computercraft.api.peripheral.PeripheralCapability;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import com.eithriela.reconstructingscience.item.LinkerItem;
 import com.eithriela.reconstructingscience.item.ModDataComponents;
 import com.eithriela.reconstructingscience.item.ModItems;
+import com.eithriela.reconstructingscience.planet.ModPlanets;
+import com.eithriela.reconstructingscience.sound.ModSounds;
 import com.eithriela.reconstructingscience.space.ModSpace;
+import com.eithriela.reconstructingscience.weapon.PhotonShots;
+import com.eithriela.reconstructingscience.weapon.WeaponBlast;
 import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
 
@@ -65,16 +71,25 @@ public class ReconstructingScience {
         // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
         NeoForge.EVENT_BUS.register(this);
         ModDataComponents.register(modEventBus);
+        PhysicsChestplateItem.registerMaterial(modEventBus);
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
         ModBlockEntities.register(modEventBus);
+        ModSounds.register(modEventBus);
         ElectroEnergeticsCompat.register(modEventBus);
         ModSpace.register(modEventBus);
+        ModPlanets.register(modEventBus);
         StarSystemAPI.register();
         modEventBus.addListener(this::registerCapabilities);
         modEventBus.addListener(ModNetwork::register);
         NeoForge.EVENT_BUS.addListener(HoloprojectorBlockEntity::onChunkSent);
         NeoForge.EVENT_BUS.addListener(LinkerItem::onRightClickBlock);
+        NeoForge.EVENT_BUS.addListener(PhotonShots::onLevelTick);
+        NeoForge.EVENT_BUS.addListener(PhotonShots::onServerStopped);
+        NeoForge.EVENT_BUS.addListener(WeaponBlast::onEntityJoin);
+        NeoForge.EVENT_BUS.addListener(SpawnSuppression::onPositionCheck);
+        NeoForge.EVENT_BUS.addListener(SpawnSuppression::onFinalizeSpawn);
+        NeoForge.EVENT_BUS.addListener(SpawnSuppression::onServerStopped);
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
 
@@ -105,9 +120,26 @@ public class ReconstructingScience {
         // The Magnetic Particle Stabiliser takes FE on its back (only without Create: Electro Energetics).
         event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ModBlockEntities.MAGNETIC_PARTICLE_STABILISER.get(),
                 MagneticParticleStabiliserBlockEntity::getEnergyStorage);
-        // The Pressure Stabilisation Chamber: Metallic Hydrogen in, Stabilised Metallic Hydrogen out, on every side.
+        // The Electromagnetic Field Generator takes FE on every side, also with Create: Electro Energetics.
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ModBlockEntities.ELECTROMAGNETIC_FIELD_GENERATOR.get(),
+                (generator, side) -> generator.getEnergyStorage());
+        // The Particle Collider: the sections take FE, the interface materials in and results out, on every side.
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ModBlockEntities.PARTICLE_COLLIDER_SECTION.get(),
+                (section, side) -> section.getEnergyStorage());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.PARTICLE_COLLIDER_INTERFACE.get(),
+                (collider, side) -> collider.getItemHandler());
+        // The Pressure Stabilisation Chamber: the materials of its processes in, products out, on every side.
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.PRESSURE_STABILISATION_CHAMBER.get(),
                 (chamber, side) -> chamber.getItemHandler());
+        // The weapons take FE and give out the blocks they broke, on every side.
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ModBlockEntities.MINING_LASER.get(),
+                (laser, side) -> laser.getEnergyStorage());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.MINING_LASER.get(),
+                (laser, side) -> laser.getItemHandler());
+        event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ModBlockEntities.PHOTON_CANNON.get(),
+                (cannon, side) -> cannon.getEnergyStorage());
+        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.PHOTON_CANNON.get(),
+                (cannon, side) -> cannon.getItemHandler());
     }
 
     // Add the example block item to the building blocks tab
@@ -122,10 +154,15 @@ public class ReconstructingScience {
             event.accept(ModBlocks.CONTROL_TERMINAL);
             event.accept(ModBlocks.CONTROL_SEAT);
             event.accept(ModBlocks.WARP_CORE);
+            event.accept(ModBlocks.MINING_LASER);
+            event.accept(ModBlocks.PHOTON_CANNON);
             event.accept(ModBlocks.SOLAR_PANEL);
             event.accept(ModBlocks.POWER_CABLE);
             event.accept(ModBlocks.PRESSURE_STABILISATION_CHAMBER);
             event.accept(ModBlocks.MAGNETIC_PARTICLE_STABILISER);
+            event.accept(ModBlocks.ELECTROMAGNETIC_FIELD_GENERATOR);
+            event.accept(ModBlocks.PARTICLE_COLLIDER_INTERFACE);
+            event.accept(ModBlocks.PARTICLE_COLLIDER_SECTION);
             ElectroEnergeticsCompat.addCreative(event);
             event.accept(ModBlocks.SLANTED_WINDOW);
             event.accept(ModBlocks.WIDE_SLANTED_WINDOW);
@@ -134,18 +171,42 @@ public class ReconstructingScience {
             event.accept(ModBlocks.TITANIUM_ORE);
             event.accept(ModBlocks.RAW_TITANIUM_BLOCK);
             event.accept(ModBlocks.TITANIUM_BLOCK);
+            event.accept(ModBlocks.RAW_IRIDIUM_BLOCK);
+            event.accept(ModBlocks.IRIDIUM_BLOCK);
             event.accept(ModBlocks.COMPRESSED_STABILISED_METALLIC_HYDROGEN);
             event.accept(ModBlocks.UPGRADE_CASING);
             event.accept(ModItems.RAW_TITANIUM);
             event.accept(ModItems.TITANIUM_INGOT);
+            event.accept(ModItems.RAW_IRIDIUM);
+            event.accept(ModItems.CRUSHED_IRIDIUM);
+            event.accept(ModItems.IRIDIUM_NUGGET);
+            event.accept(ModItems.IRIDIUM_INGOT);
             event.accept(ModItems.METALLIC_HYDROGEN);
             event.accept(ModItems.STABILISED_METALLIC_HYDROGEN);
             event.accept(ModItems.TITANIUM_SHEET);
+            event.accept(ModItems.IRIDIUM_SHEET);
             event.accept(ModItems.SOLAR_SAIL_FRAME);
             event.accept(ModItems.PHOTOVOLTAIC_CELL);
             event.accept(ModItems.ELECTROMAGNETIC_CORE);
             event.accept(ModItems.FLIGHT_DATA_PROCESSING_UNIT);
             event.accept(ModItems.SOLAR_SAIL);
+            event.accept(ModItems.ILIRIUM_ALLOY_INGOT);
+            event.accept(ModItems.ILIRIUM_ALLOY_NUGGET);
+            event.accept(ModItems.ILIRIUM_ALLOY_SHEET);
+            event.accept(ModItems.ILIRIUM_ALLOY_ROD);
+            event.accept(ModItems.AEROSPACE_GRADE_PLATING);
+            event.accept(ModItems.THERMIONIC_VALVE);
+            event.accept(ModItems.SUPERCONDUCTOR_CHIP);
+            event.accept(ModItems.PHOSPHOPHYLLITE_CRYSTAL);
+            event.accept(ModItems.SUBSTRATE_PRECURSOR);
+            event.accept(ModItems.SUBSTRATE);
+            event.accept(ModItems.HELIUM_3);
+            event.accept(ModItems.COMPOSITE_CRYSTAL_LATTICE);
+            event.accept(ModItems.ANTIMATTER);
+            event.accept(ModItems.HIGGS_BOSON);
+            event.accept(ModItems.QUANTUM_CHIP);
+            event.accept(ModItems.PHYSICS_CRYSTAL);
+            event.accept(ModItems.PHYSICS_CHESTPLATE);
             event.accept(ModItems.FUEL_TANK_UPGRADE);
 //            event.accept(ModItems.ELECTROMAGNETIC_TURBINE);
 //            event.accept(ModItems.ELECTROMAGNETIC_CRYSTAL);

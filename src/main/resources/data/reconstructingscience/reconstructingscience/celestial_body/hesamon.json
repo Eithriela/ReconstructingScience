@@ -4,6 +4,16 @@
   "mass": 6763270,
   "radius": 822,
   "position": [2872, -639, 17262],
+  "surface": {
+    "dimension": "reconstructingscience:planet/hesamon",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 185043345426785
+    }
+  },
   "appearance": {
     "color": [0.391, 0.576, 0.424],
     "texture": "reconstructingscience:textures/planet/rocky7.png",

@@ -4,6 +4,16 @@
   "mass": 2724489,
   "radius": 578,
   "position": [4283, 132, 4007],
+  "surface": {
+    "dimension": "reconstructingscience:planet/nyallia",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 56577711876679
+    }
+  },
   "appearance": {
     "color": [0.436, 0.26, 0.204],
     "texture": "reconstructingscience:textures/planet/martian1.png",

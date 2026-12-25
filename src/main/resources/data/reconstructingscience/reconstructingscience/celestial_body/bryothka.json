@@ -4,6 +4,16 @@
   "mass": 3622284,
   "radius": 675,
   "position": [28849, 501, -6156],
+  "surface": {
+    "dimension": "reconstructingscience:planet/bryothka",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 245491615216913
+    }
+  },
   "appearance": {
     "color": [0.405, 0.462, 0.56],
     "texture": "reconstructingscience:textures/planet/snowyocean1.png",

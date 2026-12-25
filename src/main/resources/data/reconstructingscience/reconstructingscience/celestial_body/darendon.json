@@ -4,6 +4,16 @@
   "mass": 6506339,
   "radius": 839,
   "position": [-5176, 3034, 76636],
+  "surface": {
+    "dimension": "reconstructingscience:planet/darendon",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 9732568279020
+    }
+  },
   "appearance": {
     "color": [0.467, 0.402, 0.351],
     "texture": "reconstructingscience:textures/planet/rocky5.png",

@@ -16,13 +16,17 @@ import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import com.eithriela.reconstructingscience.client.CrossingHold;
+import com.eithriela.reconstructingscience.client.PlanetSky;
 import com.eithriela.reconstructingscience.client.HyperspaceClient;
 import com.eithriela.reconstructingscience.client.SeamlessTransitionScreen;
 import com.eithriela.reconstructingscience.client.ShaderPipelines;
 import com.eithriela.reconstructingscience.mixin.ReceivingLevelScreenAccessor;
 import net.minecraft.client.gui.screens.ReceivingLevelScreen;
 import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.neoforged.neoforge.event.level.LevelEvent;
+import net.minecraft.client.multiplayer.ClientLevel;
 import com.eithriela.reconstructingscience.client.SpaceDimensionEffects;
+import com.eithriela.reconstructingscience.client.weapon.WeaponEffects;
 import com.eithriela.reconstructingscience.client.sky.CelestialShaderData;
 import com.eithriela.reconstructingscience.client.sky.PlanetTextureAtlas;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
@@ -61,9 +65,10 @@ public class ReconstructingScienceClient {
         if (ElectroEnergeticsCompat.isLoaded()) ElectroEnergeticsClientContent.registerRenderers(event);
     }
 
-    /** Right-clicking a hologram touches it. */
+    /** Right-clicking a hologram touches it. Left-clicking as the pilot of an armed ship fires its weapons. */
     @SubscribeEvent
     static void onInteractionKey(InputEvent.InteractionKeyMappingTriggered event) {
+        PilotClient.onInteraction(event);
         HoloTouchHandler.onInteraction(event);
     }
 
@@ -80,10 +85,16 @@ public class ReconstructingScienceClient {
     }
 
     @SubscribeEvent
+    static void onClientTickStart(ClientTickEvent.Pre event) {
+        PilotClient.tickTrigger();
+    }
+
+    @SubscribeEvent
     static void onClientTick(ClientTickEvent.Post event) {
         PilotClient.tick();
         HyperspaceClient.tick();
         ShaderPipelines.tick();
+        WeaponEffects.tick();
     }
 
     @SubscribeEvent
@@ -103,11 +114,21 @@ public class ReconstructingScienceClient {
         HyperspaceClient.reset();
         ShaderPipelines.reset();
         CrossingHold.reset();
+        PlanetSky.reset();
+        WeaponEffects.reset();
     }
 
     @SubscribeEvent
     static void registerDimensionEffects(RegisterDimensionSpecialEffectsEvent event) {
         event.register(ReconstructingScience.id("space"), new SpaceDimensionEffects());
+        event.register(ReconstructingScience.id("planet_barren"), new PlanetSky.BarrenEffects());
+    }
+
+    @SubscribeEvent
+    static void onLevelLoad(LevelEvent.Load event) {
+        if (event.getLevel() instanceof ClientLevel level) {
+            PlanetSky.onLevelLoad(level);
+        }
     }
 
     /**
@@ -140,12 +161,13 @@ public class ReconstructingScienceClient {
 
     /**
      * A warp between star systems has no loading screen either: the player stays in hyperspace until the ship is there.
-     * Star systems are datapack dimensions, unknown when transition screens are registered, so the screen is swapped
+     * Nor has a crossing between a planet and space.
+     * Star systems and planets are datapack dimensions, unknown when transition screens are registered, so the screen is swapped
      * as it opens.
      */
     @SubscribeEvent
     static void onScreenOpening(ScreenEvent.Opening event) {
-        if (HyperspaceClient.isTravelling() && event.getNewScreen() instanceof ReceivingLevelScreen screen
+        if ((HyperspaceClient.isTravelling() || CrossingHold.isActive()) && event.getNewScreen() instanceof ReceivingLevelScreen screen
                 && !(screen instanceof SeamlessTransitionScreen)) {
             ReceivingLevelScreenAccessor loading = (ReceivingLevelScreenAccessor) screen;
             event.setNewScreen(new SeamlessTransitionScreen(loading.reconstructingscience$levelReceived(),

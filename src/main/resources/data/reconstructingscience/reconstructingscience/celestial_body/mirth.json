@@ -4,6 +4,16 @@
   "mass": 11213630,
   "radius": 981,
   "position": [5431, -109, -9029],
+  "surface": {
+    "dimension": "reconstructingscience:planet/mirth",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 29508449555666
+    }
+  },
   "appearance": {
     "color": [0.467, 0.402, 0.351],
     "texture": "reconstructingscience:textures/planet/rocky5.png",

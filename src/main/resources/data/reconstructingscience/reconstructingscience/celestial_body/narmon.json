@@ -4,6 +4,16 @@
   "mass": 2248526,
   "radius": 571,
   "position": [-8039, 604, 24212],
+  "surface": {
+    "dimension": "reconstructingscience:planet/narmon",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 217059149529261
+    }
+  },
   "appearance": {
     "color": [0.509, 0.476, 0.342],
     "texture": "reconstructingscience:textures/planet/arid1.png",

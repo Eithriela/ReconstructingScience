@@ -4,6 +4,16 @@
   "mass": 511557,
   "radius": 325,
   "position": [5530, 242, -6441],
+  "surface": {
+    "dimension": "reconstructingscience:planet/belalque",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 41825389793636
+    }
+  },
   "appearance": {
     "color": [0.461, 0.341, 0.369],
     "texture": "reconstructingscience:textures/planet/rocky11.png",

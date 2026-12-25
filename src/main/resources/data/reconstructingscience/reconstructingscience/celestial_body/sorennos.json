@@ -4,6 +4,16 @@
   "mass": 2388177,
   "radius": 581,
   "position": [9321, -285, -8677],
+  "surface": {
+    "dimension": "reconstructingscience:planet/sorennos",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 169042418962249
+    }
+  },
   "appearance": {
     "color": [0.204, 0.394, 0.319],
     "texture": "reconstructingscience:textures/planet/terrestrial7.png",

@@ -2,6 +2,8 @@ package com.eithriela.reconstructingscience.space;
 
 import com.eithriela.reconstructingscience.ReconstructingScience;
 import com.eithriela.reconstructingscience.network.SpaceCrossingPayload;
+import com.eithriela.reconstructingscience.planet.PlanetLevel;
+import com.eithriela.reconstructingscience.planet.PlanetProfile;
 import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.api.sublevel.ServerSubLevelContainer;
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
@@ -38,7 +40,10 @@ import java.util.UUID;
  *     surface dimension at {@code entry_height} (y 1800). Its x/z is where it launched from, offset by how far it is
  *     from the body's centre along x and z, so a ship that goes straight up and straight down lands where it left.</li>
  * </ul>
- * Players who are not on a ship cross the same way. Moves run after all levels have ticked, never during physics.
+ * The surfaces of generated planets work the same, with their own heights. Their dimensions do not exist until someone
+ * comes near them: {@code server.getLevel} creates them ({@link com.eithriela.reconstructingscience.planet.PlanetLevels}).
+ *
+ * <p>Players who are not on a ship cross the same way. Moves run after all levels have ticked, never during physics.
  */
 public final class SpaceTransfers {
     /** Ticks after a move during which the same ship or player is not moved again. */
@@ -136,7 +141,7 @@ public final class SpaceTransfers {
                 if (target == null) {
                     continue;
                 }
-                double[] site = launchSite(userData, target);
+                double[] site = arrivalSite(userData, target);
                 Vector3d destination = new Vector3d(
                         site[0] + position.x() - centre.x,
                         surface.entryHeight(),
@@ -168,8 +173,11 @@ public final class SpaceTransfers {
         return null;
     }
 
-    /** The x/z a ship or player launched from, if it launched from {@code target}; else the world spawn. */
-    private static double[] launchSite(@Nullable CompoundTag userData, ServerLevel target) {
+    /**
+     * The x/z a ship or player launched from, if it launched from {@code target}; else, on a generated planet its
+     * landing site, elsewhere the world spawn.
+     */
+    public static double[] arrivalSite(@Nullable CompoundTag userData, ServerLevel target) {
         if (userData != null && userData.contains(LAUNCH_SITE)) {
             CompoundTag site = userData.getCompound(LAUNCH_SITE);
             ResourceLocation dimension = ResourceLocation.tryParse(site.getString("dimension"));
@@ -177,12 +185,13 @@ public final class SpaceTransfers {
                 return new double[]{site.getDouble("x"), site.getDouble("z")};
             }
         }
-        BlockPos spawn = target.getSharedSpawnPos();
+        PlanetProfile planet = PlanetLevel.profileOf(target);
+        BlockPos spawn = planet != null ? planet.landingSite() : target.getSharedSpawnPos();
         return new double[]{spawn.getX() + 0.5, spawn.getZ() + 0.5};
     }
 
     /** A player who is neither riding something nor standing on a ship. */
-    private static boolean isOnOwn(ServerPlayer player) {
+    public static boolean isOnOwn(ServerPlayer player) {
         return !player.isSpectator() && !player.isPassenger() && Sable.HELPER.getTrackingSubLevel(player) == null;
     }
 

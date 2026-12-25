@@ -4,6 +4,16 @@
   "mass": 1581061,
   "radius": 492,
   "position": [17680, -233, 1601],
+  "surface": {
+    "dimension": "reconstructingscience:planet/wynimus",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 124194205229587
+    }
+  },
   "appearance": {
     "color": [0.469, 0.317, 0.266],
     "texture": "reconstructingscience:textures/planet/volcanic3.png",

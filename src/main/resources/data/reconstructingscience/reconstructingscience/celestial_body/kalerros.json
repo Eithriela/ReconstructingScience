@@ -4,6 +4,16 @@
   "mass": 1072429,
   "radius": 406,
   "position": [-11331, -245, 13917],
+  "surface": {
+    "dimension": "reconstructingscience:planet/kalerros",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 235279605495473
+    }
+  },
   "appearance": {
     "color": [0.654, 0.518, 0.407],
     "texture": "reconstructingscience:textures/planet/venusian2.png",

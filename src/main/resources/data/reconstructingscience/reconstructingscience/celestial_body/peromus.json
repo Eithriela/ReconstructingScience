@@ -4,6 +4,16 @@
   "mass": 4525569,
   "radius": 696,
   "position": [-9726, 218, 7862],
+  "surface": {
+    "dimension": "reconstructingscience:planet/peromus",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 127609706098962
+    }
+  },
   "appearance": {
     "color": [0.509, 0.476, 0.342],
     "texture": "reconstructingscience:textures/planet/arid1.png",

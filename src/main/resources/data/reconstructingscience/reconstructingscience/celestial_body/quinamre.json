@@ -4,6 +4,16 @@
   "mass": 7060585,
   "radius": 904,
   "position": [25521, 1930, -144663],
+  "surface": {
+    "dimension": "reconstructingscience:planet/quinamre",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 41717079671587
+    }
+  },
   "appearance": {
     "color": [0.542, 0.581, 0.586],
     "texture": "reconstructingscience:textures/planet/icy1.png",

@@ -4,6 +4,16 @@
   "mass": 6905575,
   "radius": 828,
   "position": [47578, -1366, 41081],
+  "surface": {
+    "dimension": "reconstructingscience:planet/calalvis",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 7389898722583
+    }
+  },
   "appearance": {
     "color": [0.509, 0.476, 0.342],
     "texture": "reconstructingscience:textures/planet/arid1.png",

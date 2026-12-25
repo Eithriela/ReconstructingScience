@@ -4,6 +4,16 @@
   "mass": 2202521,
   "radius": 531,
   "position": [-6558, -419, -19954],
+  "surface": {
+    "dimension": "reconstructingscience:planet/arenphar",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 81739956661835
+    }
+  },
   "appearance": {
     "color": [0.176, 0.194, 0.242],
     "texture": "reconstructingscience:textures/planet/rocky17.png",

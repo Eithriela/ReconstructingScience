@@ -4,6 +4,16 @@
   "mass": 3605599,
   "radius": 691,
   "position": [7353, 345, -23037],
+  "surface": {
+    "dimension": "reconstructingscience:planet/lumaeris",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 129453180953822
+    }
+  },
   "appearance": {
     "color": [0.641, 0.421, 0.266],
     "texture": "reconstructingscience:textures/planet/martian2.png",

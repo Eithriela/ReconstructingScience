@@ -4,6 +4,16 @@
   "mass": 4543055,
   "radius": 679,
   "position": [-449749, -18737, -173251],
+  "surface": {
+    "dimension": "reconstructingscience:planet/zaniathe",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 56115455979176
+    }
+  },
   "appearance": {
     "color": [0.762, 0.428, 0.267],
     "texture": "reconstructingscience:textures/planet/volcanic4.png",

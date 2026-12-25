@@ -4,6 +4,16 @@
   "mass": 4725920,
   "radius": 732,
   "position": [28940, 104, -26310],
+  "surface": {
+    "dimension": "reconstructingscience:planet/calave",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 111308987776412
+    }
+  },
   "appearance": {
     "color": [0.507, 0.252, 0.075],
     "texture": "reconstructingscience:textures/planet/venusian1.png",

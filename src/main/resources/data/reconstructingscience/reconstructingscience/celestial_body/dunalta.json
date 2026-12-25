@@ -4,6 +4,16 @@
   "mass": 954834,
   "radius": 417,
   "position": [4936, -108, -15014],
+  "surface": {
+    "dimension": "reconstructingscience:planet/dunalta",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 141620647316736
+    }
+  },
   "appearance": {
     "color": [0.391, 0.576, 0.424],
     "texture": "reconstructingscience:textures/planet/rocky7.png",

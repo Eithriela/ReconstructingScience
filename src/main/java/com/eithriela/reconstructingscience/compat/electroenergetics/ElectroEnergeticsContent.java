@@ -1,6 +1,8 @@
 package com.eithriela.reconstructingscience.compat.electroenergetics;
 
 import com.eithriela.reconstructingscience.ReconstructingScience;
+import com.eithriela.reconstructingscience.block.collider.ParticleColliderSectionBlock;
+import com.eithriela.reconstructingscience.block.field.FieldGeneratorBlock;
 import com.eithriela.reconstructingscience.block.stabiliser.MagneticParticleStabiliserBlock;
 import com.george_vi.electroenergetics.CEERegistries;
 import com.george_vi.electroenergetics.client.ElectricStatsTooltipModifier;
@@ -45,6 +47,16 @@ final class ElectroEnergeticsContent {
             DEVICES.register("magnetic_particle_stabiliser", () -> new SimulatedDeviceType<>(
                     ResourceLocation.fromNamespaceAndPath(ReconstructingScience.MODID, "magnetic_particle_stabiliser"),
                     (type, level, pos, devices) -> new StabiliserDevice(level, pos, devices, type)));
+
+    static final DeferredHolder<SimulatedDeviceType<?>, SimulatedDeviceType<FieldGeneratorDevice>> FIELD_GENERATOR =
+            DEVICES.register("electromagnetic_field_generator", () -> new SimulatedDeviceType<>(
+                    ResourceLocation.fromNamespaceAndPath(ReconstructingScience.MODID, "electromagnetic_field_generator"),
+                    (type, level, pos, devices) -> new FieldGeneratorDevice(level, pos, devices, type)));
+
+    static final DeferredHolder<SimulatedDeviceType<?>, SimulatedDeviceType<ColliderSectionDevice>> COLLIDER_SECTION =
+            DEVICES.register("particle_collider_section", () -> new SimulatedDeviceType<>(
+                    ResourceLocation.fromNamespaceAndPath(ReconstructingScience.MODID, "particle_collider_section"),
+                    (type, level, pos, devices) -> new ColliderSectionDevice(level, pos, devices, type)));
 
     // The coloured bulbs: copies of Electro Energetics' Bulb, one per dye colour (white_bulb, orange_bulb, ...).
     static final DeferredHolder<SimulatedDeviceType<?>, SimulatedDeviceType<BulbDevice>> COLOURED_BULB_DEVICE =
@@ -102,5 +114,13 @@ final class ElectroEnergeticsContent {
 
     static MagneticParticleStabiliserBlock createStabiliser(BlockBehaviour.Properties properties) {
         return new ElectricStabiliserBlock(properties);
+    }
+
+    static FieldGeneratorBlock createFieldGenerator(BlockBehaviour.Properties properties) {
+        return new ElectricFieldGeneratorBlock(properties);
+    }
+
+    static ParticleColliderSectionBlock createColliderSection(BlockBehaviour.Properties properties) {
+        return new ElectricColliderSectionBlock(properties);
     }
 }

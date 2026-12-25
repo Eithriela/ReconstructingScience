@@ -4,6 +4,16 @@
   "mass": 3921551,
   "radius": 728,
   "position": [-68602, 3457, 54041],
+  "surface": {
+    "dimension": "reconstructingscience:planet/zelthe",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 119384129727285
+    }
+  },
   "appearance": {
     "color": [0.794, 0.907, 0.95],
     "texture": "reconstructingscience:textures/planet/icy3.png",

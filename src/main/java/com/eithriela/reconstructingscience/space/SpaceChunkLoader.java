@@ -14,7 +14,7 @@ import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import java.util.List;
 
 /**
- * Keeps the chunk columns within {@code keepLoadedRadius} of each landable planet's arrival point, where every ship
+ * Keeps the chunk columns within {@code keepLoadedRadius} of the arrival point of each planet with a datapack dimension, where every ship
  * from the surface appears, loaded and ticking for as long as the server runs. Arriving ships then never wait for
  * chunks, and since Sable only simulates ships in ticking chunks, ships there keep moving when nobody is aboard.
  */
@@ -43,6 +43,11 @@ public final class SpaceChunkLoader {
             }
             for (CelestialBody body : registry) {
                 if (!body.dimension().equals(level.dimension()) || body.surface().isEmpty()) {
+                    continue;
+                }
+                // There are hundreds of generated planets, and their space chunks would take many gigabytes. Theirs
+                // are loaded when a ship climbs towards space (planet.PlanetPreloader).
+                if (body.surface().get().worldgen().isPresent()) {
                     continue;
                 }
                 Vec3 arrival = body.position().add(0.0, body.radius() + body.surface().get().spaceMargin(), 0.0);

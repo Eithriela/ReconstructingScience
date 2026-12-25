@@ -4,12 +4,16 @@
   "package": "com.eithriela.reconstructingscience.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "ChunkGeneratorAccessor",
     "EntityMixin",
     "LivingEntityMixin",
+    "MinecraftServerAccessor",
+    "MinecraftServerMixin",
     "ServerSubLevelMixin",
     "SubLevelTrackingSystemAccessor"
   ],
   "client": [
+    "BiomeColourMixin",
     "MinecraftLevelChangeMixin",
     "ReceivingLevelScreenAccessor"
   ],

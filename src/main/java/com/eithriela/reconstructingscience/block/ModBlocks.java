@@ -2,8 +2,11 @@ package com.eithriela.reconstructingscience.block;
 
 import com.eithriela.reconstructingscience.ReconstructingScience;
 import com.eithriela.reconstructingscience.block.cable.PowerCableBlock;
+import com.eithriela.reconstructingscience.block.collider.ParticleColliderInterfaceBlock;
+import com.eithriela.reconstructingscience.block.collider.ParticleColliderSectionBlock;
 import com.eithriela.reconstructingscience.block.control.ControlSeatBlock;
 import com.eithriela.reconstructingscience.block.control.ControlTerminalBlock;
+import com.eithriela.reconstructingscience.block.field.FieldGeneratorBlock;
 import com.eithriela.reconstructingscience.block.holo.HoloprojectorBlock;
 import com.eithriela.reconstructingscience.block.monitor.FlatscreenMonitorBlock;
 import com.eithriela.reconstructingscience.block.solar.SolarPanelBlock;
@@ -11,6 +14,8 @@ import com.eithriela.reconstructingscience.block.stabiliser.MagneticParticleStab
 import com.eithriela.reconstructingscience.block.stabiliser.PressureStabilisationChamberBlock;
 import com.eithriela.reconstructingscience.compat.electroenergetics.ElectroEnergeticsCompat;
 import com.eithriela.reconstructingscience.block.warp.WarpCoreBlock;
+import com.eithriela.reconstructingscience.block.weapon.MiningLaserBlock;
+import com.eithriela.reconstructingscience.block.weapon.PhotonCannonBlock;
 import com.eithriela.reconstructingscience.block.window.SlantedWindowBlock;
 import com.eithriela.reconstructingscience.item.ModItems;
 import net.minecraft.world.level.material.MapColor;
@@ -59,6 +64,17 @@ public class ModBlocks {
     public static final DeferredBlock<Block> RAW_TITANIUM_BLOCK = registerBlock("raw_titanium_block",
             () -> new Block(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.ICE).instrument(NoteBlockInstrument.BASEDRUM)
+                    .strength(5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+
+    // Storage blocks. Iridium has no ore block: it does not generate anywhere (see ModItems.RAW_IRIDIUM).
+    public static final DeferredBlock<Block> IRIDIUM_BLOCK = registerBlock("iridium_block",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL).instrument(NoteBlockInstrument.IRON_XYLOPHONE)
+                    .strength(5f, 6f).requiresCorrectToolForDrops().sound(SoundType.METAL)));
+
+    public static final DeferredBlock<Block> RAW_IRIDIUM_BLOCK = registerBlock("raw_iridium_block",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL).instrument(NoteBlockInstrument.BASEDRUM)
                     .strength(5f, 6f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
 
     // Nine Stabilised Metallic Hydrogen, pressed in a Basin.
@@ -111,6 +127,35 @@ public class ModBlocks {
             registerBlock("magnetic_particle_stabiliser", () -> ElectroEnergeticsCompat.createStabiliser(
                     BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE).strength(3f)
                             .requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
+
+    // Takes FE, and with Create: Electro Energetics also voltage (see ElectroEnergeticsCompat).
+    public static final DeferredBlock<FieldGeneratorBlock> ELECTROMAGNETIC_FIELD_GENERATOR =
+            registerBlock("electromagnetic_field_generator", () -> ElectroEnergeticsCompat.createFieldGenerator(
+                    BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3f)
+                            .requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
+
+    public static final DeferredBlock<ParticleColliderInterfaceBlock> PARTICLE_COLLIDER_INTERFACE =
+            registerBlock("particle_collider_interface", () -> new ParticleColliderInterfaceBlock(
+                    BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3f)
+                            .requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
+
+    // Takes FE, and with Create: Electro Energetics also voltage (see ElectroEnergeticsCompat).
+    public static final DeferredBlock<ParticleColliderSectionBlock> PARTICLE_COLLIDER_SECTION =
+            registerBlock("particle_collider_section", () -> ElectroEnergeticsCompat.createColliderSection(
+                    BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3f)
+                            .requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion()));
+
+    // The weapons have a high blast resistance, so that they survive their own explosions.
+    public static final DeferredBlock<MiningLaserBlock> MINING_LASER = registerBlock("mining_laser",
+            () -> new MiningLaserBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL).strength(5f, 1200f).requiresCorrectToolForDrops()
+                    .sound(SoundType.METAL).noOcclusion()
+                    .lightLevel(state -> state.getValue(MiningLaserBlock.ACTIVE) ? 7 : 0)));
+
+    public static final DeferredBlock<PhotonCannonBlock> PHOTON_CANNON = registerBlock("photon_cannon",
+            () -> new PhotonCannonBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL).strength(5f, 1200f).requiresCorrectToolForDrops()
+                    .sound(SoundType.METAL).noOcclusion()));
 
     public static final DeferredBlock<SlantedWindowBlock> SLANTED_WINDOW = registerBlock("slanted_window",
             () -> new SlantedWindowBlock(BlockBehaviour.Properties.of()

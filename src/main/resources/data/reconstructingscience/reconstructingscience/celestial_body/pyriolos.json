@@ -4,6 +4,16 @@
   "mass": 7857061,
   "radius": 882,
   "position": [10178, -543, -12089],
+  "surface": {
+    "dimension": "reconstructingscience:planet/pyriolos",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 107871963435700
+    }
+  },
   "appearance": {
     "color": [0.326, 0.322, 0.389],
     "texture": "reconstructingscience:textures/planet/rocky3.png",

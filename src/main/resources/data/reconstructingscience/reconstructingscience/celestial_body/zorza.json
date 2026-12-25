@@ -4,6 +4,16 @@
   "mass": 3990318,
   "radius": 715,
   "position": [7712, -280, 3307],
+  "surface": {
+    "dimension": "reconstructingscience:planet/zorza",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 25781551731035
+    }
+  },
   "appearance": {
     "color": [0.576, 0.539, 0.527],
     "texture": "reconstructingscience:textures/planet/rocky12.png",

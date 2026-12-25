@@ -1,0 +1,39 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "electroenergetics"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RMR",
+    "CVC",
+    "AAA"
+  ],
+  "key": {
+    "R": {
+      "tag": "c:rods/ilirium_alloy"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "C": {
+      "item": "reconstructingscience:electromagnetic_core"
+    },
+    "V": {
+      "item": "reconstructingscience:thermionic_valve"
+    },
+    "A": {
+      "item": "reconstructingscience:aerospace_grade_plating"
+    }
+  },
+  "result": {
+    "id": "reconstructingscience:electromagnetic_field_generator",
+    "count": 1
+  }
+}

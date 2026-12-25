@@ -4,6 +4,16 @@
   "mass": 4223923,
   "radius": 677,
   "position": [-9861, 88, 6087],
+  "surface": {
+    "dimension": "reconstructingscience:planet/koraque",
+    "exit_height": 560,
+    "entry_height": 420,
+    "space_margin": 10,
+    "landing_margin": 10,
+    "worldgen": {
+      "seed": 110035259912413
+    }
+  },
   "appearance": {
     "color": [0.467, 0.402, 0.351],
     "texture": "reconstructingscience:textures/planet/rocky5.png",
