@@ -38,6 +38,10 @@ public final class ThrustAllocator {
     private static final int LIMIT_STEPS = 10;
     /** The share of its limit such a part leaves unused. */
     private static final double RESERVE = 0.1;
+    /**
+     * How much force a part may give the wrong way along the axis of the part after it, as a share of its own.
+     */
+    private static final double SIDE_EFFECT = 0.25;
     /** The rounds stop early once one changes no actuator by more than this, as an acceleration in blocks/s^2. */
     private static final double CONVERGED = 1e-6;
     /** How many actuators may run into a limit while solving for all of them, before the next round. */
@@ -64,6 +68,8 @@ public final class ThrustAllocator {
     private int counted = 3;
     private final Vector3d wantedForce = new Vector3d();
     private final Vector3d wantedTorque = new Vector3d();
+    /** The torque of the parts so far. Anything between it and the wanted one is as good for them, or better. */
+    private final Vector3d reachedTorque = new Vector3d();
     /** Achieved minus wanted. The force has no component along the axes that don't count. */
     private final Vector3d residualForce = new Vector3d();
     private final Vector3d residualTorque = new Vector3d();
@@ -82,6 +88,30 @@ public final class ThrustAllocator {
     public interface DirectionLimiter {
         /** @param desired a non-zero wanted thrust direction, not necessarily normalised */
         void nearest(Vector3dc desired, Vector3d dest);
+
+        /**
+         * All directions within an angle of an axis.
+         *
+         * @param axis  unit direction
+         * @param angle in radians, at most a right angle
+         */
+        static DirectionLimiter cone(Vector3dc axis, double angle) {
+            double cos = Math.cos(angle);
+            double sin = Math.sin(angle);
+            return (desired, dest) -> {
+                double along = desired.dot(axis);
+                double length = desired.length();
+                if (along >= cos * length) {
+                    desired.div(length, dest);
+                    return;
+                }
+                // On the edge, in the plane of the axis and the wanted direction.
+                desired.fma(-along, axis, dest);
+                double sideways = dest.length();
+                if (sideways < 1e-9 * length) dest.set(axis);
+                else dest.mul(sin / sideways).fma(cos, axis);
+            };
+        }
     }
 
     public static final class Actuator {
@@ -94,6 +124,8 @@ public final class ThrustAllocator {
         final DirectionLimiter limiter;
         /** Vectored actuators: how far the thrust can turn from {@link #direction} by the next solution, in radians. */
         final double maxTurn;
+        private final double cosMaxTurn;
+        private final double sinMaxTurn;
 
         /** Fixed actuators: {@code lever x direction}, the torque per unit force. */
         private final Vector3d arm = new Vector3d();
@@ -117,6 +149,8 @@ public final class ThrustAllocator {
             this.maxForce = Math.max(0, maxForce);
             this.limiter = limiter;
             this.maxTurn = maxTurn;
+            this.cosMaxTurn = Math.cos(maxTurn);
+            this.sinMaxTurn = Math.sin(maxTurn);
             this.lever.cross(this.direction, arm);
         }
 
@@ -132,6 +166,11 @@ public final class ThrustAllocator {
         static Actuator vectored(Vector3dc lever, Vector3dc currentDirection, double maxForce, DirectionLimiter limiter,
                                  double maxTurn) {
             return new Actuator(lever, currentDirection, maxForce, limiter, maxTurn);
+        }
+
+        /** The same actuator with the time to turn its thrust anywhere it can point. */
+        Actuator settled() {
+            return new Actuator(lever, direction, maxForce, limiter, Math.PI);
         }
 
         /**
@@ -198,15 +237,14 @@ public final class ThrustAllocator {
         /** Vectored actuators: the direction closest to a wanted one that the thrust can have by the next solution. */
         private void nearestInTime(Vector3dc desired, Vector3d dest) {
             limiter.nearest(desired, dest);
-            double angle = direction.angle(dest);
-            if (angle <= maxTurn) return;
+            if (direction.dot(dest) >= cosMaxTurn) return;
             // Perpendicular to the current direction, toward the wanted one.
             dest.fma(-direction.dot(dest), direction);
             if (dest.lengthSquared() < 1e-12) {
                 dest.set(direction);
                 return;
             }
-            dest.normalize(Math.sin(maxTurn)).fma(Math.cos(maxTurn), direction);
+            dest.normalize(sinMaxTurn).fma(cosMaxTurn, direction);
         }
     }
 
@@ -219,8 +257,27 @@ public final class ThrustAllocator {
     }
 
     /**
+     * Whether the actuators can give a torque.
+     *
+     * @param hold  the force they have to give with it
+     * @param exact whether they may give no other force. If not, only the force along {@code hold} counts.
+     */
+    public static boolean canTurn(List<Actuator> actuators, Vector3dc hold, boolean exact, Vector3dc torque,
+                                  double forceWeight, double torqueWeight, double regularisation, double tolerance,
+                                  int rounds) {
+        ThrustAllocator allocator = new ThrustAllocator(actuators, forceWeight, torqueWeight, regularisation, rounds);
+        allocator.axes = axes(hold, hold, new Vector3d());
+        allocator.counted = exact ? 3 : hold.lengthSquared() > 0 ? 1 : 0;
+        allocator.reset();
+        return allocator.torqueFits(hold, torque, 1, tolerance);
+    }
+
+    /**
      * Solves for a force in three parts, most important first: {@code hold}, together with the torque, then
      * {@code steady}, then {@code drive}. Each part gets only the thrust that the ones before it leave.
+     * <p>
+     * A torque beyond what the thrusters can do is made smaller, not turned: the closest torque they can give usually
+     * has another axis, so a ship that turns too hard to the side would start to roll.
      * <p>
      * A plain {@link #solve} weighs every error the same. A drive far beyond what the thrusters can do, such as the one
      * from standstill to 150 blocks/s, would then drown the few blocks/s^2 that keep the ship up and level. So steady
@@ -238,6 +295,7 @@ public final class ThrustAllocator {
         ThrustAllocator allocator = new ThrustAllocator(actuators, forceWeight, torqueWeight, regularisation, rounds);
         allocator.axes = axes(hold, steady, drive);
         allocator.wantedTorque.set(wantedTorque);
+        allocator.reachedTorque.set(wantedTorque);
 
         Vector3d first = hold.add(steady, new Vector3d());
         allocator.reset();
@@ -248,20 +306,69 @@ public final class ThrustAllocator {
         // that error for another.
         allocator.reset();
         allocator.counted = 1;
-        allocator.solveFor(hold);
+        if (allocator.solveTorque(hold, wantedTorque, tolerance) < 0) {
+            // They can't even hold the ship up without turning it. Then get as close to both as possible.
+            allocator.reset();
+            allocator.wantedTorque.set(wantedTorque);
+            allocator.reachedTorque.set(wantedTorque);
+            allocator.solveFor(hold);
+        }
         Vector3d target = new Vector3d(hold);
         boolean driven = drive.lengthSquared() > 0;
-        allocator.addPart(1, driven ? 2 : 3, target, steady, tolerance);
-        if (driven) allocator.addPart(2, 3, target, drive, tolerance);
+        allocator.addPart(1, driven ? 2 : 3, target, steady, drive, tolerance);
+        if (driven) allocator.addPart(2, 3, target, drive, new Vector3d(), tolerance);
+    }
+
+    /**
+     * Solves for a force with as much of a torque as fits, starting from the forces the actuators have now.
+     *
+     * @return the largest share of the torque that fits, or -1 if the force alone doesn't. The solution has a little
+     * less than a share below 1.
+     */
+    private double solveTorque(Vector3dc force, Vector3dc torque, double tolerance) {
+        for (Actuator a : actuators) a.kept.set(a.force);
+        if (torqueFits(force, torque, 1, tolerance)) return 1;
+        if (!torqueFits(force, torque, 0, tolerance)) return -1;
+        double low = 0;
+        double high = 1;
+        for (int i = 0; i < LIMIT_STEPS; i++) {
+            double share = (low + high) / 2;
+            if (torqueFits(force, torque, share, tolerance)) low = share;
+            else high = share;
+        }
+        torqueFits(force, torque, (1 - RESERVE) * low, tolerance);
+        return low;
+    }
+
+    /** Tries a force with a share of a torque. Keeps the solution if it fits, otherwise goes back to the last one. */
+    private boolean torqueFits(Vector3dc force, Vector3dc torque, double share, double tolerance) {
+        torque.mul(share, wantedTorque);
+        reachedTorque.set(wantedTorque);
+        solveFor(force);
+        boolean fits = error(counted, force, force) <= tolerance;
+        keepIf(fits);
+        return fits;
+    }
+
+    /** Keeps the solution, or goes back to the last one kept. */
+    private void keepIf(boolean good) {
+        for (Actuator a : actuators) {
+            if (good) a.kept.set(a.force);
+            else a.set(a.kept);
+        }
     }
 
     /**
      * Adds as much of a part to the solution as fits, and to {@code target}.
      *
      * @param done  axes that belong to the parts before this one, which it must not disturb
-     * @param count axes that belong to this part or the ones before it. The force along the others is left free.
+     * @param count axes that belong to this part or the ones before it. The force along the last axis is free if it
+     *              isn't one of them, but only between nothing and what the next part wants, give or take
+     *              {@link #SIDE_EFFECT}. Otherwise a weak thruster that brakes a slow drift, balanced by a strong engine,
+     *              makes the ship faster and faster.
+     * @param next  the part after this one
      */
-    private void addPart(int done, int count, Vector3d target, Vector3dc part, double tolerance) {
+    private void addPart(int done, int count, Vector3d target, Vector3dc part, Vector3dc next, double tolerance) {
         // Start from what the solution so far gives. Along the axes that were free until now that can be any force, for
         // example from thrusters that still point the other way.
         Vector3d achieved = new Vector3d();
@@ -276,12 +383,16 @@ public final class ThrustAllocator {
             }
         }
         change.sub(start);
-        if (Math.sqrt(torqueWeight) * achievedTorque.distance(wantedTorque) > tolerance) {
-            wantedTorque.set(achievedTorque);
-        }
+        // A ship that can't be held up without turning may need less lift for this part, because it is climbing. Then the
+        // torque has to follow. Kept as it is, it would spin the ship faster and faster.
+        reachedTorque.set(Math.sqrt(torqueWeight) * achievedTorque.distance(wantedTorque) > tolerance ? achievedTorque
+                : wantedTorque);
         axes.transform(start, target);
 
         counted = count;
+        double nextForce = axes.transformTranspose(next, new Vector3d()).z;
+        double least = Math.min(achieved.z, Math.min(0, nextForce));
+        double most = Math.max(achieved.z, Math.max(0, nextForce));
         double full = 0;
         for (int axis = 0; axis < count; axis++) full = Math.max(full, Math.abs(change.get(axis)));
         double totalForce = 0;
@@ -297,14 +408,14 @@ public final class ThrustAllocator {
         Vector3d wanted = new Vector3d();
         for (int i = 0; i < LIMIT_STEPS && low < full; i++) {
             double limit = (low + high) / 2;
-            if (fits(start, change, limit, 0, done, target, wanted, tolerance)) {
+            if (fits(start, change, limit, 0, done, target, wanted, least, most, tolerance)) {
                 low = limit;
             } else {
                 high = Math.min(limit, 2 * totalForce);
             }
         }
         // At the very limit nothing is left for the next part, or for keeping the ship level in the next tick.
-        if (low < full) fits(start, change, low, RESERVE, done, target, wanted, tolerance);
+        if (low < full) fits(start, change, low, RESERVE, done, target, wanted, least, most, tolerance);
         total(achieved, achievedTorque);
         axes.transformTranspose(achieved);
         axes.transformTranspose(target);
@@ -315,9 +426,13 @@ public final class ThrustAllocator {
     /**
      * Tries a part with its components cut to a limit. Keeps the solution if it leaves the parts before it as they are,
      * and otherwise goes back to the last one kept.
+     *
+     * @param least smallest force along the last axis, if it is free
+     * @param most  largest force along the last axis, if it is free
      */
     private boolean fits(Vector3dc start, Vector3dc change, double limit, double reserve, int done, Vector3dc target,
-                         Vector3d wanted, double tolerance) {
+                         Vector3d wanted, double least, double most, double tolerance) {
+        double given = 0;
         for (int axis = 0; axis < 3; axis++) {
             double from = start.get(axis);
             double to = from + Math.clamp(change.get(axis), -limit, limit);
@@ -325,16 +440,26 @@ public final class ThrustAllocator {
                 to = Math.clamp((1 - reserve) * to, Math.min(from, to), Math.max(from, to));
             }
             wanted.setComponent(axis, to);
+            if (axis < counted) given = Math.max(given, Math.abs(to - from));
         }
-        solveFor(axes.transform(wanted));
-        boolean fits = error(done, target, wanted) <= tolerance;
-        for (Actuator a : actuators) {
-            if (fits) {
-                a.kept.set(a.force);
-            } else {
-                a.set(a.kept);
+        solveFor(axes.transform(wanted, new Vector3d()));
+        boolean fits = true;
+        if (counted < 3) {
+            double from = least - SIDE_EFFECT * given;
+            double to = most + SIDE_EFFECT * given;
+            double free = lastAxisForce();
+            if (free < from || free > to) {
+                int before = counted;
+                counted = 3;
+                wanted.z = Math.clamp(free, from, to);
+                solveFor(axes.transform(wanted, new Vector3d()));
+                fits = Math.sqrt(forceWeight) * Math.abs(lastAxisForce() - wanted.z) <= tolerance;
+                counted = before;
             }
         }
+        axes.transform(wanted);
+        fits &= error(done, target, wanted) <= tolerance;
+        keepIf(fits);
         return fits;
     }
 
@@ -542,6 +667,12 @@ public final class ThrustAllocator {
         axes.transform(force);
     }
 
+    private double lastAxisForce() {
+        Vector3d force = new Vector3d();
+        total(force, new Vector3d());
+        return axes.transformTranspose(force).z;
+    }
+
     private void total(Vector3d force, Vector3d torque) {
         Vector3d tmp = new Vector3d();
         force.zero();
@@ -553,8 +684,9 @@ public final class ThrustAllocator {
     }
 
     /**
-     * How far the solution is from its targets, as an acceleration: the torque error, and along each of the first
-     * {@code done} axes the distance of the force from the range between {@code from} and {@code to}.
+     * How far the solution is from its targets, as an acceleration: about each axis the distance of the torque from the
+     * range between the reached and the wanted one, and along each of the first {@code done} axes the distance of the
+     * force from the range between {@code from} and {@code to}.
      */
     private double error(int done, Vector3dc from, Vector3dc to) {
         Vector3d force = new Vector3d();
@@ -565,12 +697,19 @@ public final class ThrustAllocator {
         Vector3d b = axes.transformTranspose(to, new Vector3d());
         double squared = 0;
         for (int axis = 0; axis < done; axis++) {
-            double value = force.get(axis);
-            double least = Math.min(a.get(axis), b.get(axis));
-            double most = Math.max(a.get(axis), b.get(axis));
-            double outside = value - Math.clamp(value, least, most);
+            double outside = outside(force.get(axis), a.get(axis), b.get(axis));
             squared += outside * outside;
         }
-        return Math.sqrt(forceWeight * squared + torqueWeight * torque.distanceSquared(wantedTorque));
+        double torqueSquared = 0;
+        for (int axis = 0; axis < 3; axis++) {
+            double outside = outside(torque.get(axis), reachedTorque.get(axis), wantedTorque.get(axis));
+            torqueSquared += outside * outside;
+        }
+        return Math.sqrt(forceWeight * squared + torqueWeight * torqueSquared);
+    }
+
+    /** How far a value is outside the range between two others. */
+    private static double outside(double value, double from, double to) {
+        return value - Math.clamp(value, Math.min(from, to), Math.max(from, to));
     }
 }

@@ -9,12 +9,14 @@
     "LivingEntityMixin",
     "MinecraftServerAccessor",
     "MinecraftServerMixin",
+    "PlayerLoginMixin",
     "ServerSubLevelMixin",
     "SubLevelTrackingSystemAccessor"
   ],
   "client": [
     "BiomeColourMixin",
     "MinecraftLevelChangeMixin",
+    "ParticleCollisionMixin",
     "ReceivingLevelScreenAccessor"
   ],
   "injectors": {

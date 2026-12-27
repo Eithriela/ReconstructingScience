@@ -60,6 +60,7 @@ public final class ModSpace {
         NeoForge.EVENT_BUS.register(SubLevelGravity.class);
         NeoForge.EVENT_BUS.register(EntityGravity.class);
         NeoForge.EVENT_BUS.register(SpaceTransfers.class);
+        NeoForge.EVENT_BUS.register(ShipLogin.class);
         NeoForge.EVENT_BUS.register(WarpDrive.class);
         NeoForge.EVENT_BUS.register(SpaceChunkLoader.class);
         NeoForge.EVENT_BUS.register(AsteroidField.class);

@@ -110,10 +110,12 @@ public final class ThrusterDriver {
             Vector3d lever = throughCentre ? new Vector3d()
                     : VectorThrusterPhysics.applicationPoint(vector.getBlockPos(), vector.getFacing(), current).sub(centreOfMass);
             double max = nominalForce(vector) * memory.gain;
-            out.add(ThrustAllocator.Actuator.vectored(lever, current, max, (desired, dest) -> {
-                VectorThrusterControlMath.Coordinates c = vector.coordinatesForThrustDirection(desired);
-                dest.set(vector.thrustDirectionForCoordinates(c.x(), c.y())).normalize();
-            }, Math.toRadians(PropulsionConfig.VECTOR_THRUSTER_MAX_ANGULAR_VELOCITY.get()) * TICK));
+            // The same directions as the thruster's own coordinatesForThrustDirection allows, but the solver asks for
+            // them thousands of times per tick, and the thruster works everything out again each time.
+            ThrustAllocator.DirectionLimiter gimbal = ThrustAllocator.DirectionLimiter.cone(
+                    vector.thrustDirectionForCoordinates(0, 0).normalize(), Math.toRadians(vector.getMaxVectorAngle()));
+            out.add(ThrustAllocator.Actuator.vectored(lever, current, max, gimbal,
+                    Math.toRadians(PropulsionConfig.VECTOR_THRUSTER_MAX_ANGULAR_VELOCITY.get()) * TICK));
             owners.add(be);
             nozzles.add(-1);
         } else if (be instanceof AbstractThrusterBlockEntity thruster) {

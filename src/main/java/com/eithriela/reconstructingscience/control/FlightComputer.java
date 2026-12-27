@@ -28,6 +28,7 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.DoublePredicate;
 
 /**
  * The Control Terminal's flight control logic. One instance per terminal, server side, not saved: everything it
@@ -73,6 +74,17 @@ public final class FlightComputer {
     /** The strongest redstone signal. */
     private static final double FULL_SIGNAL = 15;
     private static final int SWEEPS = 40;
+    /** The share of its turning ability that a ship counts on to stop a turn. The rest corrects errors. */
+    private static final double BRAKING_SHARE = 0.8;
+    /**
+     * The share of its ability to turn while being pushed around that a ship uses if it can hardly turn otherwise, such
+     * as one with nothing but lift thrusters that has to get level again.
+     */
+    private static final double PUSHED_SHARE = 0.2;
+    /** Its turning ability is measured in six directions: forward and backward about each of its axes. */
+    private static final int TURN_DIRECTIONS = 6;
+    /** Steps that narrow down a turning ability when it has changed. */
+    private static final int MEASURING_STEPS = 10;
 
     /**
      * Thrusters this computer has taken control of, to hand back when unbound or no longer needed, each with a bit for
@@ -91,6 +103,19 @@ public final class FlightComputer {
     private final Vector3d externalAcceleration = new Vector3d();
     private final Vector3d previousVelocity = new Vector3d();
     private long previousTime = Long.MIN_VALUE;
+
+    /**
+     * The largest angular acceleration the thrusters can give about each of the ship's axes, in radians/s^2: about x,
+     * against x, about y, and so on. First the ones without pushing the ship anywhere, then the ones with any push.
+     * Negative while not measured yet.
+     */
+    private final double[] turnReach = new double[2 * TURN_DIRECTIONS];
+    /** Which of them to measure next. */
+    private int nextReach;
+
+    public FlightComputer() {
+        Arrays.fill(turnReach, -1);
+    }
 
     /**
      * @param thrusterPositions     bound thruster positions (absolute)
@@ -175,44 +200,72 @@ public final class FlightComputer {
 
         updateCourse(level, orientation, velocity, antiGravity && !steering ? seatForward : null, thrustSignal);
 
-        // Wanted angular acceleration (local frame), then torque = I alpha + w x I w.
-        double damping = Config.CONTROL_ANGULAR_DAMPING.get();
-        Vector3d angularAcceleration = new Vector3d();
-        if (steering || onCourse) {
-            double turnRate = steering ? Config.CONTROL_PILOT_TURN_RATE.get() * turnSpeed : damping / 4;
-            Vector3d wantedSpin = (steering ? attitudeError(orientation, seatForward, pilotTarget, freeRoll)
-                    : rotationVector(orientation.conjugate(new Quaterniond()).mul(courseOrientation))).mul(turnRate);
-            double maxSpin = Math.toRadians(Config.CONTROL_PILOT_MAX_TURN_SPEED.get()) * (steering ? turnSpeed : 1);
-            if (wantedSpin.length() > maxSpin) wantedSpin.normalize(maxSpin);
-            // Damping at least four times the turn rate keeps the turn critically damped: no overshoot when the
-            // turn speed setting is high.
-            wantedSpin.sub(spin, angularAcceleration).mul(Math.max(damping, 4 * turnRate));
-        } else {
-            spin.mul(-damping, angularAcceleration);
-        }
-        Vector3d torque = inertia.transform(angularAcceleration, new Vector3d())
-                .add(spin.cross(inertia.transform(spin, new Vector3d()), new Vector3d()));
-
         // Weigh torque errors by the ship's radius of gyration, so both terms are accelerations of similar size.
         double gyrationSquared = Math.max(0.25, (inertia.m00() + inertia.m11() + inertia.m22()) / (2 * m));
         double torqueWeight = 1 / (m * m * gyrationSquared);
 
         double forceWeight = 1 / (m * m);
         double regularisation = REGULARISATION / (m * m);
+        Vector3d hold = new Vector3d();
+        Vector3d steady = new Vector3d();
+        Vector3d drive = new Vector3d();
+        if (antiGravity) {
+            splitForce(level, ship, mass, velocity, seatForward, thrustSignal, hold, steady, drive);
+        }
+        updateTurnReach(actuators, hold, inertia, forceWeight, torqueWeight, regularisation);
+
+        // Wanted angular acceleration (local frame), then torque = I alpha + w x I w.
+        double damping = Config.CONTROL_ANGULAR_DAMPING.get();
+        Vector3d angularAcceleration = new Vector3d();
+        if (steering || onCourse) {
+            double turnRate = steering ? Config.CONTROL_PILOT_TURN_RATE.get() * turnSpeed : damping / 4;
+            Vector3d wantedSpin = (steering ? attitudeError(orientation, seatForward, pilotTarget, freeRoll)
+                    : rotationVector(orientation.conjugate(new Quaterniond()).mul(courseOrientation)));
+            for (int axis = 0; axis < 3; axis++) {
+                wantedSpin.setComponent(axis, approachSpeed(wantedSpin.get(axis), turnRate, axis));
+            }
+            double maxSpin = Math.toRadians(Config.CONTROL_PILOT_MAX_TURN_SPEED.get()) * (steering ? turnSpeed : 1);
+            if (wantedSpin.length() > maxSpin) wantedSpin.normalize(maxSpin);
+            // Damping at least four times the turn rate keeps the turn critically damped: no overshoot when the
+            // turn speed setting is high.
+            wantedSpin.sub(spin, angularAcceleration).mul(Math.max(damping, 4 * turnRate));
+            // Stopping a turn may take all the thrusters have. Starting one may not, or it pushes the ship around.
+            for (int axis = 0; axis < 3; axis++) {
+                double wanted = angularAcceleration.get(axis);
+                if (wanted * spin.get(axis) < 0) continue;
+                double ability = turnAbility(axis, wanted);
+                angularAcceleration.setComponent(axis, Math.clamp(wanted, -ability, ability));
+            }
+        } else {
+            spin.mul(-damping, angularAcceleration);
+        }
+        Vector3d torque = inertia.transform(angularAcceleration, new Vector3d())
+                .add(spin.cross(inertia.transform(spin, new Vector3d()), new Vector3d()));
+
         if (!antiGravity) {
             ThrustAllocator.solve(actuators, burn, torque, PILOT_ONLY_FORCE_WEIGHT * forceWeight, torqueWeight,
                     regularisation, SWEEPS);
             return;
         }
 
-        // Wanted force (local frame): against every other acceleration and against the ship's velocity. What of it lies
-        // along the seat or the course goes into drive, with the wanted speed, and what holds the ship up into hold.
+        ThrustAllocator.solveInOrder(actuators, hold, steady, drive, torque, forceWeight, torqueWeight, regularisation,
+                HOLD_TOLERANCE, SWEEPS);
+    }
+
+    /**
+     * The wanted force (local frame): against every other acceleration and against the ship's velocity. What of it lies
+     * along the seat or the course goes into {@code drive}, with the wanted speed, what holds the ship up into
+     * {@code hold}, and the rest into {@code steady}.
+     */
+    private void splitForce(ServerLevel level, ServerSubLevel ship, MassData mass, Vector3dc velocity,
+                            @Nullable Vector3dc seatForward, int thrustSignal, Vector3d hold, Vector3d steady,
+                            Vector3d drive) {
+        double m = mass.getMass();
+        Quaterniondc orientation = ship.logicalPose().orientation();
         double linearDamping = Config.CONTROL_LINEAR_DAMPING.get();
-        Vector3d steady = externalAcceleration.fma(linearDamping, velocity, new Vector3d()).mul(-m);
+        externalAcceleration.fma(linearDamping, velocity, steady).mul(-m);
         orientation.transformInverse(steady);
-        Vector3d hold = new Vector3d();
-        Vector3d drive = new Vector3d();
-        Vector3d up = orientation.transformInverse(gravity(level, ship, centreOfMass)).negate();
+        Vector3d up = orientation.transformInverse(gravity(level, ship, mass.getCenterOfMass())).negate();
         if (seatForward != null) {
             Vector3d ahead = onCourse ? orientation.transformInverse(course, new Vector3d())
                     : new Vector3d(seatForward);
@@ -229,8 +282,67 @@ public final class FlightComputer {
             hold.fma(-m * orientation.transformInverse(externalAcceleration, new Vector3d()).dot(up), up);
             steady.sub(hold);
         }
-        ThrustAllocator.solveInOrder(actuators, hold, steady, drive, torque, forceWeight, torqueWeight, regularisation,
-                HOLD_TOLERANCE, SWEEPS);
+    }
+
+    /**
+     * Measures how hard the thrusters can turn the ship, in one direction each tick. It rarely changes much: with the
+     * ship's mass, with thrusters that run out of fuel, and when anti-gravity is turned on or off.
+     */
+    private void updateTurnReach(List<ThrustAllocator.Actuator> actuators, Vector3dc hold, Matrix3dc inertia,
+                                 double forceWeight, double torqueWeight, double regularisation) {
+        int index = nextReach;
+        nextReach = (nextReach + 1) % turnReach.length;
+        boolean pushed = index >= TURN_DIRECTIONS;
+        int direction = index % TURN_DIRECTIONS;
+        Vector3d axis = new Vector3d().setComponent(direction / 2, direction % 2 == 0 ? 1 : -1);
+        Vector3d torque = inertia.transform(axis, new Vector3d());
+
+        // More than all thrusters together could ever do.
+        double most = 0;
+        List<ThrustAllocator.Actuator> settled = new ArrayList<>();
+        for (ThrustAllocator.Actuator a : actuators) {
+            settled.add(a.settled());
+            most += a.maxForce * a.lever.cross(axis, new Vector3d()).length();
+        }
+        most /= torque.dot(axis);
+
+        DoublePredicate reaches = acceleration -> ThrustAllocator.canTurn(settled, hold, !pushed,
+                torque.mul(acceleration, new Vector3d()), forceWeight, torqueWeight, regularisation, HOLD_TOLERANCE,
+                SWEEPS);
+        // Usually it is what it was, and slightly more is too much.
+        double reach = turnReach[index];
+        double low = Math.max(0, reach);
+        double high = most;
+        if (reach >= 0 && !reaches.test(Math.min(most, Math.max(1.1 * reach, most / 1000)))) {
+            if (reach == 0 || reaches.test(reach)) return;
+            low = 0;
+            high = reach;
+        }
+        for (int i = 0; i < MEASURING_STEPS; i++) {
+            double middle = (low + high) / 2;
+            if (reaches.test(middle)) low = middle;
+            else high = middle;
+        }
+        turnReach[index] = low;
+    }
+
+    /** How hard to turn about one of the ship's axes (0 to 2), or against it if {@code sign} is negative. */
+    private double turnAbility(int axis, double sign) {
+        int direction = 2 * axis + (sign < 0 ? 1 : 0);
+        return Math.max(0, Math.max(turnReach[direction], PUSHED_SHARE * turnReach[TURN_DIRECTIONS + direction]));
+    }
+
+    /**
+     * How fast to turn about one of the ship's axes toward an attitude that is an angle away. Close to it, that is the
+     * angle times the turn rate. Further away it is the speed from which the ship can still stop in time: a heavy ship
+     * with small thrusters would otherwise turn faster and faster, shoot past the target and never settle.
+     */
+    private double approachSpeed(double angle, double turnRate, int axis) {
+        double braking = BRAKING_SHARE * turnAbility(axis, -angle);
+        double close = braking / (turnRate * turnRate);
+        double distance = Math.abs(angle);
+        double speed = distance <= close ? turnRate * distance : Math.sqrt(braking * (2 * distance - close));
+        return Math.copySign(speed, angle);
     }
 
     /**
@@ -374,5 +486,7 @@ public final class FlightComputer {
         driven.clear();
         onCourse = false;
         previousTime = Long.MIN_VALUE;
+        Arrays.fill(turnReach, -1);
+        nextReach = 0;
     }
 }

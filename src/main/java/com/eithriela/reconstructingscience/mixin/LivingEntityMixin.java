@@ -1,6 +1,8 @@
 package com.eithriela.reconstructingscience.mixin;
 
 import com.eithriela.reconstructingscience.space.EntityGravity;
+import com.eithriela.reconstructingscience.space.ModSpace;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
@@ -29,5 +31,16 @@ public abstract class LivingEntityMixin {
     @ModifyVariable(method = "travel", at = @At("HEAD"), argsOnly = true)
     private Vec3 reconstructingscience$noAirControlInSpace(Vec3 travelVector) {
         return EntityGravity.isDrifting((LivingEntity) (Object) this) ? Vec3.ZERO : travelVector;
+    }
+
+    /**
+     * No world border damage in space. Vanilla gives every dimension the overworld's border, but star systems are far
+     * wider than a world is usually limited to, so players falling past a planet were killed by it. (The void is
+     * switched off in {@code EntityMixin}.)
+     */
+    @ModifyExpressionValue(method = "baseTick", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/level/border/WorldBorder;isWithinBounds(Lnet/minecraft/world/phys/AABB;)Z"))
+    private boolean reconstructingscience$noBorderDamageInSpace(boolean withinBounds) {
+        return withinBounds || ModSpace.isSpace(((LivingEntity) (Object) this).level());
     }
 }
