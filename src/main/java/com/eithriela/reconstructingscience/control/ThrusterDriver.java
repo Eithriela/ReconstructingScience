@@ -39,6 +39,8 @@ public final class ThrusterDriver {
     private static final float LEARN_THROTTLE = 0.05f;
     /** Ticks a thruster must have been throttled up before its output is trusted (startup takes 10). */
     private static final int LEARN_DELAY_TICKS = 12;
+    /** Seconds per tick. */
+    private static final double TICK = 0.05;
 
     private ThrusterDriver() {
     }
@@ -111,7 +113,7 @@ public final class ThrusterDriver {
             out.add(ThrustAllocator.Actuator.vectored(lever, current, max, (desired, dest) -> {
                 VectorThrusterControlMath.Coordinates c = vector.coordinatesForThrustDirection(desired);
                 dest.set(vector.thrustDirectionForCoordinates(c.x(), c.y())).normalize();
-            }));
+            }, Math.toRadians(PropulsionConfig.VECTOR_THRUSTER_MAX_ANGULAR_VELOCITY.get()) * TICK));
             owners.add(be);
             nozzles.add(-1);
         } else if (be instanceof AbstractThrusterBlockEntity thruster) {

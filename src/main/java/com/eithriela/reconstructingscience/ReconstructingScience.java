@@ -1,6 +1,7 @@
 package com.eithriela.reconstructingscience;
 
 import com.eithriela.reconstructingscience.block.ModBlocks;
+import com.eithriela.reconstructingscience.block.ModMenus;
 import com.eithriela.reconstructingscience.block.cable.PowerCableBlockEntity;
 import com.eithriela.reconstructingscience.block.field.SpawnSuppression;
 import com.eithriela.reconstructingscience.block.stabiliser.MagneticParticleStabiliserBlockEntity;
@@ -75,6 +76,7 @@ public class ReconstructingScience {
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
         ModBlockEntities.register(modEventBus);
+        ModMenus.register(modEventBus);
         ModSounds.register(modEventBus);
         ElectroEnergeticsCompat.register(modEventBus);
         ModSpace.register(modEventBus);
@@ -176,6 +178,7 @@ public class ReconstructingScience {
             event.accept(ModBlocks.COMPRESSED_STABILISED_METALLIC_HYDROGEN);
             event.accept(ModBlocks.UPGRADE_CASING);
             event.accept(ModItems.RAW_TITANIUM);
+            event.accept(ModItems.TITANIUM_NUGGET);
             event.accept(ModItems.TITANIUM_INGOT);
             event.accept(ModItems.RAW_IRIDIUM);
             event.accept(ModItems.CRUSHED_IRIDIUM);

@@ -1,7 +1,6 @@
 package com.eithriela.reconstructingscience.block.control;
 
 import com.eithriela.reconstructingscience.block.entity.ModBlockEntities;
-import com.eithriela.reconstructingscience.client.ClientHooks;
 import com.eithriela.reconstructingscience.control.ThrusterDriver;
 import com.mojang.serialization.MapCodec;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
@@ -84,7 +83,10 @@ public class ControlTerminalBlock extends Block implements EntityBlock, IWrencha
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
                                                BlockHitResult hitResult) {
-        if (level.isClientSide) ClientHooks.openControlTerminal(pos);
+        if (!level.isClientSide
+                && ThrusterDriver.blockEntityAt(level, pos) instanceof ControlTerminalBlockEntity terminal) {
+            player.openMenu(terminal, pos);
+        }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 

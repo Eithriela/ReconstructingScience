@@ -36,14 +36,14 @@ import java.util.List;
  * pixels, each a whole number of screen pixels wide where possible, so the pixel art stays sharp at any GUI scale.
  */
 public class WarpCoreScreen extends Screen {
-    private static final ResourceLocation BACKGROUND =
+    static final ResourceLocation BACKGROUND =
             ReconstructingScience.id("textures/gui/warp_core_gui_background.png");
-    private static final int BACKGROUND_WIDTH = 480;
-    private static final int BACKGROUND_HEIGHT = 320;
-    private static final ResourceLocation BORDER =
+    static final int BACKGROUND_WIDTH = 480;
+    static final int BACKGROUND_HEIGHT = 320;
+    static final ResourceLocation BORDER =
             ReconstructingScience.id("textures/gui/warp_core_gui_border.png");
-    private static final int BORDER_TEXTURE_WIDTH = 250;
-    private static final int BORDER_TEXTURE_HEIGHT = 172;
+    static final int BORDER_TEXTURE_WIDTH = 250;
+    static final int BORDER_TEXTURE_HEIGHT = 172;
     /** The border around the background, drawn with each of its pixels two background pixels wide. */
     private static final int BORDER_WIDTH = 2 * BORDER_TEXTURE_WIDTH;
     private static final int BORDER_HEIGHT = 2 * BORDER_TEXTURE_HEIGHT;

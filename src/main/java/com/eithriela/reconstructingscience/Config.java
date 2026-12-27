@@ -45,6 +45,11 @@ public class Config {
                     "Higher stops sooner but needs more thrust and can overshoot with slow-responding thrusters.")
             .defineInRange("controlTerminal.linearDamping", 1.5, 0.1, 20.0);
 
+    public static final ModConfigSpec.DoubleValue CONTROL_SPEED_PER_SIGNAL = BUILDER
+            .comment("Control Terminal, anti-gravity mode: speed per unit of redstone signal strength on the forward",
+                    "and backward channels, in blocks per second. At 10, signal 15 asks for 150 blocks per second.")
+            .defineInRange("controlTerminal.speedPerSignal", 10.0, 0.1, 1000.0);
+
     public static final ModConfigSpec.DoubleValue CONTROL_ANGULAR_DAMPING = BUILDER
             .comment("Control Terminal: how fast the ship's spin is braked toward the wanted spin, per second.")
             .defineInRange("controlTerminal.angularDamping", 4.0, 0.1, 40.0);

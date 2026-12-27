@@ -89,6 +89,7 @@
   "message.reconstructingscience.solar_panel.recalculated": "Solar Panel recalculated: %s",
 
   "item.reconstructingscience.raw_titanium": "Raw Titanium",
+  "item.reconstructingscience.titanium_nugget": "Titanium Nugget",
   "item.reconstructingscience.titanium_ingot": "Titanium Ingot",
   "item.reconstructingscience.metallic_hydrogen": "Metallic Hydrogen",
   "item.reconstructingscience.stabilised_metallic_hydrogen": "Stabilised Metallic Hydrogen",
@@ -156,6 +157,10 @@
   "gui.reconstructingscience.control_terminal.warp_core_missing": "Warp Core: not linked",
   "gui.reconstructingscience.control_terminal.weapons": "Linked weapons: %s",
   "gui.reconstructingscience.control_terminal.no_ship": "Not on a ship: nothing to fly",
+  "gui.reconstructingscience.control_terminal.channel.forward": "Forward channel",
+  "gui.reconstructingscience.control_terminal.channel.backward": "Backward channel",
+  "gui.reconstructingscience.control_terminal.channel.forward.tooltip": "A Redstone Link frequency that moves the ship the way the linked Control Seat faces.\nWith anti-gravity, the signal strength sets the speed, and the ship stays steady otherwise. Without it, the thrusters pointing that way burn at the signal's strength, and nothing keeps the ship steady.",
+  "gui.reconstructingscience.control_terminal.channel.backward.tooltip": "A Redstone Link frequency that moves the ship opposite to the way the linked Control Seat faces, just as the forward channel does forward. If both have a signal, the difference counts.",
 
   "gui.reconstructingscience.warp_core.hint": "Select a star system, then apply a redstone signal to warp",
   "gui.reconstructingscience.warp_core.controls": "Scroll to zoom, drag to move",

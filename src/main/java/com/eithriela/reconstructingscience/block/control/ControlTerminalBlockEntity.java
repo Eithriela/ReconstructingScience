@@ -5,6 +5,7 @@ import com.eithriela.reconstructingscience.block.warp.WarpCoreBlockEntity;
 import com.eithriela.reconstructingscience.block.weapon.PhotonCannonBlockEntity;
 import com.eithriela.reconstructingscience.block.weapon.WeaponBlockEntity;
 import com.eithriela.reconstructingscience.control.FlightComputer;
+import com.eithriela.reconstructingscience.control.LinkReceiver;
 import com.eithriela.reconstructingscience.control.ThrusterDriver;
 import com.eithriela.reconstructingscience.network.PilotStatusPayload;
 import com.simibubi.create.content.contraptions.actors.seat.SeatEntity;
@@ -14,17 +15,23 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.LongArrayTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Quaterniond;
@@ -40,11 +47,14 @@ import java.util.UUID;
  * and the weapons bound to it with a Linker, and its two modes, and runs a {@link FlightComputer} over the thrusters
  * every server tick. In pilot mode it passes the pilot's left mouse button on to the weapons.
  * <p>
+ * It also has two thrust channels, forward and backward along the Control Seat. Each is a frequency of Create's
+ * Redstone Links, and its signal is the speed, or without anti-gravity the throttle.
+ * <p>
  * Bound devices are saved as offsets from the terminal, not as positions. Sable moves a ship's blocks when it
  * assembles the ship and when the ship changes dimension, and offsets survive the move. The modes and the pilot's
  * target direction are saved too, so a ship keeps hovering after a relog or when its chunk reloads.
  */
-public class ControlTerminalBlockEntity extends BlockEntity {
+public class ControlTerminalBlockEntity extends BlockEntity implements MenuProvider {
     private static final String TAG_THRUSTERS = "thrusters";
     private static final String TAG_SEAT = "seat";
     private static final String TAG_WARP_CORE = "warp_core";
@@ -54,6 +64,7 @@ public class ControlTerminalBlockEntity extends BlockEntity {
     private static final String TAG_TARGET = "pilot_target";
     private static final String TAG_TURN_SPEED = "turn_speed";
     private static final String TAG_FREE_ROLL = "free_roll";
+    private static final String TAG_CHANNELS = "thrust_channels";
 
     /** Range of the pilot mode turn speed setting, a multiplier on the configured turn rate. */
     public static final double MIN_TURN_SPEED = 0.25;
@@ -63,6 +74,11 @@ public class ControlTerminalBlockEntity extends BlockEntity {
     private static final String TAG_HAS_SEAT = "has_seat";
     private static final String TAG_HAS_WARP_CORE = "has_warp_core";
     private static final String TAG_WEAPON_COUNT = "weapon_count";
+
+    /** Frequency slots: two of the forward channel, then two of the backward channel. */
+    public static final int CHANNEL_SLOTS = 4;
+    /** How far from the terminal its GUI works, in blocks. */
+    private static final double MAX_GUI_DISTANCE = 10;
 
     /** How often bound positions are checked for blocks that are gone, in ticks. */
     private static final int PRUNE_INTERVAL = 40;
@@ -86,6 +102,13 @@ public class ControlTerminalBlockEntity extends BlockEntity {
     /** World direction the pilot wants the seat to face. */
     @Nullable
     private Vector3d pilotTarget;
+    /** The items of the thrust channels' frequencies. Copies, so they don't drop when the terminal breaks. */
+    private final ItemStackHandler channelItems = new ItemStackHandler(CHANNEL_SLOTS) {
+        @Override
+        protected void onContentsChanged(int slot) {
+            setChanged();
+        }
+    };
 
     private final FlightComputer computer = new FlightComputer();
 
@@ -246,6 +269,39 @@ public class ControlTerminalBlockEntity extends BlockEntity {
         changed();
     }
 
+    public ItemStackHandler getChannelItems() {
+        return channelItems;
+    }
+
+    /** The signal of the thrust channels, forward minus backward: -15 to 15. */
+    private int thrustSignal(ServerLevel level) {
+        return LinkReceiver.read(level, worldPosition, channelItems.getStackInSlot(0), channelItems.getStackInSlot(1))
+                - LinkReceiver.read(level, worldPosition, channelItems.getStackInSlot(2),
+                        channelItems.getStackInSlot(3));
+    }
+
+    // GUI
+
+    /**
+     * Whether a player is close enough to use the GUI. The terminal may be on a ship, whose blocks are stored far from
+     * where the ship really is.
+     */
+    public boolean isInReach(Player player) {
+        return Sable.HELPER.distanceSquaredWithSubLevels(player.level(), player.getEyePosition(),
+                worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5)
+                <= MAX_GUI_DISTANCE * MAX_GUI_DISTANCE;
+    }
+
+    @Override
+    public Component getDisplayName() {
+        return getBlockState().getBlock().getName();
+    }
+
+    @Override
+    public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+        return new ControlTerminalMenu(id, inventory, this);
+    }
+
     /** Client-side optimistic update, so the GUI reacts before the server answers. */
     public void setSettingsClient(boolean antiGravity, boolean pilot, boolean freeRoll, double turnSpeed) {
         this.antiGravity = antiGravity;
@@ -350,7 +406,7 @@ public class ControlTerminalBlockEntity extends BlockEntity {
         List<BlockPos> positions = new ArrayList<>(thrusters.size());
         for (BlockPos offset : thrusters) positions.add(worldPosition.offset(offset));
         computer.tick(serverLevel, worldPosition, positions, antiGravity, pilot, pilotTarget, seatForward,
-                turnSpeed, freeRoll);
+                turnSpeed, freeRoll, seatForward == null ? 0 : thrustSignal(serverLevel));
     }
 
     /** Drops bound devices whose block is gone. Only where the chunk is loaded, so unloaded parts are kept. */
@@ -443,6 +499,7 @@ public class ControlTerminalBlockEntity extends BlockEntity {
         tag.putBoolean(TAG_PILOT, pilot);
         tag.putDouble(TAG_TURN_SPEED, turnSpeed);
         tag.putBoolean(TAG_FREE_ROLL, freeRoll);
+        tag.put(TAG_CHANNELS, channelItems.serializeNBT(registries));
         if (pilotTarget != null) {
             CompoundTag target = new CompoundTag();
             target.putDouble("x", pilotTarget.x);
@@ -468,6 +525,8 @@ public class ControlTerminalBlockEntity extends BlockEntity {
             warpCore = tag.contains(TAG_WARP_CORE) ? BlockPos.of(tag.getLong(TAG_WARP_CORE)) : null;
             weapons.clear();
             for (long offset : tag.getLongArray(TAG_WEAPONS)) weapons.add(BlockPos.of(offset));
+            channelItems.setSize(CHANNEL_SLOTS);
+            if (tag.contains(TAG_CHANNELS)) channelItems.deserializeNBT(registries, tag.getCompound(TAG_CHANNELS));
             pilotTarget = null;
             if (tag.contains(TAG_TARGET)) {
                 CompoundTag target = tag.getCompound(TAG_TARGET);

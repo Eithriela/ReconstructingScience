@@ -1,6 +1,8 @@
 package com.eithriela.reconstructingscience;
 
+import com.eithriela.reconstructingscience.block.ModMenus;
 import com.eithriela.reconstructingscience.block.entity.ModBlockEntities;
+import com.eithriela.reconstructingscience.client.ControlTerminalScreen;
 import com.eithriela.reconstructingscience.client.FlatscreenMonitorRenderer;
 import com.eithriela.reconstructingscience.client.HoloTouchHandler;
 import com.eithriela.reconstructingscience.client.HoloprojectorRenderer;
@@ -13,6 +15,7 @@ import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import com.eithriela.reconstructingscience.client.CrossingHold;
@@ -63,6 +66,11 @@ public class ReconstructingScienceClient {
         event.registerBlockEntityRenderer(ModBlockEntities.FLATSCREEN_MONITOR.get(), FlatscreenMonitorRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.HOLOPROJECTOR.get(), HoloprojectorRenderer::new);
         if (ElectroEnergeticsCompat.isLoaded()) ElectroEnergeticsClientContent.registerRenderers(event);
+    }
+
+    @SubscribeEvent
+    static void registerMenuScreens(RegisterMenuScreensEvent event) {
+        event.register(ModMenus.CONTROL_TERMINAL.get(), ControlTerminalScreen::new);
     }
 
     /** Right-clicking a hologram touches it. Left-clicking as the pilot of an armed ship fires its weapons. */
